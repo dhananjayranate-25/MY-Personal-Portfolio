@@ -1,6 +1,15 @@
 let allProjects = [];
 let currentProjectPage = 1;
-const projectsPerPage = 2;
+let projectsPerPage = window.innerWidth <= 600 ? 1 : 2;
+
+window.addEventListener('resize', () => {
+    const newPerPage = window.innerWidth <= 600 ? 1 : 2;
+    if (newPerPage !== projectsPerPage) {
+        projectsPerPage = newPerPage;
+        currentProjectPage = 1;
+        if(allProjects.length > 0) renderProjects();
+    }
+});
 
 window.renderProjects = function() {
     const projContainer = document.getElementById('projectsContainer');
