@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
+const https = require('https');
 const mongoose = require('mongoose');
 
 const app = express();
@@ -151,6 +152,14 @@ app.get('/api/config', async (req, res) => {
         res.status(500).json({ error: 'Server error' });
     }
 });
+
+// Keep-alive ping for Render free tier
+const RENDER_URL = "https://quinox.onrender.com";
+setInterval(() => {
+    https.get(RENDER_URL).on('error', (err) => {
+        console.error("Ping error:", err.message);
+    });
+}, 14 * 60 * 1000); // 14 minutes
 
 app.listen(PORT, () => {
     console.log(`Server is running at http://localhost:${PORT}`);
