@@ -421,12 +421,13 @@ h1 span {
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  background-color: var(--bg);
+  background-color: transparent;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
   z-index: 2;
+  box-shadow: none;
 }
 
 .photo-placeholder {
