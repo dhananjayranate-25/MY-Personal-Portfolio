@@ -84,3 +84,14 @@ MY-Personal-Portfolio/
 <div align="center">
   <i>Developed with ❤️ by Dhananjay Ranate</i>
 </div>
+
+---
+
+## 🔥 नवीन ॲनिमेशन्स (Recent Updates)
+
+वेबसाईटमध्ये 'Powerful' आणि 'Continuous' (सतत चालणारे) ॲनिमेशन्स ॲड केले आहेत:
+1. **Continuous Scroll Animation:** आता तुम्ही पेज खाली-वर कितीही वेळा स्क्रोल करा, प्रत्येक वेळी डिझाईन आणि कार्ड्स नवीन ॲनिमेशनसोबतच स्क्रीनवर येतील.
+2. **Moving Gradient Background:** पूर्ण वेबसाईटच्या बॅकग्राउंडला एक खूप प्रीमियम 'Moving Gradient' लावला आहे, ज्यामुळे पेज सतत जिवंत आणि ॲक्टिव्ह वाटेल.
+3. **Floating Elements:** प्रोजेक्ट कार्ड्स आणि इतर सर्व कार्ड्स आता हवेत सतत तरंगत (Float) राहतील.
+4. **Pulsing Buttons:** 'Hire Me' सारखी बटन्स आता सतत चमकत (Glow/Pulse) राहतील, जे दिसायला खूप आकर्षक लागते.
+5. **Rotating Avatar Ring:** फोटो असलेल्या गोल रिंगला एक सतत फिरणारे (Rotating) ॲनिमेशन दिले आहे.
