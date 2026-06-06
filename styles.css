@@ -397,15 +397,26 @@ h1 span {
   height: 100%;
   border-radius: 50%;
   position: relative;
-  padding: 4px; /* Space for the gradient border */
-  background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
-  animation: spin 6s linear infinite;
+  padding: 15px; /* Creates the glass frame thickness */
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.05);
+  animation: glassFloat 6s ease-in-out infinite alternate;
   z-index: 2;
 }
 
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@keyframes glassFloat {
+  0% { 
+    transform: translateY(0) scale(1); 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2), inset 0 0 20px rgba(255,255,255,0.05); 
+  }
+  100% { 
+    transform: translateY(-10px) scale(1.02); 
+    box-shadow: 0 25px 45px rgba(0,212,255,0.15), inset 0 0 30px rgba(0,212,255,0.1); 
+    border-color: rgba(0, 212, 255, 0.3);
+  }
 }
 
 .hero-photo-inner {
@@ -419,12 +430,6 @@ h1 span {
   align-items: center;
   position: relative;
   z-index: 2;
-  animation: spin-reverse 6s linear infinite;
-}
-
-@keyframes spin-reverse {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
 }
 
 .photo-placeholder {
