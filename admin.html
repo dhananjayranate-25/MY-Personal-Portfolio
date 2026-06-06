@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #080b12;
+            color: #f0f4ff;
+            font-family: 'Inter', sans-serif;
+            padding: 40px;
+        }
+        .admin-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(17, 24, 39, 0.6);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(30, 42, 58, 0.7);
+        }
+        h1, h2 {
+            text-align: center;
+            color: #00d4ff;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            color: #6c63ff;
+            margin-top: 40px;
+            border-bottom: 1px solid #1e2a3a;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #f0f4ff;
+            font-size: 0.9rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            background: rgba(8, 11, 18, 0.8);
+            border: 1px solid rgba(30, 42, 58, 0.7);
+            border-radius: 6px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 10px;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #6c63ff;
+        }
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-add {
+            background: rgba(108, 99, 255, 0.2);
+            color: #6c63ff;
+            border: 1px solid #6c63ff;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .btn-add:hover { background: rgba(108, 99, 255, 0.4); }
+        
+        .btn-remove {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+            margin-top: 10px;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+        .btn-remove:hover { background: rgba(255, 107, 107, 0.4); }
+
+        .btn-save {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #6c63ff, #8b85ff);
+            color: white;
+            font-size: 1.1rem;
+            margin-top: 40px;
+            position: sticky;
+            bottom: 20px;
+        }
+        .btn-save:hover { opacity: 0.9; box-shadow: 0 0 15px #6c63ff; }
+
+        .list-item {
+            background: rgba(8, 11, 18, 0.5);
+            padding: 15px;
+            border: 1px solid #1e2a3a;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .header-links {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header-links a { color: #00d4ff; text-decoration: none; }
+        .toast {
+            position: fixed; top: 20px; right: 20px;
+            background: #28a745; color: white;
+            padding: 15px 20px; border-radius: 8px; display: none; z-index: 9999;
+        }
+
+        .flex-row { display: flex; gap: 15px; }
+        .flex-1 { flex: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="header-links" style="display: flex; justify-content: space-between; align-items: center;">
+        <a href="index.html" target="_self">← View Live Portfolio</a>
+        <a href="#" id="logoutBtn" style="color: #ff6b6b; cursor: pointer;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+
+    <div class="admin-container">
+        <h1>Admin Dashboard</h1>
+        
+        <form id="adminForm">
+            <!-- Security Settings -->
+            <h2 class="section-title">Security</h2>
+            <div class="form-group"><label>Admin Panel Password</label><input type="text" id="adminPassword" required></div>
+
+            <!-- Basic Info -->
+            <h2 class="section-title">Basic Information</h2>
+            <div class="form-group"><label>Hero Name</label><input type="text" id="heroName" required></div>
+            <div class="form-group"><label>Hero Role</label><input type="text" id="heroRole" required></div>
+            <div class="form-group"><label>Hero Bio</label><textarea id="heroBio" rows="3" required></textarea></div>
+            <div class="form-group"><label>About Me (Intro)</label><textarea id="aboutText" rows="3" required></textarea></div>
+            <div class="form-group"><label>Career Goal</label><textarea id="careerGoal" rows="2" required></textarea></div>
+            <div class="flex-row">
+                <div class="form-group flex-1"><label>Email</label><input type="email" id="contactEmail" required></div>
+                <div class="form-group flex-1"><label>Phone</label><input type="text" id="contactPhone" required></div>
+            </div>
+
+            <!-- Section Toggles -->
+            <h2 class="section-title">Section Visibility</h2>
+            <div style="background: rgba(8, 11, 18, 0.8); padding: 20px; border-radius: 8px; border: 1px solid #1e2a3a; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                <label style="cursor:pointer; display:flex; align-items:center;"><input type="checkbox" id="showAbout" style="width:auto; margin:0 10px 0 0; transform: scale(1.2);"> About</label>
+                <label style="cursor:pointer; display:flex; align-items:center;"><input type="checkbox" id="showEducation" style="width:auto; margin:0 10px 0 0; transform: scale(1.2);"> Education</label>
+                <label style="cursor:pointer; display:flex; align-items:center;"><input type="checkbox" id="showExperience" style="width:auto; margin:0 10px 0 0; transform: scale(1.2);"> Experience</label>
+                <label style="cursor:pointer; display:flex; align-items:center;"><input type="checkbox" id="showSkills" style="width:auto; margin:0 10px 0 0; transform: scale(1.2);"> Skills</label>
+                <label style="cursor:pointer; display:flex; align-items:center;"><input type="checkbox" id="showProjects" style="width:auto; margin:0 10px 0 0; transform: scale(1.2);"> Projects</label>
+                <label style="cursor:pointer; display:flex; align-items:center;"><input type="checkbox" id="showCertifications" style="width:auto; margin:0 10px 0 0; transform: scale(1.2);"> Certifications</label>
+                <label style="cursor:pointer; display:flex; align-items:center;"><input type="checkbox" id="showAchievements" style="width:auto; margin:0 10px 0 0; transform: scale(1.2);"> Achievements</label>
+                <label style="cursor:pointer; display:flex; align-items:center;"><input type="checkbox" id="showResume" style="width:auto; margin:0 10px 0 0; transform: scale(1.2);"> Resume</label>
+                <label style="cursor:pointer; display:flex; align-items:center;"><input type="checkbox" id="showContact" style="width:auto; margin:0 10px 0 0; transform: scale(1.2);"> Contact</label>
+            </div>
+            
+            <h2 class="section-title">Links</h2>
+                <div class="form-group">
+                    <label>Resume Link (PDF)</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="resumeLink" placeholder="e.g. https://drive.google.com/...">
+                        <input type="file" accept=".pdf" onchange="uploadFile(this, '#resumeLink')" style="width: 150px; padding: 10px;" class="btn btn-outline" title="Upload PDF">
+                    </div>
+                </div>
+                <div class="flex-row">
+                <div class="form-group flex-1"><label>GitHub URL</label><input type="text" id="socialGithub"></div>
+                <div class="form-group flex-1"><label>LinkedIn URL</label><input type="text" id="socialLinkedin"></div>
+            </div>
+            <div class="flex-row">
+                <div class="form-group flex-1"><label>Twitter URL</label><input type="text" id="socialTwitter"></div>
+                <div class="form-group flex-1"><label>Instagram URL</label><input type="text" id="socialInstagram"></div>
+            </div>
+
+            <!-- Education -->
+            <h2 class="section-title">Education</h2>
+            <div id="educationList"></div>
+            <button type="button" class="btn btn-add" onclick="addEducation()">+ Add Education</button>
+
+            <!-- Experience -->
+            <h2 class="section-title">Experience</h2>
+            <div id="experienceList"></div>
+            <button type="button" class="btn btn-add" onclick="addExperience()">+ Add Experience</button>
+
+            <!-- Projects -->
+            <h2 class="section-title">Projects</h2>
+            <div id="projectsList"></div>
+            <button type="button" class="btn btn-add" onclick="addProject()">+ Add Project</button>
+
+            <!-- Certifications -->
+            <h2 class="section-title">Certifications</h2>
+            <div id="certificationsList"></div>
+            <button type="button" class="btn btn-add" onclick="addCertification()">+ Add Certification</button>
+
+            <!-- Achievements -->
+            <h2 class="section-title">Achievements</h2>
+            <div id="achievementsList"></div>
+            <button type="button" class="btn btn-add" onclick="addAchievement()">+ Add Achievement</button>
+
+            <!-- Skills -->
+            <h2 class="section-title">Skills (Format: Category | Skill1:90, Skill2:80)</h2>
+            <p style="font-size:0.8rem; color:#8892a4; margin-bottom:15px;">Example: Frontend | HTML:95, CSS:90, JS:85</p>
+            <div id="skillsList"></div>
+            <button type="button" class="btn btn-add" onclick="addSkillCategory()">+ Add Skill Category</button>
+
+            <button type="submit" class="btn btn-save"><i class="fa-solid fa-save"></i> Save All Changes</button>
+        </form>
+    </div>
+
+    <div class="toast" id="toast">Data Saved Successfully!</div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

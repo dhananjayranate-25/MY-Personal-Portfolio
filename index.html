@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Professional Developer</title>
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Portfolio.</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+            <a href="#resume" class="btn btn-outline"><i class="fa-solid fa-file-pdf"></i> Resume</a>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+        <a href="#resume" class="btn btn-outline"><i class="fa-solid fa-file-pdf"></i> Resume</a>
+    </div>
+
+    <!-- 1. Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="badge">
+                    <div class="badge-dot"></div>
+                    Available for Work
+                </div>
+                <h1>Hello, I'm <br><span id="heroName">Your Full Name</span></h1>
+                <h3 class="hero-role" id="heroRole">Professional Title (e.g. Software Engineer)</h3>
+                <p class="hero-sub" id="heroBio">
+                    I am a passionate developer dedicated to building elegant, high-performance, and scalable web applications. 
+                    I turn complex problems into beautiful, intuitive designs.
+                </p>
+                <div class="btn-row">
+                    <a href="#contact" class="btn btn-primary">Hire Me</a>
+                    <a href="#projects" class="btn btn-outline">View Work</a>
+                </div>
+            </div>
+
+            <div class="hero-photo-wrap">
+                <div class="hero-photo-ring" id="adminTrigger" title="Secret Admin Access">
+                    <div class="hero-photo-inner">
+                        <!-- Placeholder Image -->
+                        <div class="photo-placeholder">
+                            <i class="fa-solid fa-user avatar-icon"></i>
+                            <span>Your Photo</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="photo-glow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section id="about" class="about-section">
+        <div class="sec-label">Discover</div>
+        <h2 class="sec-title">About <span>Me</span></h2>
+        <div class="divider"></div>
+        
+        <div class="about-grid">
+            <div class="about-text glass-card">
+                <h3>My Introduction</h3>
+                <p id="aboutText">Hello! I am a passionate technologist with a deep interest in software architecture, UI/UX design, and creating impactful digital experiences. I thrive in environments where I can solve challenging problems.</p>
+                
+                <h3 style="margin-top: 20px;">Career Goal</h3>
+                <p id="careerGoal">My goal is to continuously grow as a developer, architecting robust systems that make a real difference, while mentoring others and contributing to the tech community.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Education Section -->
+    <section id="education" class="education-section">
+        <div class="sec-label">Academic Background</div>
+        <h2 class="sec-title">My <span>Education</span></h2>
+        <div class="divider"></div>
+        
+        <div class="timeline" id="educationContainer">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- 4. Experience Section -->
+    <section id="experience" class="experience-section">
+        <div class="sec-label">Professional Journey</div>
+        <h2 class="sec-title">Work <span>Experience</span></h2>
+        <div class="divider"></div>
+        
+        <div class="timeline" id="experienceContainer">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- 5. Skills Section -->
+    <section id="skills" class="skills-section">
+        <div class="sec-label">Technical Arsenal</div>
+        <h2 class="sec-title">My <span>Skills</span></h2>
+        <div class="divider"></div>
+        
+        <div class="skills-container" id="skillsContainer">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- 6. Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="sec-label">My Work</div>
+        <h2 class="sec-title">Featured <span>Projects</span></h2>
+        <div class="divider"></div>
+        
+        <div class="projects-grid" id="projectsContainer">
+            <!-- Populated by JS -->
+        </div>
+        <div id="projectsPagination" style="display: flex; justify-content: center; gap: 15px; margin-top: 40px; align-items: center;">
+            <!-- Pagination Controls Populated by JS -->
+        </div>
+    </section>
+
+    <!-- 6. Certifications Section -->
+    <section id="certifications" class="container">
+        <div class="sec-label">My Qualifications</div>
+        <h2 class="sec-title">Featured <span>Certifications</span></h2>
+        <div class="divider"></div>
+        
+        <div class="projects-grid" id="certificationsContainer">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- 7. Achievements Section -->
+    <section id="achievements" class="container">
+        <div class="sec-label">Milestones</div>
+        <h2 class="sec-title">Key <span>Achievements</span></h2>
+        <div class="divider"></div>
+        
+        <div class="timeline" id="achievementsContainer">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- 8. Resume Section -->
+    <section id="resume" class="resume-section">
+        <div class="sec-label">Hire Me</div>
+        <h2 class="sec-title">My <span>Resume</span></h2>
+        <div class="divider"></div>
+        
+        <div class="resume-card glass-card">
+            <i class="fa-solid fa-file-pdf resume-icon"></i>
+            <h3>My Resume</h3>
+            <p>Get a detailed overview of my professional experience, education, and technical skills.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
+                <a href="#" id="resumeViewBtn" class="btn btn-outline" target="_blank"><i class="fa-solid fa-eye"></i> View Resume</a>
+                <a href="#" id="resumeLink" class="btn btn-primary" download><i class="fa-solid fa-download"></i> Download PDF</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8 & 9. Contact & Socials Section -->
+    <section id="contact" class="contact-section">
+        <div class="sec-label">Get in Touch</div>
+        <h2 class="sec-title">Contact <span>Me</span></h2>
+        <div class="divider"></div>
+        
+        <div class="contact-container">
+            <div class="contact-info glass-card">
+                <h3>Let's Talk</h3>
+                <p>Feel free to reach out for collaborations or just a friendly chat.</p>
+                
+                <div class="contact-item">
+                    <div class="icon-wrap"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                        <h4>Email</h4>
+                        <p id="contactEmail">your.email@example.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon-wrap"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p id="contactPhone">+91 98765 43210</p>
+                    </div>
+                </div>
+
+                <!-- Social Media Links -->
+                <div class="social-links">
+                    <a href="#" id="socialGithub" target="_blank"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" id="socialLinkedin" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" id="socialTwitter" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" id="socialInstagram" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <form class="contact-form glass-card reveal" id="contactForm" method="POST">
+                <!-- FormSubmit Configuration -->
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_subject" value="New Message from Portfolio!">
+
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Your Name. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

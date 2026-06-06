@@ -1,0 +1,129 @@
+{
+  "adminPassword": "1234",
+  "heroName": "Your Full Name",
+  "heroRole": "Professional Title (e.g. Software Engineer)",
+  "heroBio": "I am a passionate developer dedicated to building elegant, high-performance, and scalable web applications. I turn complex problems into beautiful, intuitive designs.",
+  "aboutText": "Hello! I am a passionate technologist with a deep interest in software architecture, UI/UX design, and creating impactful digital experiences. I thrive in environments where I can solve challenging problems.",
+  "careerGoal": "My goal is to continuously grow as a developer, architecting robust systems that make a real difference, while mentoring others and contributing to the tech community.",
+  "contactEmail": "dhananjayranate25@gmail.com",
+  "contactPhone": "+91 98765 43210",
+  "showAbout": true,
+  "showEducation": true,
+  "showExperience": true,
+  "showSkills": true,
+  "showProjects": true,
+  "showCertifications": true,
+  "showAchievements": true,
+  "showResume": true,
+  "showContact": true,
+  "resumeLink": "uploads/1780731970302_Dhananjay_CV.pdf",
+  "socialGithub": "#",
+  "socialLinkedin": "#",
+  "socialTwitter": "#",
+  "socialInstagram": "#",
+  "education": [
+    {
+      "date": "2020 - 2024",
+      "title": "Bachelor of Technology in Computer Science",
+      "place": "University Name",
+      "desc": "Graduated with honors. Specialized in Web Technologies and Artificial Intelligence."
+    },
+    {
+      "date": "2018 - 2020",
+      "title": "Higher Secondary Education",
+      "place": "College Name",
+      "desc": "Completed pre-university education with a focus on Science and Mathematics."
+    }
+  ],
+  "experience": [
+    {
+      "date": "2024 - Present",
+      "title": "Software Engineer",
+      "place": "Tech Company Inc.",
+      "desc": "Developed and maintained scalable web applications. Collaborated with cross-functional teams to deliver high-quality software solutions."
+    },
+    {
+      "date": "2023 - 2024",
+      "title": "Frontend Developer Intern",
+      "place": "Creative Agency",
+      "desc": "Built responsive and interactive user interfaces using modern JavaScript frameworks."
+    }
+  ],
+  "projects": [
+    {
+      "title": "E-Commerce Platform",
+      "link": "https://github.com/dhananjayranate-25/Smart-AI-Powered-Intelligent-Road-Pothole-Detection-And-Road-Repair-Monitoring-System",
+      "liveLink": "https://shivsrushti-boyz.onrender.com/",
+      "tags": "React, Node.js, MongoDB",
+      "desc": "A full-stack e-commerce solution with payment integration, user authentication, and admin dashboard."
+    },
+    {
+      "title": "Portfolio Website",
+      "link": "https://github.com/dhananjayranate-25/Smart-AI-Powered-Intelligent-Road-Pothole-Detection-And-Road-Repair-Monitoring-System",
+      "liveLink": "",
+      "tags": "HTML, CSS, JS",
+      "desc": "A modern, highly aesthetic portfolio to showcase skills, experience, and creative design capabilities."
+    }
+  ],
+  "skills": [
+    {
+      "category": "Frontend Development",
+      "items": [
+        {
+          "name": "HTML & CSS",
+          "percent": "95"
+        },
+        {
+          "name": "JavaScript",
+          "percent": "90"
+        },
+        {
+          "name": "React / Next.js",
+          "percent": "85"
+        }
+      ]
+    },
+    {
+      "category": "Backend & Tools",
+      "items": [
+        {
+          "name": "Node.js / Express",
+          "percent": "80"
+        },
+        {
+          "name": "Database (SQL/NoSQL)",
+          "percent": "75"
+        },
+        {
+          "name": "Git & GitHub",
+          "percent": "90"
+        }
+      ]
+    },
+    {
+      "category": "AI tools",
+      "items": [
+        {
+          "name": "agentic ai",
+          "percent": "90"
+        }
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "",
+      "issuer": "",
+      "date": "",
+      "image": "",
+      "link": ""
+    }
+  ],
+  "achievements": [
+    {
+      "title": "",
+      "date": "",
+      "desc": ""
+    }
+  ]
+}
