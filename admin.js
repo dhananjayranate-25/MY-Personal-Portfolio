@@ -49,6 +49,7 @@ function populateForm(data) {
     document.getElementById('careerGoal').value = data.careerGoal || '';
     document.getElementById('contactEmail').value = data.contactEmail || '';
     document.getElementById('contactPhone').value = data.contactPhone || '';
+    document.getElementById('heroImage').value = data.heroImage || '';
 
     // Toggles
     document.getElementById('showAbout').checked = data.showAbout !== false;
@@ -190,6 +191,7 @@ async function saveForm() {
         careerGoal: document.getElementById('careerGoal').value,
         contactEmail: document.getElementById('contactEmail').value,
         contactPhone: document.getElementById('contactPhone').value,
+        heroImage: document.getElementById('heroImage').value,
         showAbout: document.getElementById('showAbout').checked,
         showEducation: document.getElementById('showEducation').checked,
         showExperience: document.getElementById('showExperience').checked,
