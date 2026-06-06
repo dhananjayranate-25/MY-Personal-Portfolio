@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             <div class="timeline-date" style="color: #00d4ff; font-weight: bold; margin-bottom: 5px;">${item.date}</div>
                             <h3 style="margin-bottom: 5px;">${item.title}</h3>
                             <p class="timeline-place" style="font-style: italic; opacity: 0.8; margin-bottom: 10px;">${item.place}</p>
-                            <p>${item.desc}</p>
+                            <p>${item.desc ? item.desc.replace(/\n/g, '<br>') : ''}</p>
                         </div>
                     `).join('');
                 }
@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             <div class="timeline-date" style="color: #00d4ff; font-weight: bold; margin-bottom: 5px;">${item.date}</div>
                             <h3 style="margin-bottom: 5px;">${item.title}</h3>
                             <p class="timeline-place" style="font-style: italic; opacity: 0.8; margin-bottom: 10px;">${item.place}</p>
-                            <p>${item.desc}</p>
+                            <p>${item.desc ? item.desc.replace(/\n/g, '<br>') : ''}</p>
                         </div>
                     `).join('');
                 }
@@ -269,7 +269,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             <div class="timeline-dot"></div>
                             <div class="timeline-date" style="color: #00d4ff; font-weight: bold; margin-bottom: 5px;">${ach.date}</div>
                             <h3 style="margin-bottom: 10px;">${ach.title}</h3>
-                            <p>${ach.desc}</p>
+                            <p>${ach.desc ? ach.desc.replace(/\n/g, '<br>') : ''}</p>
                         </div>
                     `).join('');
                 }
