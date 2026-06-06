@@ -247,17 +247,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                     skillsContainer.innerHTML = data.skills.map((cat, i) => `
                         <div class="skill-category glass-card" data-aos="fade-up" data-aos-delay="${i * 100}">
                             <h3 style="margin-bottom: 20px; color: #00d4ff; border-bottom: 1px solid rgba(0,212,255,0.2); padding-bottom: 10px;">${cat.category}</h3>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
                             ${cat.items.map(skill => `
-                                <div class="skill-bar-wrap" style="margin-bottom: 15px;">
-                                    <div class="skill-info" style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.9rem;">
-                                        <span>${skill.name}</span>
-                                        <span style="color: #00d4ff;">${skill.percent}%</span>
-                                    </div>
-                                    <div class="skill-bar-bg" style="width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
-                                        <div class="skill-bar-fill" style="width: 0%; height: 100%; background: linear-gradient(90deg, #00d4ff, #007bff); border-radius: 4px; transition: width 1.5s ease-out;" data-width="${skill.percent}%"></div>
-                                    </div>
-                                </div>
+                                <span style="background: rgba(108, 99, 255, 0.15); border: 1px solid rgba(108, 99, 255, 0.3); color: #f0f4ff; padding: 6px 14px; border-radius: 20px; font-size: 0.9rem; letter-spacing: 0.5px; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(0, 212, 255, 0.2)'; this.style.borderColor='rgba(0, 212, 255, 0.5)'" onmouseout="this.style.background='rgba(108, 99, 255, 0.15)'; this.style.borderColor='rgba(108, 99, 255, 0.3)'">
+                                    ${skill.name}
+                                </span>
                             `).join('')}
+                            </div>
                         </div>
                     `).join('');
                 }
