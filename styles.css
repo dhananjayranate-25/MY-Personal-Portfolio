@@ -397,14 +397,15 @@ h1 span {
   height: 100%;
   border-radius: 50%;
   position: relative;
-  padding: 10px;
-  background: linear-gradient(45deg, var(--accent), transparent);
-  animation: rotateRing 10s linear infinite;
+  padding: 4px; /* Space for the gradient border */
+  background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
+  animation: spin 6s linear infinite;
+  z-index: 2;
 }
 
-@keyframes rotateRing {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .hero-photo-inner {
@@ -418,12 +419,12 @@ h1 span {
   align-items: center;
   position: relative;
   z-index: 2;
-  animation: reverseRotate 10s linear infinite;
+  animation: spin-reverse 6s linear infinite;
 }
 
-@keyframes reverseRotate {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(-360deg); }
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
 }
 
 .photo-placeholder {
