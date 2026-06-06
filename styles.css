@@ -58,6 +58,14 @@ body {
 /* -------------------
    TYPOGRAPHY
 ------------------- */
+p {
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+  color: var(--muted);
+}
+.timeline-item p, .project-card p, .glass-card p {
+  line-height: 2.0;
+}
 h1, h2, h3, h4, h5, h6, .logo, .sec-title {
   font-family: 'Space Grotesk', sans-serif;
 }
