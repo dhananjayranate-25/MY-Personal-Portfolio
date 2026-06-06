@@ -75,6 +75,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (data.heroRole) document.getElementById('heroRole').textContent = data.heroRole;
             if (data.heroBio) document.getElementById('heroBio').textContent = data.heroBio;
             if (data.aboutText) document.getElementById('aboutText').textContent = data.aboutText;
+            
+            if (data.heroImage) {
+                const hPhoto = document.getElementById('heroPhoto');
+                const pPlaceholder = document.querySelector('.photo-placeholder');
+                if (hPhoto && pPlaceholder) {
+                    hPhoto.src = data.heroImage;
+                    hPhoto.style.display = 'block';
+                    pPlaceholder.style.display = 'none';
+                }
+            }
             if (data.careerGoal) document.getElementById('careerGoal').textContent = data.careerGoal;
             
             // Render Contact Info
