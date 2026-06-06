@@ -314,7 +314,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Secret Admin Access: Triple click on hero image
     const adminTrigger = document.getElementById('adminTrigger');
     if (adminTrigger) {
-        adminTrigger.style.cursor = 'pointer';
         let clickCount = 0;
         let clickTimeout;
         
