@@ -32,6 +32,15 @@ body {
   color: var(--text);
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
+  background: linear-gradient(-45deg, #0a0f16, #0e1621, #08121a, #0d1a26);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 /* Custom Scrollbar */
@@ -57,19 +66,27 @@ h1, h2, h3, h4, h5, h6, .logo, .sec-title {
    UTILITIES
 ------------------- */
 .glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 16px;
   padding: 30px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+  animation: floatAmbient 6s ease-in-out infinite alternate;
+}
+
+@keyframes floatAmbient {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-8px); }
 }
 
 .glass-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(108, 99, 255, 0.4);
+  transform: translateY(-15px) scale(1.03) !important;
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 15px 40px rgba(0, 212, 255, 0.15);
+  animation-play-state: paused;
 }
 
 .btn {
@@ -89,14 +106,24 @@ h1, h2, h3, h4, h5, h6, .logo, .sec-title {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent), #8b85ff);
+  background: linear-gradient(45deg, var(--accent), #007bff);
+  background-size: 200% auto;
   color: #fff;
-  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+  border: none;
+  transition: all 0.4s ease;
+  animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 10px rgba(0, 212, 255, 0.4); }
+  50% { box-shadow: 0 0 25px rgba(0, 212, 255, 0.8); }
+  100% { box-shadow: 0 0 10px rgba(0, 212, 255, 0.4); }
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(108, 99, 255, 0.6);
+  background-position: right center;
+  color: #fff;
+  transform: translateY(-4px) scale(1.05);
 }
 
 .btn-outline {
@@ -153,38 +180,43 @@ nav {
   position: fixed;
   top: 0;
   width: 100%;
-  z-index: 1000;
-  padding: 16px 5%;
+  padding: 15px 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  backdrop-filter: blur(20px);
   background: rgba(8, 11, 18, 0.8);
-  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1000;
+  transition: all 0.4s ease;
+  position: relative;
 }
 
 .logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
   font-weight: 700;
-  font-size: 1.5rem;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #fff;
+  letter-spacing: -0.5px;
 }
 
 .nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   gap: 30px;
   list-style: none;
 }
 
 .nav-links a {
-  color: var(--text);
+  color: var(--text-light);
   text-decoration: none;
-  font-size: 0.95rem;
   font-weight: 500;
-  transition: color 0.3s ease;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  position: relative;
 }
-
 .nav-links a:hover {
   color: var(--accent2);
 }
@@ -264,7 +296,7 @@ nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 100px; /* Offset for nav */
+  padding-top: 100px;
 }
 
 .hero-bg {
@@ -360,37 +392,36 @@ h1 span {
 }
 
 .hero-photo-ring {
-  width: 100%;
-  height: 100%;
+  height: 350px;
   border-radius: 50%;
   position: relative;
-  z-index: 2;
-  padding: 4px; /* Space for the gradient border */
-  background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
-  animation: spin 6s linear infinite;
+  padding: 10px;
+  background: linear-gradient(45deg, var(--accent), transparent);
+  animation: rotateRing 10s linear infinite;
 }
 
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@keyframes rotateRing {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 .hero-photo-inner {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: var(--bg); /* To cover the inner part of the gradient */
   overflow: hidden;
+  background-color: var(--bg);
   display: flex;
-  align-items: center;
   justify-content: center;
-  /* Cancel the rotation for the inner content so image stays upright */
-  animation: spin-reverse 6s linear infinite;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  animation: reverseRotate 10s linear infinite;
 }
 
-@keyframes spin-reverse {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
+@keyframes reverseRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
 }
 
 .photo-placeholder {
@@ -475,7 +506,7 @@ h1 span {
 
 .timeline-dot {
   position: absolute;
-  left: 13px; /* 20px (line) - 7px (radius) */
+  left: 13px;
   top: 35px;
   width: 16px;
   height: 16px;
@@ -547,7 +578,7 @@ h1 span {
 
 .skill-bar-fill {
   height: 100%;
-  width: 0; /* Animated via JS */
+  width: 0;
   background: linear-gradient(90deg, var(--accent), var(--accent2));
   border-radius: 4px;
   transition: width 1.5s cubic-bezier(0.1, 0.5, 0.2, 1);

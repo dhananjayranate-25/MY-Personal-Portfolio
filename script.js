@@ -11,21 +11,24 @@ window.renderProjects = function() {
     const endIndex = startIndex + projectsPerPage;
     const currentProjects = allProjects.slice(startIndex, endIndex);
 
-    projContainer.innerHTML = currentProjects.map(proj => `
-        <div class="project-card glass-card reveal active">
-            <div class="project-content">
-                <h3>${proj.title}</h3>
-                <p>${proj.desc}</p>
-                <div class="project-tags">
-                    ${proj.tags.split(',').map(tag => `<span>${tag.trim()}</span>`).join('')}
-                </div>
-                <div style="display: flex; gap: 10px; margin-top: 15px;">
-                    <a href="${proj.link}" class="btn btn-outline" target="_blank">View Project</a>
-                    ${proj.liveLink ? `<a href="${proj.liveLink}" class="btn btn-outline" target="_blank"><i class="fa-solid fa-globe"></i> Live</a>` : ''}
+    if (currentProjects) {
+        const projectsHtml = currentProjects.map((proj, index) => `
+            <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="${index * 100}">
+                <div class="project-content" style="padding: 20px;">
+                    <h3 style="margin-bottom: 10px;">${proj.title}</h3>
+                    <p style="margin-bottom: 15px; font-size: 0.95rem; opacity: 0.9;">${proj.desc || proj.description || ''}</p>
+                    <div class="project-tags" style="margin-bottom: 15px;">
+                        ${(proj.tags ? proj.tags.split(',') : []).map(tag => `<span class="tech-tag" style="background: rgba(0, 212, 255, 0.1); color: #00d4ff; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; margin-right: 5px; display: inline-block; margin-bottom: 5px;">${tag.trim()}</span>`).join('')}
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        ${proj.link ? `<a href="${proj.link}" class="btn btn-outline" target="_blank" style="padding: 8px 15px; font-size: 0.9rem;">View Code</a>` : ''}
+                        ${proj.liveLink ? `<a href="${proj.liveLink}" class="btn btn-primary" target="_blank" style="padding: 8px 15px; font-size: 0.9rem;"><i class="fa-solid fa-globe"></i> Live</a>` : ''}
+                    </div>
                 </div>
             </div>
-        </div>
-    `).join('');
+        `).join('');
+        projContainer.innerHTML = projectsHtml;
+    }
 
     // Pagination controls
     const totalPages = Math.ceil(allProjects.length / projectsPerPage);
@@ -52,6 +55,17 @@ window.changeProjectPage = function(page) {
 
 document.addEventListener('DOMContentLoaded', async () => {
     
+    // Initialize AOS
+    if(window.AOS) {
+        AOS.init({
+            once: false,
+            mirror: true,
+            offset: 50,
+            duration: 1000,
+            easing: 'ease-out-back',
+        });
+    }
+
     // Fetch data from server
     try {
         const response = await fetch('/api/data');
@@ -67,7 +81,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (data.contactEmail) {
                 document.getElementById('contactEmail').innerText = data.contactEmail;
                 
-                // Set up FormSubmit dynamically
+                // Form submission via AJAX
                 const contactForm = document.getElementById('contactForm');
                 if (contactForm) {
                     contactForm.action = `https://formsubmit.co/ajax/${data.contactEmail}`;
@@ -91,8 +105,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         })
                         .then(response => response.json())
                         .then(resData => {
-                            // First time requires activation
-                            if (resData.success === "false" || resData.message.includes("activate")) {
+                            if (resData.success === "false" || (resData.message && resData.message.includes("activate"))) {
                                 alert("Almost done! Please check your Gmail (" + data.contactEmail + ") for an Activation link from FormSubmit.");
                             } else {
                                 alert("Message sent successfully! Thank you.");
@@ -143,42 +156,48 @@ document.addEventListener('DOMContentLoaded', async () => {
                 
                 // Hide/show links in nav pointing to this section
                 document.querySelectorAll(`a[href="#${id}"]`).forEach(el => {
-                    el.style.display = isVisible === false ? 'none' : 'inline-block';
+                    if (el.parentElement && el.parentElement.tagName === 'LI') {
+                        el.parentElement.style.display = isVisible === false ? 'none' : 'block';
+                    } else {
+                        el.style.display = isVisible === false ? 'none' : 'block';
+                    }
                 });
             }
 
             // Render Education
             if (data.education) {
                 const edContainer = document.getElementById('educationContainer');
-                edContainer.innerHTML = data.education.map(item => `
-                    <div class="timeline-item glass-card reveal">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date">${item.date}</div>
-                        <h3>${item.title}</h3>
-                        <p class="timeline-place">${item.place}</p>
-                        <p>${item.desc}</p>
-                    </div>
-                `).join('');
+                if(edContainer) {
+                    edContainer.innerHTML = data.education.map((item, i) => `
+                        <div class="timeline-item glass-card" data-aos="fade-up" data-aos-delay="${i * 100}">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-date" style="color: #00d4ff; font-weight: bold; margin-bottom: 5px;">${item.date}</div>
+                            <h3 style="margin-bottom: 5px;">${item.title}</h3>
+                            <p class="timeline-place" style="font-style: italic; opacity: 0.8; margin-bottom: 10px;">${item.place}</p>
+                            <p>${item.desc}</p>
+                        </div>
+                    `).join('');
+                }
             }
 
             // Render Certifications
-            if (data.certifications) {
+            if (data.certifications && data.certifications.length > 0) {
                 const certContainer = document.getElementById('certificationsContainer');
                 if (certContainer) {
-                    certContainer.innerHTML = data.certifications.map(cert => `
-                        <div class="project-card glass-card reveal">
+                    certContainer.innerHTML = data.certifications.map((cert, index) => `
+                        <div class="project-card glass-card" data-aos="flip-up" data-aos-delay="${index * 100}">
                             ${cert.image ? 
                                 `<div style="width: 100%; height: 200px; overflow: hidden; border-radius: 8px 8px 0 0;">
-                                    <img src="${cert.image}" alt="Certificate" style="width: 100%; height: 100%; object-fit: cover;">
+                                    <img src="${cert.image}" alt="${cert.title}" style="width: 100%; height: 100%; object-fit: cover;">
                                  </div>` : 
-                                `<div class="project-img" style="height: 150px; font-size: 3rem;">
-                                    <i class="fa-solid fa-certificate"></i>
+                                `<div class="project-img" style="height: 150px; font-size: 3rem; display: flex; align-items: center; justify-content: center; background: rgba(0,212,255,0.1);">
+                                    <i class="fa-solid fa-certificate" style="color: #00d4ff;"></i>
                                  </div>`
                             }
-                            <div class="project-content">
+                            <div class="project-content" style="padding: 20px;">
                                 <h3 style="margin-bottom: 5px;">${cert.title}</h3>
                                 <p style="color: #00d4ff; margin-bottom: 5px;"><strong>${cert.issuer}</strong></p>
-                                <p style="margin-bottom: 15px;">${cert.date}</p>
+                                <p style="margin-bottom: 15px; opacity: 0.8;">${cert.date}</p>
                                 ${cert.link ? `<a href="${cert.link}" target="_blank" class="btn btn-outline" style="padding: 5px 15px; font-size: 0.9rem;">View Certificate</a>` : ''}
                             </div>
                         </div>
@@ -189,34 +208,40 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Render Experience
             if (data.experience) {
                 const expContainer = document.getElementById('experienceContainer');
-                expContainer.innerHTML = data.experience.map(item => `
-                    <div class="timeline-item glass-card reveal">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date">${item.date}</div>
-                        <h3>${item.title}</h3>
-                        <p class="timeline-place">${item.place}</p>
-                        <p>${item.desc}</p>
-                    </div>
-                `).join('');
+                if(expContainer) {
+                    expContainer.innerHTML = data.experience.map((item, i) => `
+                        <div class="timeline-item glass-card" data-aos="fade-up" data-aos-delay="${i * 100}">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-date" style="color: #00d4ff; font-weight: bold; margin-bottom: 5px;">${item.date}</div>
+                            <h3 style="margin-bottom: 5px;">${item.title}</h3>
+                            <p class="timeline-place" style="font-style: italic; opacity: 0.8; margin-bottom: 10px;">${item.place}</p>
+                            <p>${item.desc}</p>
+                        </div>
+                    `).join('');
+                }
             }
 
             // Render Skills
             if (data.skills) {
                 const skillsContainer = document.getElementById('skillsContainer');
-                skillsContainer.innerHTML = data.skills.map(cat => `
-                    <div class="skill-category glass-card reveal">
-                        <h3>${cat.category}</h3>
-                        ${cat.items.map(skill => `
-                            <div class="skill-bar-wrap">
-                                <div class="skill-info">
-                                    <span>${skill.name}</span>
-                                    <span>${skill.percent}%</span>
+                if(skillsContainer) {
+                    skillsContainer.innerHTML = data.skills.map((cat, i) => `
+                        <div class="skill-category glass-card" data-aos="fade-up" data-aos-delay="${i * 100}">
+                            <h3 style="margin-bottom: 20px; color: #00d4ff; border-bottom: 1px solid rgba(0,212,255,0.2); padding-bottom: 10px;">${cat.category}</h3>
+                            ${cat.items.map(skill => `
+                                <div class="skill-bar-wrap" style="margin-bottom: 15px;">
+                                    <div class="skill-info" style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.9rem;">
+                                        <span>${skill.name}</span>
+                                        <span style="color: #00d4ff;">${skill.percent}%</span>
+                                    </div>
+                                    <div class="skill-bar-bg" style="width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                                        <div class="skill-bar-fill" style="width: 0%; height: 100%; background: linear-gradient(90deg, #00d4ff, #007bff); border-radius: 4px; transition: width 1.5s ease-out;" data-width="${skill.percent}%"></div>
+                                    </div>
                                 </div>
-                                <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="${skill.percent}%"></div></div>
-                            </div>
-                        `).join('')}
-                    </div>
-                `).join('');
+                            `).join('')}
+                        </div>
+                    `).join('');
+                }
             }
 
             // Render Projects
@@ -225,21 +250,28 @@ document.addEventListener('DOMContentLoaded', async () => {
                 renderProjects();
             }
 
-
             // Render Achievements
             if (data.achievements) {
                 const achContainer = document.getElementById('achievementsContainer');
                 if (achContainer) {
-                    achContainer.innerHTML = data.achievements.map(ach => `
-                        <div class="timeline-item glass-card reveal">
+                    achContainer.innerHTML = data.achievements.map((ach, i) => `
+                        <div class="timeline-item glass-card" data-aos="fade-up" data-aos-delay="${i * 100}">
                             <div class="timeline-dot"></div>
-                            <div class="timeline-date">${ach.date}</div>
-                            <h3>${ach.title}</h3>
+                            <div class="timeline-date" style="color: #00d4ff; font-weight: bold; margin-bottom: 5px;">${ach.date}</div>
+                            <h3 style="margin-bottom: 10px;">${ach.title}</h3>
                             <p>${ach.desc}</p>
                         </div>
                     `).join('');
                 }
             }
+            
+            // Trigger skill bars animation after a slight delay
+            setTimeout(() => {
+                document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-width');
+                });
+            }, 500);
+            
         }
     } catch (err) {
         console.error('Error fetching data:', err);
@@ -248,78 +280,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 1. Mobile Menu Toggle
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobile-menu');
-    const mobileLinks = mobileMenu.querySelectorAll('a');
-
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('open');
-        mobileMenu.classList.toggle('open');
-    });
-
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('open');
-            mobileMenu.classList.remove('open');
-        });
-    });
-
-    // 2. Dynamic Scroll Reveal
-    // Automatically add 'reveal' class to main elements to animate them on scroll
-    const revealElements = document.querySelectorAll('.sec-label, .sec-title, .divider, .glass-card');
-    revealElements.forEach(el => el.classList.add('reveal'));
-
-    const revealOptions = {
-        threshold: 0.15,
-        rootMargin: "0px 0px -50px 0px"
-    };
-
-    const revealOnScroll = new IntersectionObserver(function(entries, observer) {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) {
-                return;
-            } else {
-                entry.target.classList.add('active');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, revealOptions);
-
-    revealElements.forEach(el => {
-        revealOnScroll.observe(el);
-    });
-
-    // 3. Skill Bar Animation
-    const skillBars = document.querySelectorAll('.skill-bar-fill');
     
-    const skillOptions = {
-        threshold: 0.5
-    };
+    if(hamburger && mobileMenu) {
+        const mobileLinks = mobileMenu.querySelectorAll('a');
 
-    const fillSkills = new IntersectionObserver(function(entries, observer) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const bar = entry.target;
-                const width = bar.getAttribute('data-width');
-                bar.style.width = width;
-                observer.unobserve(bar);
-            }
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
         });
-    }, skillOptions);
 
-    skillBars.forEach(bar => {
-        fillSkills.observe(bar);
-    });
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('open');
+                mobileMenu.classList.remove('open');
+            });
+        });
+    }
 
     // Navbar background blur on scroll
     const nav = document.querySelector('nav');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            nav.style.background = 'rgba(8, 11, 18, 0.95)';
-            nav.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
-        } else {
-            nav.style.background = 'rgba(8, 11, 18, 0.8)';
-            nav.style.boxShadow = 'none';
-        }
-    });
+    if(nav) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(8, 11, 18, 0.95)';
+                nav.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
+            } else {
+                nav.style.background = 'rgba(8, 11, 18, 0.8)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    }
 
     // Secret Admin Access: Triple click on hero image
     const adminTrigger = document.getElementById('adminTrigger');
@@ -333,28 +323,33 @@ document.addEventListener('DOMContentLoaded', async () => {
             clearTimeout(clickTimeout);
             
             if (clickCount >= 3) {
-                // If already logged in this session, skip password
                 if (sessionStorage.getItem('isAdmin') === 'true') {
                     window.location.href = 'admin.html';
                 } else {
-                    // Fetch the latest password from data.json before checking
-                    fetch('/api/data').then(res => res.json()).then(data => {
-                        const latestPassword = data.adminPassword || 'admin123';
-                        const password = prompt("Enter Admin Password:");
-                        if (password === latestPassword) {
-                            sessionStorage.setItem('isAdmin', 'true'); // Save session
-                            window.location.href = 'admin.html';
-                        } else if (password !== null) {
-                            alert("Incorrect Password!");
-                        }
-                    }).catch(err => console.error("Error fetching password", err));
+                    const password = prompt("Enter Admin Password:");
+                    if (password !== null) {
+                        fetch('/api/login', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ password })
+                        })
+                        .then(res => res.json())
+                        .then(resData => {
+                            if (resData.success) {
+                                sessionStorage.setItem('isAdmin', 'true');
+                                window.location.href = 'admin.html';
+                            } else {
+                                alert("Incorrect Password!");
+                            }
+                        })
+                        .catch(err => console.error("Error logging in", err));
+                    }
                 }
-                
                 clickCount = 0;
             } else {
                 clickTimeout = setTimeout(() => {
                     clickCount = 0;
-                }, 800); // Reset if not clicked 3 times within 800ms
+                }, 800);
             }
         });
     }

@@ -32,7 +32,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 function populateForm(data) {
     // Security
-    document.getElementById('adminPassword').value = data.adminPassword || 'admin123';
+    fetch('/api/config')
+        .then(res => res.json())
+        .then(config => {
+            document.getElementById('adminPassword').value = config.adminPassword || '1234';
+        })
+        .catch(() => {
+            document.getElementById('adminPassword').value = '1234';
+        });
 
     // Basic fields
     document.getElementById('heroName').value = data.heroName || '';

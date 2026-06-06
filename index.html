@@ -8,11 +8,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <!-- Navbar -->
-    <nav>
+    <nav data-aos="fade-down" data-aos-duration="1000">
         <div class="logo">Portfolio.</div>
         <ul class="nav-links">
             <li><a href="#about">About</a></li>
@@ -52,24 +54,24 @@
         <div class="hero-bg"></div>
         <div class="hero-grid"></div>
         <div class="hero-inner">
-            <div class="hero-content">
-                <div class="badge">
+            <div class="hero-content" data-aos="fade-right" data-aos-duration="1200">
+                <div class="badge" data-aos="fade-down" data-aos-delay="200">
                     <div class="badge-dot"></div>
                     Available for Work
                 </div>
-                <h1>Hello, I'm <br><span id="heroName">Your Full Name</span></h1>
-                <h3 class="hero-role" id="heroRole">Professional Title (e.g. Software Engineer)</h3>
-                <p class="hero-sub" id="heroBio">
+                <h1 data-aos="fade-up" data-aos-delay="400">Hello, I'm <br><span id="heroName">Your Full Name</span></h1>
+                <h3 class="hero-role" id="heroRole" data-aos="fade-up" data-aos-delay="500">Professional Title (e.g. Software Engineer)</h3>
+                <p class="hero-sub" id="heroBio" data-aos="fade-up" data-aos-delay="600">
                     I am a passionate developer dedicated to building elegant, high-performance, and scalable web applications. 
                     I turn complex problems into beautiful, intuitive designs.
                 </p>
-                <div class="btn-row">
+                <div class="btn-row" data-aos="fade-up" data-aos-delay="700">
                     <a href="#contact" class="btn btn-primary">Hire Me</a>
                     <a href="#projects" class="btn btn-outline">View Work</a>
                 </div>
             </div>
 
-            <div class="hero-photo-wrap">
+            <div class="hero-photo-wrap" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="300">
                 <div class="hero-photo-ring" id="adminTrigger" title="Secret Admin Access">
                     <div class="hero-photo-inner">
                         <!-- Placeholder Image -->
@@ -86,26 +88,26 @@
 
     <!-- 2. About Section -->
     <section id="about" class="about-section">
-        <div class="sec-label">Discover</div>
-        <h2 class="sec-title">About <span>Me</span></h2>
-        <div class="divider"></div>
+        <div class="sec-label" data-aos="fade-up">Discover</div>
+        <h2 class="sec-title" data-aos="fade-up" data-aos-delay="100">About <span>Me</span></h2>
+        <div class="divider" data-aos="fade-right" data-aos-delay="200"></div>
         
         <div class="about-grid">
-            <div class="about-text glass-card">
+            <div class="about-text glass-card" data-aos="fade-up" data-aos-delay="300">
                 <h3>My Introduction</h3>
-                <p id="aboutText">Hello! I am a passionate technologist with a deep interest in software architecture, UI/UX design, and creating impactful digital experiences. I thrive in environments where I can solve challenging problems.</p>
+                <p id="aboutText">Hello! I am a passionate technologist...</p>
                 
                 <h3 style="margin-top: 20px;">Career Goal</h3>
-                <p id="careerGoal">My goal is to continuously grow as a developer, architecting robust systems that make a real difference, while mentoring others and contributing to the tech community.</p>
+                <p id="careerGoal">My goal is to continuously grow...</p>
             </div>
         </div>
     </section>
 
     <!-- 3. Education Section -->
     <section id="education" class="education-section">
-        <div class="sec-label">Academic Background</div>
-        <h2 class="sec-title">My <span>Education</span></h2>
-        <div class="divider"></div>
+        <div class="sec-label" data-aos="fade-up">Academic Background</div>
+        <h2 class="sec-title" data-aos="fade-up" data-aos-delay="100">My <span>Education</span></h2>
+        <div class="divider" data-aos="fade-right" data-aos-delay="200"></div>
         
         <div class="timeline" id="educationContainer">
             <!-- Populated by JS -->
@@ -114,9 +116,9 @@
 
     <!-- 4. Experience Section -->
     <section id="experience" class="experience-section">
-        <div class="sec-label">Professional Journey</div>
-        <h2 class="sec-title">Work <span>Experience</span></h2>
-        <div class="divider"></div>
+        <div class="sec-label" data-aos="fade-up">Professional Journey</div>
+        <h2 class="sec-title" data-aos="fade-up" data-aos-delay="100">Work <span>Experience</span></h2>
+        <div class="divider" data-aos="fade-right" data-aos-delay="200"></div>
         
         <div class="timeline" id="experienceContainer">
             <!-- Populated by JS -->
@@ -125,9 +127,9 @@
 
     <!-- 5. Skills Section -->
     <section id="skills" class="skills-section">
-        <div class="sec-label">Technical Arsenal</div>
-        <h2 class="sec-title">My <span>Skills</span></h2>
-        <div class="divider"></div>
+        <div class="sec-label" data-aos="fade-up">Technical Arsenal</div>
+        <h2 class="sec-title" data-aos="fade-up" data-aos-delay="100">My <span>Skills</span></h2>
+        <div class="divider" data-aos="fade-right" data-aos-delay="200"></div>
         
         <div class="skills-container" id="skillsContainer">
             <!-- Populated by JS -->
@@ -136,47 +138,47 @@
 
     <!-- 6. Projects Section -->
     <section id="projects" class="projects-section">
-        <div class="sec-label">My Work</div>
-        <h2 class="sec-title">Featured <span>Projects</span></h2>
-        <div class="divider"></div>
+        <div class="sec-label" data-aos="fade-up">My Work</div>
+        <h2 class="sec-title" data-aos="fade-up" data-aos-delay="100">Featured <span>Projects</span></h2>
+        <div class="divider" data-aos="fade-right" data-aos-delay="200"></div>
         
         <div class="projects-grid" id="projectsContainer">
             <!-- Populated by JS -->
         </div>
-        <div id="projectsPagination" style="display: flex; justify-content: center; gap: 15px; margin-top: 40px; align-items: center;">
+        <div id="projectsPagination" style="display: flex; justify-content: center; gap: 15px; margin-top: 40px; align-items: center;" data-aos="fade-up">
             <!-- Pagination Controls Populated by JS -->
         </div>
     </section>
 
-    <!-- 6. Certifications Section -->
+    <!-- 7. Certifications Section -->
     <section id="certifications" class="container">
-        <div class="sec-label">My Qualifications</div>
-        <h2 class="sec-title">Featured <span>Certifications</span></h2>
-        <div class="divider"></div>
+        <div class="sec-label" data-aos="fade-up">My Qualifications</div>
+        <h2 class="sec-title" data-aos="fade-up" data-aos-delay="100">Featured <span>Certifications</span></h2>
+        <div class="divider" data-aos="fade-right" data-aos-delay="200"></div>
         
         <div class="projects-grid" id="certificationsContainer">
             <!-- Populated by JS -->
         </div>
     </section>
 
-    <!-- 7. Achievements Section -->
+    <!-- 8. Achievements Section -->
     <section id="achievements" class="container">
-        <div class="sec-label">Milestones</div>
-        <h2 class="sec-title">Key <span>Achievements</span></h2>
-        <div class="divider"></div>
+        <div class="sec-label" data-aos="fade-up">Milestones</div>
+        <h2 class="sec-title" data-aos="fade-up" data-aos-delay="100">Key <span>Achievements</span></h2>
+        <div class="divider" data-aos="fade-right" data-aos-delay="200"></div>
         
         <div class="timeline" id="achievementsContainer">
             <!-- Populated by JS -->
         </div>
     </section>
 
-    <!-- 8. Resume Section -->
+    <!-- 9. Resume Section -->
     <section id="resume" class="resume-section">
-        <div class="sec-label">Hire Me</div>
-        <h2 class="sec-title">My <span>Resume</span></h2>
-        <div class="divider"></div>
+        <div class="sec-label" data-aos="fade-up">Hire Me</div>
+        <h2 class="sec-title" data-aos="fade-up" data-aos-delay="100">My <span>Resume</span></h2>
+        <div class="divider" data-aos="fade-right" data-aos-delay="200"></div>
         
-        <div class="resume-card glass-card">
+        <div class="resume-card glass-card" data-aos="zoom-in" data-aos-duration="800">
             <i class="fa-solid fa-file-pdf resume-icon"></i>
             <h3>My Resume</h3>
             <p>Get a detailed overview of my professional experience, education, and technical skills.</p>
@@ -187,13 +189,13 @@
         </div>
     </section>
 
-    <!-- 8 & 9. Contact & Socials Section -->
+    <!-- 10. Contact & Socials Section -->
     <section id="contact" class="contact-section">
-        <div class="sec-label">Get in Touch</div>
-        <h2 class="sec-title">Contact <span>Me</span></h2>
-        <div class="divider"></div>
+        <div class="sec-label" data-aos="fade-up">Get in Touch</div>
+        <h2 class="sec-title" data-aos="fade-up" data-aos-delay="100">Contact <span>Me</span></h2>
+        <div class="divider" data-aos="fade-right" data-aos-delay="200"></div>
         
-        <div class="contact-container">
+        <div class="contact-container" data-aos="fade-up" data-aos-delay="300">
             <div class="contact-info glass-card">
                 <h3>Let's Talk</h3>
                 <p>Feel free to reach out for collaborations or just a friendly chat.</p>
@@ -222,7 +224,7 @@
                 </div>
             </div>
             
-            <form class="contact-form glass-card reveal" id="contactForm" method="POST">
+            <form class="contact-form glass-card" id="contactForm" method="POST">
                 <!-- FormSubmit Configuration -->
                 <input type="hidden" name="_captcha" value="false">
                 <input type="hidden" name="_subject" value="New Message from Portfolio!">
@@ -245,6 +247,8 @@
         <p>&copy; 2026 Your Name. All rights reserved.</p>
     </footer>
 
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
