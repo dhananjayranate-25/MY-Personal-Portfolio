@@ -1220,7 +1220,6 @@ footer {
   .nav-logo { font-size: 1.2rem; }
 }
 
-/* JS Animations */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -1230,4 +1229,16 @@ footer {
 .reveal.active {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Touch Device Fixes for Premium UI */
+@media (pointer: coarse), (max-width: 768px) {
+  #mouse-glow {
+    display: none !important;
+  }
+  
+  /* Disable 3D tilt on touch screens for better scrolling performance */
+  .glass-card, .skill-tag-unique, .project-card {
+    transform: none !important;
+  }
 }
