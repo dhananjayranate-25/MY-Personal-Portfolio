@@ -26,8 +26,8 @@ window.renderProjects = function() {
                 <div class="project-content" style="padding: 20px;">
                     <h3 style="margin-bottom: 10px;">${proj.title}</h3>
                     <p style="margin-bottom: 15px; font-size: 0.95rem; opacity: 0.9;">${proj.desc || proj.description || ''}</p>
-                    <div class="project-tags" style="margin-bottom: 15px;">
-                        ${(proj.tags ? proj.tags.split(',') : []).map(tag => `<span class="tech-tag" style="background: rgba(0, 212, 255, 0.1); color: #00d4ff; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; margin-right: 5px; display: inline-block; margin-bottom: 5px;">${tag.trim()}</span>`).join('')}
+                    <div class="project-tags" style="margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 8px;">
+                        ${(proj.tags ? proj.tags.split(',') : []).map(tag => `<span class="skill-tag-unique project-tag-mini">${tag.trim()}</span>`).join('')}
                     </div>
                     <div style="display: flex; gap: 10px; margin-top: 15px;">
                         ${proj.link ? `<a href="${proj.link}" class="btn btn-outline" target="_blank" style="padding: 8px 15px; font-size: 0.9rem;">View Code</a>` : ''}

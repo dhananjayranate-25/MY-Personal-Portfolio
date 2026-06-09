@@ -790,6 +790,26 @@ h1:hover {
     height: 25px;
 }
 
+/* Mini Cyberpunk Tags for Projects */
+.skill-tag-unique.project-tag-mini {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    border-top: 1px solid rgba(0, 212, 255, 0.4);
+    border-bottom: 1px solid rgba(0, 212, 255, 0.4);
+    letter-spacing: 1px;
+}
+
+.skill-tag-unique.project-tag-mini::after {
+    width: 10px;
+    height: 10px;
+}
+
+.skill-tag-unique.project-tag-mini:hover::after {
+    width: 15px;
+    height: 15px;
+}
+
 .skills-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
