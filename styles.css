@@ -1359,14 +1359,21 @@ body.matrix-mode #tsparticles canvas {
   position: absolute;
   right: 20px;
   bottom: 20px;
-  background: transparent;
-  border: none;
-  color: rgba(255,255,255,0.1);
-  font-size: 0.8rem;
+  background: rgba(0, 255, 0, 0.1);
+  border: 1px solid #0f0;
+  color: #0f0;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 5px;
   cursor: pointer;
   transition: 0.3s;
+  box-shadow: 0 0 5px rgba(0, 255, 0, 0.3);
+  z-index: 100;
 }
 .matrix-btn:hover {
-  color: #0f0;
-  text-shadow: 0 0 5px #0f0;
+  background: rgba(0, 255, 0, 0.3);
+  color: #fff;
+  text-shadow: 0 0 5px #fff;
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.6);
 }
