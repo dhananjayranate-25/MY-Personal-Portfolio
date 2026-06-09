@@ -313,6 +313,46 @@ document.addEventListener('DOMContentLoaded', async () => {
         console.error('Error fetching data:', err);
     }
 
+    // --- PREMIUM EFFECTS LOGIC (Spotlight & 3D Tilt) ---
+    document.addEventListener('mousemove', (e) => {
+        const glow = document.getElementById('mouse-glow');
+        if (glow) {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        }
+    });
+
+    const initPremiumEffects = () => {
+        const cards = document.querySelectorAll('.glass-card, .skill-tag-unique, .project-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left; 
+                const y = e.clientY - rect.top;  
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -10; // Max 10deg
+                const rotateY = ((x - centerX) / centerX) * 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                card.style.transition = 'none';
+                card.style.zIndex = '50';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+                card.style.transition = 'transform 0.5s ease';
+                card.style.zIndex = '1';
+            });
+        });
+    };
+    
+    // Initialize effects after a short delay so DOM is populated
+    setTimeout(initPremiumEffects, 1000);
+    // ---------------------------------------------------
+
     // 1. Mobile Menu Toggle
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobile-menu');
