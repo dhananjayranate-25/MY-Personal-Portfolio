@@ -548,6 +548,34 @@ h1 span {
   margin-bottom: 15px;
 }
 
+/* Center timeline for desktop */
+@media (min-width: 769px) {
+  .timeline::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .timeline-item {
+    width: 50%;
+    padding-left: 0;
+  }
+  .timeline-item:nth-child(odd) {
+    align-self: flex-start;
+    padding-right: 40px;
+  }
+  .timeline-item:nth-child(odd) .timeline-dot {
+    left: 100%;
+    transform: translateX(-50%);
+  }
+  .timeline-item:nth-child(even) {
+    align-self: flex-end;
+    padding-left: 40px;
+  }
+  .timeline-item:nth-child(even) .timeline-dot {
+    left: 0;
+    transform: translateX(-50%);
+  }
+}
+
 /* -------------------
    5. SKILLS SECTION
 ------------------- */
