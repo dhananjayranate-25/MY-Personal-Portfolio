@@ -75,38 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
             detectRetina: true
         });
     }
-
-    // 4. Live GitHub Stats
-    const ghRepos = document.getElementById('gh-repos');
-    const ghFollowers = document.getElementById('gh-followers');
-    const ghGists = document.getElementById('gh-gists');
-    
-    if(ghRepos && ghFollowers && ghGists) {
-        fetch('https://api.github.com/users/dhananjayranate-25')
-            .then(res => res.json())
-            .then(data => {
-                if(!data.message) { // Handle API limits
-                    // Animate numbers counting up
-                    function animateValue(obj, start, end, duration) {
-                        let startTimestamp = null;
-                        const step = (timestamp) => {
-                            if (!startTimestamp) startTimestamp = timestamp;
-                            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                            obj.innerHTML = Math.floor(progress * (end - start) + start);
-                            if (progress < 1) {
-                                window.requestAnimationFrame(step);
-                            }
-                        };
-                        window.requestAnimationFrame(step);
-                    }
-                    
-                    animateValue(ghRepos, 0, data.public_repos || 0, 2000);
-                    animateValue(ghFollowers, 0, data.followers || 0, 2000);
-                    animateValue(ghGists, 0, data.public_gists || 0, 2000);
-                }
-            })
-            .catch(err => console.error('GitHub Fetch Error:', err));
-    }
 });
 
 let allProjects = [];
