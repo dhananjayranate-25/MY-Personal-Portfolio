@@ -142,7 +142,19 @@ document.addEventListener('DOMContentLoaded', async () => {
                     };
                 }
             }
-            if (data.contactPhone) document.getElementById('contactPhone').innerText = data.contactPhone;
+            if (data.contactPhone) {
+                const phoneElement = document.getElementById('contactPhone');
+                if (phoneElement) phoneElement.innerText = data.contactPhone;
+                
+                // WhatsApp Integration
+                const waBtn = document.getElementById('whatsappBtn');
+                if (waBtn) {
+                    const waNumber = data.contactPhone.replace(/\D/g, ''); // Extract only digits
+                    const waMessage = "Hello Dhananjay, we reviewed your profile and would like to connect with you for further discussion.";
+                    waBtn.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+                }
+            }
+
 
             // Links
             if (data.resumeLink) {
