@@ -505,14 +505,64 @@ h1:hover {
   margin: 0 auto;
 }
 
+/* CYBERPUNK ABOUT CARD OVERRIDE */
+.about-text.glass-card {
+  background: rgba(10, 10, 15, 0.85) !important;
+  border: none !important;
+  border-top: 2px solid #ff00ea !important;
+  border-bottom: 2px solid #00d4ff !important;
+  border-radius: 0 !important;
+  clip-path: polygon(30px 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%, 0 30px);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+  transition: all 0.4s ease;
+  padding: 40px !important;
+}
+
+.about-text.glass-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-top: 2px solid #00d4ff !important;
+  border-bottom: 2px solid #ff00ea !important;
+  box-shadow: 0 15px 40px rgba(255, 0, 234, 0.2) !important;
+}
+
+/* Scanline Animation on Hover */
+.about-text.glass-card::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background: linear-gradient(to bottom, transparent 45%, rgba(255, 0, 234, 0.15) 50%, transparent 55%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.about-text.glass-card:hover::after {
+  opacity: 1;
+  animation: scanline-about 3s linear infinite;
+}
+
+@keyframes scanline-about {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(50%); }
+}
+
 .about-text h3 {
+  font-family: 'Consolas', 'Courier New', monospace;
   font-size: 1.5rem;
   margin-bottom: 15px;
-  color: var(--accent2);
+  color: #ff00ea;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px rgba(255, 0, 234, 0.4);
 }
 
 .about-text p {
-  color: var(--muted);
+  color: #e0e0e0;
   line-height: 1.8;
   font-size: 1.05rem;
 }
