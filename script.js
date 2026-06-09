@@ -75,14 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
             detectRetina: true
         });
     }
-
-    // 5. Matrix Easter Egg
-    const matrixBtn = document.getElementById('matrix-btn');
-    if(matrixBtn) {
-        matrixBtn.addEventListener('click', () => {
-            document.body.classList.toggle('matrix-mode');
-        });
-    }
 });
 
 let allProjects = [];
