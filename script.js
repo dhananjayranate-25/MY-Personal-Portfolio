@@ -98,7 +98,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             
             // Render Contact Info
             if (data.contactEmail) {
-                document.getElementById('contactEmail').innerText = data.contactEmail;
+                const cEmail = document.getElementById('contactEmail');
+                if (cEmail) {
+                    cEmail.innerText = data.contactEmail;
+                    cEmail.href = `mailto:${data.contactEmail}`;
+                }
+                
+                const floatEmail = document.getElementById('floatEmail');
+                if (floatEmail) {
+                    floatEmail.href = `mailto:${data.contactEmail}`;
+                }
                 
                 // Form submission via AJAX
                 const contactForm = document.getElementById('contactForm');
