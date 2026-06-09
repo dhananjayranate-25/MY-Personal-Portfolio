@@ -66,15 +66,36 @@ document.addEventListener('DOMContentLoaded', () => {
             interactivity: {
                 events: {
                     onHover: { enable: true, mode: "grab" },
+                    onClick: { enable: true, mode: "repel" },
                     resize: true
                 },
                 modes: {
-                    grab: { distance: 180, links: { opacity: 0.8 } }
+                    grab: { distance: 180, links: { opacity: 0.8 } },
+                    repel: { distance: 200, duration: 0.4 }
                 }
             },
             detectRetina: true
         });
+        });
     }
+
+    // 4. Shockwave Effect on Click
+    document.addEventListener('click', (e) => {
+        // Create the shockwave element
+        const shockwave = document.createElement('div');
+        shockwave.classList.add('neon-shockwave');
+        // Position it at the mouse click (fixed coordinates)
+        shockwave.style.left = e.clientX + 'px';
+        shockwave.style.top = e.clientY + 'px';
+        
+        // Append to body
+        document.body.appendChild(shockwave);
+        
+        // Remove after animation completes
+        setTimeout(() => {
+            shockwave.remove();
+        }, 600);
+    });
 });
 
 let allProjects = [];
