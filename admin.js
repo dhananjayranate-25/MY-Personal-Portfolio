@@ -304,33 +304,23 @@ window.uploadFile = async function(fileInput, targetSelector) {
     const targetInput = fileInput.parentElement.querySelector(targetSelector) || document.querySelector(targetSelector);
     if (!targetInput) return;
 
+    if (file.size > 3 * 1024 * 1024) {
+        alert("File is too large! Please upload a file smaller than 3MB so it fits in the database.");
+        fileInput.value = "";
+        return;
+    }
+
     const originalValue = targetInput.value;
-    targetInput.value = "Uploading...";
+    targetInput.value = "Converting to Base64...";
 
     const reader = new FileReader();
-    reader.onload = async function(e) {
-        const base64data = e.target.result;
-        try {
-            const response = await fetch('/api/upload', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    filename: file.name,
-                    data: base64data
-                })
-            });
-            const data = await response.json();
-            if (data.url) {
-                targetInput.value = data.url;
-            } else {
-                targetInput.value = originalValue;
-                alert("Upload failed.");
-            }
-        } catch(err) {
-            console.error(err);
-            targetInput.value = originalValue;
-            alert("Error uploading.");
-        }
+    reader.onload = function(e) {
+        targetInput.value = e.target.result;
+    };
+    reader.onerror = function(err) {
+        console.error(err);
+        targetInput.value = originalValue;
+        alert("Error reading file.");
     };
     reader.readAsDataURL(file);
 }
