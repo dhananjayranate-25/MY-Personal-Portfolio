@@ -148,10 +148,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                 
                 // WhatsApp Integration
                 const waBtn = document.getElementById('whatsappBtn');
-                if (waBtn) {
+                const contactWaBtn = document.getElementById('contactWhatsapp');
+                if (waBtn || contactWaBtn) {
                     const waNumber = data.contactPhone.replace(/\D/g, ''); // Extract only digits
                     const waMessage = "Hello Dhananjay, we reviewed your profile and would like to connect with you for further discussion.";
-                    waBtn.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+                    const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+                    if (waBtn) waBtn.href = waUrl;
+                    if (contactWaBtn) contactWaBtn.href = waUrl;
                 }
             }
 
@@ -175,8 +178,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (mainIn) mainIn.href = data.socialLinkedin;
                 if (floatIn) floatIn.href = data.socialLinkedin;
             }
-            if (data.socialTwitter) document.getElementById('socialTwitter').href = data.socialTwitter;
-            if (data.socialInstagram) document.getElementById('socialInstagram').href = data.socialInstagram;
 
             // Section Visibility
             const sections = {
