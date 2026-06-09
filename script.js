@@ -76,7 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
             },
             detectRetina: true
         });
-        });
     }
 
     // 4. Shockwave Effect on Click
