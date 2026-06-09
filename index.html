@@ -151,8 +151,11 @@
         <h2 class="sec-title" data-aos="fade-up" data-aos-delay="100">My <span>Skills</span></h2>
         <div class="divider" data-aos="fade-right" data-aos-delay="200"></div>
         
-        <div class="skills-container" id="skillsContainer">
-            <!-- Populated by JS -->
+        <div class="skills-wrapper" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px; margin-top: 40px;">
+            <div class="skills-container" id="skillsContainer" style="flex: 1; min-width: 300px;">
+                <!-- Populated by JS -->
+            </div>
+            <div id="skill-sphere" style="flex: 1; min-width: 300px; display: flex; justify-content: center; overflow: hidden;" data-aos="zoom-in" data-aos-delay="300"></div>
         </div>
     </section>
 
@@ -278,14 +281,17 @@
         </a>
     </div>
 
-    <footer>
+    <footer style="position: relative; text-align: center; padding: 20px;">
         <p>&copy; 2026 Dhananjay Ranate. All rights reserved.</p>
+        <button id="matrix-btn" class="matrix-btn" title="Initiate Override Protocol">01</button>
     </footer>
 
     <!-- AOS Script -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <!-- tsParticles -->
     <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    <!-- TagCloud -->
+    <script src="https://cdn.jsdelivr.net/npm/TagCloud@2.2.0/dist/TagCloud.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

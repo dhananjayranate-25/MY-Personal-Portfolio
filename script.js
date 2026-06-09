@@ -75,6 +75,41 @@ document.addEventListener('DOMContentLoaded', () => {
             detectRetina: true
         });
     }
+
+    // 4. Sci-Fi UI Sounds
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playBlip() {
+        if(audioCtx.state === 'suspended') audioCtx.resume();
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(800, audioCtx.currentTime); // high pitch
+        oscillator.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.05);
+        gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime); // very quiet
+        gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        oscillator.start();
+        oscillator.stop(audioCtx.currentTime + 0.1);
+    }
+
+    // Attach to all buttons and cards after they load
+    setTimeout(() => {
+        const interactables = document.querySelectorAll('a, button, .btn, .glass-card, .skill-tag-unique');
+        interactables.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                try { playBlip(); } catch(e) {}
+            });
+        });
+    }, 1500);
+
+    // 5. Matrix Easter Egg
+    const matrixBtn = document.getElementById('matrix-btn');
+    if(matrixBtn) {
+        matrixBtn.addEventListener('click', () => {
+            document.body.classList.toggle('matrix-mode');
+        });
+    }
 });
 
 let allProjects = [];
@@ -354,8 +389,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Render Skills
             if (data.skills) {
                 const skillsContainer = document.getElementById('skillsContainer');
+                let allSkillNames = [];
                 if(skillsContainer) {
-                    skillsContainer.innerHTML = data.skills.map((cat, i) => `
+                    skillsContainer.innerHTML = data.skills.map((cat, i) => {
+                        cat.items.forEach(skill => {
+                            if(skill.name) allSkillNames.push(skill.name);
+                        });
+                        return `
                         <div class="skill-category glass-card" data-aos="fade-up" data-aos-delay="${i * 100}">
                             <h3 style="margin-bottom: 20px; color: #00d4ff; border-bottom: 1px solid rgba(0,212,255,0.2); padding-bottom: 10px;">${cat.category}</h3>
                             <div style="display: flex; flex-wrap: wrap; gap: 12px;">
@@ -364,7 +404,20 @@ document.addEventListener('DOMContentLoaded', async () => {
                             `).join('')}
                             </div>
                         </div>
-                    `).join('');
+                    `}).join('');
+                }
+
+                // Initialize 3D Skill Sphere
+                if (typeof TagCloud !== 'undefined' && allSkillNames.length > 0) {
+                    const container = '#skill-sphere';
+                    document.querySelector(container).innerHTML = ''; // clear if re-rendering
+                    TagCloud(container, allSkillNames, {
+                        radius: window.innerWidth < 600 ? 120 : 180,
+                        maxSpeed: 'fast',
+                        initSpeed: 'normal',
+                        direction: 135,
+                        keep: true
+                    });
                 }
             }
 

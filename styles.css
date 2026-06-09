@@ -28,13 +28,20 @@ html {
 }
 
 body {
+  font-family: 'Space Grotesk', sans-serif;
   background-color: var(--bg);
   color: var(--text);
-  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
   overflow-x: hidden;
+  cursor: crosshair;
   background: linear-gradient(-45deg, #0a0f16, #0e1621, #08121a, #0d1a26);
   background-size: 400% 400%;
   animation: gradientBG 15s ease infinite;
+}
+
+/* Hacker Cursor on interactive elements */
+a, button, .btn, .skill-tag-unique, .glass-card {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2300d4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4" y1="12" x2="8" y2="12"></line><line x1="16" y1="12" x2="20" y2="12"></line></svg>') 12 12, pointer !important;
 }
 
 @keyframes gradientBG {
@@ -824,6 +831,25 @@ h1 {
     height: 25px;
 }
 
+/* 3D Sphere Styles */
+.tagcloud {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #00d4ff;
+  text-shadow: 0 0 5px rgba(0, 212, 255, 0.8);
+  margin: 0 auto;
+}
+.tagcloud--item {
+  transition: all 0.3s ease;
+}
+.tagcloud--item:hover {
+  color: #ff00ea;
+  text-shadow: 0 0 15px #ff00ea;
+  transform: scale(1.2);
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23ff00ea" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4" y1="12" x2="8" y2="12"></line><line x1="16" y1="12" x2="20" y2="12"></line></svg>') 12 12, pointer !important;
+}
+
 /* Mini Cyberpunk Tags for Projects */
 .skill-tag-unique.project-tag-mini {
     padding: 6px 12px;
@@ -1297,4 +1323,50 @@ footer {
   width: 0%;
   z-index: 999998;
   transition: width 0.1s ease;
+}
+
+/* -------------------
+   EASTER EGG (MATRIX)
+------------------- */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+body.matrix-mode {
+  background: #000 !important;
+  color: #0f0 !important;
+  font-family: 'VT323', monospace !important;
+}
+body.matrix-mode * {
+  font-family: 'VT323', monospace !important;
+  color: #0f0 !important;
+  border-color: #0f0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  text-shadow: 0 0 5px #0f0 !important;
+}
+body.matrix-mode .glass-card {
+  border: 1px solid #0f0 !important;
+  background: rgba(0, 255, 0, 0.05) !important;
+}
+body.matrix-mode .skill-tag-unique {
+  border: 1px solid #0f0 !important;
+  color: #0f0 !important;
+}
+body.matrix-mode #tsparticles canvas {
+  filter: hue-rotate(100deg) saturate(300%) brightness(150%) !important;
+}
+
+.matrix-btn {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.1);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.matrix-btn:hover {
+  color: #0f0;
+  text-shadow: 0 0 5px #0f0;
 }
