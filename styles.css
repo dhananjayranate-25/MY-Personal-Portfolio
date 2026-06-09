@@ -832,6 +832,75 @@ footer {
   font-size: 0.9rem;
 }
 
+/* Floating Socials */
+.floating-socials {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 1000;
+}
+
+.social-float {
+  width: 55px;
+  height: 55px;
+  color: #FFF;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.social-float:hover {
+  transform: scale(1.1);
+  color: #FFF;
+}
+
+.whatsapp-float {
+  background-color: #25d366;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+}
+.whatsapp-float:hover {
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+}
+
+.linkedin-float {
+  background-color: #0077b5;
+  box-shadow: 0 4px 15px rgba(0, 119, 181, 0.4);
+}
+.linkedin-float:hover {
+  box-shadow: 0 6px 20px rgba(0, 119, 181, 0.6);
+}
+
+.github-float {
+  background-color: #333;
+  box-shadow: 0 4px 15px rgba(51, 51, 51, 0.4);
+}
+.github-float:hover {
+  box-shadow: 0 6px 20px rgba(51, 51, 51, 0.6);
+}
+
+@media (max-width: 600px) {
+  .floating-socials {
+    bottom: 20px;
+    right: 20px;
+    gap: 10px;
+  }
+  .social-float {
+    width: 45px;
+    height: 45px;
+    font-size: 24px;
+  }
+}
+
+
 /* -------------------
    RESPONSIVENESS
 ------------------- */

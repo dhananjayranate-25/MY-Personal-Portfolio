@@ -163,8 +163,18 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const viewBtn = document.getElementById('resumeViewBtn');
                 if (viewBtn) viewBtn.href = data.resumeLink;
             }
-            if (data.socialGithub) document.getElementById('socialGithub').href = data.socialGithub;
-            if (data.socialLinkedin) document.getElementById('socialLinkedin').href = data.socialLinkedin;
+            if (data.socialGithub) {
+                const mainGit = document.getElementById('socialGithub');
+                const floatGit = document.getElementById('floatGithub');
+                if (mainGit) mainGit.href = data.socialGithub;
+                if (floatGit) floatGit.href = data.socialGithub;
+            }
+            if (data.socialLinkedin) {
+                const mainIn = document.getElementById('socialLinkedin');
+                const floatIn = document.getElementById('floatLinkedin');
+                if (mainIn) mainIn.href = data.socialLinkedin;
+                if (floatIn) floatIn.href = data.socialLinkedin;
+            }
             if (data.socialTwitter) document.getElementById('socialTwitter').href = data.socialTwitter;
             if (data.socialInstagram) document.getElementById('socialInstagram').href = data.socialInstagram;
 
