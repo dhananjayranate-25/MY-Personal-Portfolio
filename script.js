@@ -76,33 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4. Sci-Fi UI Sounds
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playBlip() {
-        if(audioCtx.state === 'suspended') audioCtx.resume();
-        const oscillator = audioCtx.createOscillator();
-        const gainNode = audioCtx.createGain();
-        oscillator.type = 'sine';
-        oscillator.frequency.setValueAtTime(800, audioCtx.currentTime); // high pitch
-        oscillator.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.05);
-        gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime); // very quiet
-        gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
-        oscillator.connect(gainNode);
-        gainNode.connect(audioCtx.destination);
-        oscillator.start();
-        oscillator.stop(audioCtx.currentTime + 0.1);
-    }
-
-    // Attach to all buttons and cards after they load
-    setTimeout(() => {
-        const interactables = document.querySelectorAll('a, button, .btn, .glass-card, .skill-tag-unique');
-        interactables.forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                try { playBlip(); } catch(e) {}
-            });
-        });
-    }, 1500);
-
     // 5. Matrix Easter Egg
     const matrixBtn = document.getElementById('matrix-btn');
     if(matrixBtn) {
