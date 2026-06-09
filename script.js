@@ -265,43 +265,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             // Render Skills
             if (data.skills) {
-                const getSkillIcon = (name) => {
-                    const n = name.toLowerCase();
-                    if (n.includes('html')) return { cls: 'fa-brands fa-html5', col: '#e34c26' };
-                    if (n.includes('css')) return { cls: 'fa-brands fa-css3-alt', col: '#264de4' };
-                    if (n.includes('js') || n.includes('javascript')) return { cls: 'fa-brands fa-js', col: '#f7df1e' };
-                    if (n.includes('react')) return { cls: 'fa-brands fa-react', col: '#61dbfb' };
-                    if (n.includes('angular')) return { cls: 'fa-brands fa-angular', col: '#dd1b16' };
-                    if (n.includes('node')) return { cls: 'fa-brands fa-node-js', col: '#68a063' };
-                    if (n.includes('java') && !n.includes('javascript')) return { cls: 'fa-brands fa-java', col: '#f89820' };
-                    if (n.includes('python')) return { cls: 'fa-brands fa-python', col: '#306998' };
-                    if (n.includes('php')) return { cls: 'fa-brands fa-php', col: '#8993be' };
-                    if (n.includes('bootstrap')) return { cls: 'fa-brands fa-bootstrap', col: '#7952b3' };
-                    if (n.includes('git')) return { cls: 'fa-brands fa-git-alt', col: '#f34f29' };
-                    if (n.includes('docker')) return { cls: 'fa-brands fa-docker', col: '#0db7ed' };
-                    if (n.includes('aws')) return { cls: 'fa-brands fa-aws', col: '#ff9900' };
-                    if (n.includes('spring')) return { cls: 'fa-brands fa-envira', col: '#6db33f' };
-                    if (n.includes('sql') || n.includes('database') || n.includes('mongo') || n.includes('mysql')) return { cls: 'fa-solid fa-database', col: '#00758f' };
-                    return { cls: 'fa-solid fa-code', col: '#00d4ff' };
-                };
-
                 const skillsContainer = document.getElementById('skillsContainer');
                 if(skillsContainer) {
                     skillsContainer.innerHTML = data.skills.map((cat, i) => `
                         <div class="skill-category glass-card" data-aos="fade-up" data-aos-delay="${i * 100}">
                             <h3 style="margin-bottom: 20px; color: #00d4ff; border-bottom: 1px solid rgba(0,212,255,0.2); padding-bottom: 10px;">${cat.category}</h3>
-                            <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">
-                            ${cat.items.map(skill => {
-                                const icon = getSkillIcon(skill.name);
-                                return `
-                                <div class="skill-icon-card">
-                                    <div class="icon-circle">
-                                        <i class="${icon.cls}" style="color: ${icon.col};"></i>
-                                    </div>
-                                    <span>${skill.name}</span>
-                                </div>
-                                `;
-                            }).join('')}
+                            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                            ${cat.items.map(skill => `
+                                <span class="skill-tag-unique">${skill.name}</span>
+                            `).join('')}
                             </div>
                         </div>
                     `).join('');
