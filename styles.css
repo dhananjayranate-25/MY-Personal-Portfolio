@@ -98,52 +98,80 @@ h1, h2, h3, h4, h5, h6, .logo, .sec-title {
 }
 
 .btn {
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: 600;
+  position: relative;
+  padding: 12px 28px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-weight: 700;
   font-size: 1rem;
-  cursor: pointer;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: crosshair;
   text-decoration: none;
-  transition: 0.3s ease;
-  border: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  font-family: 'Inter', sans-serif;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  outline: none;
+  transition: all 0.3s ease;
+  z-index: 1;
 }
 
 .btn-primary {
-  background: linear-gradient(45deg, var(--accent), #007bff);
-  background-size: 200% auto;
-  color: #fff;
-  border: none;
-  transition: all 0.4s ease;
-  animation: pulseGlow 2s infinite;
+  color: #000;
+  background: #00d4ff;
+  clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
 }
 
-@keyframes pulseGlow {
-  0% { box-shadow: 0 0 10px rgba(0, 212, 255, 0.4); }
-  50% { box-shadow: 0 0 25px rgba(0, 212, 255, 0.8); }
-  100% { box-shadow: 0 0 10px rgba(0, 212, 255, 0.4); }
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 15px; height: 15px;
+  background: #fff;
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  transition: all 0.3s ease;
 }
 
 .btn-primary:hover {
-  background-position: right center;
+  transform: scale(1.05);
+  box-shadow: 0 0 30px #00d4ff, 0 0 50px #00d4ff;
   color: #fff;
-  transform: translateY(-4px) scale(1.05);
+}
+.btn-primary:hover::after {
+  background: #ff00ea;
+  width: 20px; height: 20px;
 }
 
 .btn-outline {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
+  color: #ff00ea;
+  background: rgba(255, 0, 234, 0.05);
+  border: 1px solid #ff00ea;
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+  box-shadow: 0 0 10px rgba(255, 0, 234, 0.3);
+}
+
+.btn-outline::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 15px; height: 15px;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  transition: all 0.3s ease;
 }
 
 .btn-outline:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-2px);
+  background: #ff00ea;
+  color: #000;
+  box-shadow: 0 0 25px #ff00ea;
+  transform: scale(1.05);
+}
+.btn-outline:hover::after {
+  background: #00d4ff;
+  width: 20px; height: 20px;
 }
 
 /* Section Common */
@@ -336,27 +364,47 @@ nav {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 16px;
-  background: rgba(108, 99, 255, 0.1);
-  border: 1px solid rgba(108, 99, 255, 0.2);
-  border-radius: 50px;
+  padding: 8px 18px;
+  background: rgba(0, 212, 255, 0.05);
+  border-left: 2px solid #00d4ff;
+  border-right: 2px solid #ff00ea;
   font-size: 0.85rem;
-  color: var(--accent);
+  font-family: 'Consolas', 'Courier New', monospace;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #00d4ff;
   margin-bottom: 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+.badge::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0,212,255,0.3), transparent);
+  animation: badgeScan 3s infinite;
+}
+
+@keyframes badgeScan {
+  0% { left: -100%; }
+  100% { left: 100%; }
 }
 
 .badge-dot {
   width: 8px;
   height: 8px;
-  background: var(--accent);
-  border-radius: 50%;
-  animation: pulse 2s infinite;
+  background: #ff00ea;
+  border-radius: 0;
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px #ff00ea;
+  animation: pulseCyber 1.5s infinite;
 }
 
-@keyframes pulse {
-  0% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.5); opacity: 0.5; }
-  100% { transform: scale(1); opacity: 1; }
+@keyframes pulseCyber {
+  0% { transform: rotate(45deg) scale(1); opacity: 1; }
+  50% { transform: rotate(225deg) scale(1.5); opacity: 0.5; }
+  100% { transform: rotate(405deg) scale(1); opacity: 1; }
 }
 
 h1 {
