@@ -531,7 +531,7 @@ h1 {
    2. ABOUT SECTION
 ------------------- */
 .about-section {
-  background: var(--surface);
+  background: transparent;
 }
 
 .about-grid {
@@ -755,7 +755,7 @@ h1 {
    5. SKILLS SECTION
 ------------------- */
 .skills-section {
-  background: var(--surface);
+  background: transparent;
   padding: 80px 20px;
 }
 
