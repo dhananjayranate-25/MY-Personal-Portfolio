@@ -1,3 +1,82 @@
+// Premium Features Init
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Boot Screen Logic
+    const bootScreen = document.getElementById('boot-screen');
+    if (bootScreen) {
+        document.body.style.overflow = 'hidden';
+        const lines = [
+            "Initializing core modules...",
+            "Connecting to Cybernet...",
+            "Access Granted. Welcome Dhananjay."
+        ];
+        
+        function typeLine(lineText, elementId, callback) {
+            const el = document.getElementById(elementId);
+            if(!el) return callback();
+            let charIndex = 0;
+            const typingInterval = setInterval(() => {
+                el.innerHTML += lineText.charAt(charIndex);
+                charIndex++;
+                if(charIndex >= lineText.length) {
+                    clearInterval(typingInterval);
+                    setTimeout(callback, 300);
+                }
+            }, 30);
+        }
+
+        setTimeout(() => {
+            typeLine(lines[0], 'bootLine1', () => {
+                typeLine(lines[1], 'bootLine2', () => {
+                    typeLine(lines[2], 'bootLine3', () => {
+                        setTimeout(() => {
+                            bootScreen.style.opacity = '0';
+                            bootScreen.style.visibility = 'hidden';
+                            document.body.style.overflow = '';
+                            setTimeout(() => bootScreen.remove(), 500);
+                        }, 600);
+                    });
+                });
+            });
+        }, 300);
+    }
+
+    // 2. Neon Scroll Progress
+    const scrollProgress = document.getElementById('scroll-progress');
+    if(scrollProgress) {
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            scrollProgress.style.width = progress + '%';
+        });
+    }
+
+    // 3. tsParticles
+    if (typeof tsParticles !== 'undefined') {
+        tsParticles.load("tsparticles", {
+            fpsLimit: 60,
+            particles: {
+                number: { value: 30, density: { enable: true, value_area: 800 } },
+                color: { value: ["#00d4ff", "#ff00ea"] },
+                links: { enable: true, color: "#00d4ff", distance: 150, opacity: 0.3, width: 1 },
+                move: { enable: true, speed: 1, direction: "none", random: false, straight: false, outModes: { default: "bounce" } },
+                size: { value: 2, random: true },
+                opacity: { value: 0.4 }
+            },
+            interactivity: {
+                events: {
+                    onHover: { enable: true, mode: "grab" },
+                    resize: true
+                },
+                modes: {
+                    grab: { distance: 180, links: { opacity: 0.8 } }
+                }
+            },
+            detectRetina: true
+        });
+    }
+});
+
 let allProjects = [];
 let currentProjectPage = 1;
 let projectsPerPage = window.innerWidth <= 600 ? 1 : 2;
