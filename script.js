@@ -120,80 +120,33 @@ window.renderProjects = function() {
     const currentProjects = allProjects.slice(startIndex, endIndex);
 
     if (currentProjects) {
-        const projectsHtml = currentProjects.map((proj, index) => {
-            const titleSafe = (proj.title || 'project').replace(/[^a-zA-Z0-9]/g, '');
-            return `
-            <div class="ide-window" data-aos="fade-up" data-aos-delay="${index * 100}" data-title="${titleSafe}">
-                <div class="ide-header">
-                    <div class="ide-dots">
-                        <div class="ide-dot red"></div>
-                        <div class="ide-dot yellow"></div>
-                        <div class="ide-dot green"></div>
+        const projectsHtml = currentProjects.map((proj, index) => `
+            <div class="project-card glow-card" data-aos="fade-up" data-aos-delay="${index * 100}">
+                <div class="project-content" style="padding: 20px;">
+                    <h3 style="margin-bottom: 10px;">${proj.title}</h3>
+                    <p style="margin-bottom: 15px; font-size: 0.95rem; opacity: 0.9;">${proj.desc || proj.description || ''}</p>
+                    <div class="project-tags" style="margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 8px;">
+                        ${(proj.tags ? proj.tags.split(',') : []).map(tag => `<span class="skill-tag-unique project-tag-mini">${tag.trim()}</span>`).join('')}
                     </div>
-                    <div class="ide-title">${titleSafe.toLowerCase()}.js - VS Code</div>
-                </div>
-                <div class="ide-body">
-                    <div class="ide-lines">
-                        1<br>2<br>3<br>4<br>5<br>6
-                    </div>
-                    <div class="ide-content-area">
-                        <div class="ide-code-typing" id="ide-code-${index}">
-<span class="ide-keyword">import</span> { <span class="ide-class">Project</span> } <span class="ide-keyword">from</span> <span class="ide-string">'./portfolio'</span>;
-
-<span class="ide-keyword">const</span> app = <span class="ide-keyword">new</span> <span class="ide-class">Project</span>(<span class="ide-string">"${proj.title}"</span>);
-<span id="ide-comment-${index}" style="color:#5a5a5a">// Hover to compile and run...</span><span class="cursor-blink"></span>
-                        </div>
-                        <div class="ide-actual-content" id="ide-actual-${index}">
-                            <h3 style="margin-bottom: 10px; color: #00d4ff;">${proj.title}</h3>
-                            <p style="margin-bottom: 15px; font-size: 0.95rem; opacity: 0.9;">${proj.desc || proj.description || ''}</p>
-                            <div class="project-tags" style="margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 8px;">
-                                ${(proj.tags ? proj.tags.split(',') : []).map(tag => `<span class="skill-tag-unique project-tag-mini">${tag.trim()}</span>`).join('')}
-                            </div>
-                            <div style="display: flex; gap: 10px; margin-top: 15px;">
-                                ${proj.link ? `<a href="${proj.link}" class="btn btn-outline" target="_blank" style="padding: 8px 15px; font-size: 0.9rem;">View Code</a>` : ''}
-                                ${proj.liveLink ? `<a href="${proj.liveLink}" class="btn btn-primary" target="_blank" style="padding: 8px 15px; font-size: 0.9rem;"><i class="fa-solid fa-globe"></i> Live</a>` : ''}
-                            </div>
-                        </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        ${proj.link ? `<a href="${proj.link}" class="btn btn-outline" target="_blank" style="padding: 8px 15px; font-size: 0.9rem;">View Code</a>` : ''}
+                        ${proj.liveLink ? `<a href="${proj.liveLink}" class="btn btn-primary" target="_blank" style="padding: 8px 15px; font-size: 0.9rem;"><i class="fa-solid fa-globe"></i> Live</a>` : ''}
                     </div>
                 </div>
             </div>
-        `}).join('');
+        `).join('');
         projContainer.innerHTML = projectsHtml;
 
-        // Attach hover/click listeners to the newly rendered IDE windows
-        const ideWindows = projContainer.querySelectorAll('.ide-window');
-        ideWindows.forEach((win, index) => {
-            let compiled = false;
-            const handleCompile = () => {
-                if (compiled) return;
-                compiled = true;
-                const codeDiv = document.getElementById(`ide-code-${index}`);
-                const actualDiv = document.getElementById(`ide-actual-${index}`);
-                const commentSpan = document.getElementById(`ide-comment-${index}`);
-                
-                if(commentSpan) commentSpan.style.display = 'none';
-                
-                const runCode = `\napp.<span class="ide-function">compile</span>();\n<span style="color:#27c93f">> Build Successful!</span>`;
-                
-                codeDiv.innerHTML += `<span id="ide-compiling-${index}" style="color:#e5c07b">Compiling dependencies...</span>`;
-                
-                setTimeout(() => {
-                    const compilingSpan = document.getElementById(`ide-compiling-${index}`);
-                    if(compilingSpan) compilingSpan.style.display = 'none';
-                    codeDiv.innerHTML += runCode;
-                    
-                    setTimeout(() => {
-                        codeDiv.style.opacity = '0';
-                        setTimeout(() => {
-                            codeDiv.style.display = 'none';
-                            actualDiv.classList.add('visible');
-                        }, 500);
-                    }, 800);
-                }, 600);
-            };
-
-            win.addEventListener('mouseenter', handleCompile);
-            win.addEventListener('click', handleCompile); // For mobile
+        // Mouse-Tracking Glow Effect
+        const cards = projContainer.querySelectorAll('.glow-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
         });
     }
 
