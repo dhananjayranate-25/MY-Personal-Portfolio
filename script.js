@@ -562,6 +562,14 @@ if(closeCyberModalBtn) {
                     window.experienceData = data.experience; // Store for modal
                     expContainer.innerHTML = data.experience.map((item, i) => {
                         const duration = calculateDuration(item.date);
+                        let previewHtml = '';
+                        if (item.responsibilities) {
+                            previewHtml = item.responsibilities.split('\n').filter(l => l.trim() !== '').map(l => '• ' + l.replace(/^[-•*]/, '').trim()).join('<br>');
+                        } else if (item.desc) {
+                            // Legacy desc parsing for the preview
+                            previewHtml = item.desc.split(/[•\n]/).filter(l => l.trim() !== '').map(l => '• ' + l.replace(/^[-*]/, '').trim()).join('<br>');
+                        }
+
                         return `
                         <div class="experience-card" data-aos="fade-up" data-aos-delay="${i * 100}">
                             <div class="exp-header">
@@ -577,7 +585,7 @@ if(closeCyberModalBtn) {
                                 <span><i class="fa-solid fa-bullseye"></i> ${duration}</span>
                             </div>
                             <div class="exp-desc-preview">
-                                ${item.desc ? item.desc : ''}
+                                ${previewHtml}
                             </div>
                             <button class="exp-read-more" onclick="openHoloModal(${i}, '${duration}')">
                                 Read Data <i class="fa-solid fa-arrow-right-long"></i>
