@@ -820,8 +820,23 @@ window.openHoloModal = function(index, duration) {
         let respHTML = '';
         let achHTML = '';
         let skillsHTML = '';
-        
-        if(exp.desc) {
+        // Use structured data if available, else fallback to legacy desc parser
+        let respBullets = [];
+        let achBullets = [];
+        let foundSkills = [];
+
+        if (exp.responsibilities || exp.achievements || exp.skills) {
+            if (exp.responsibilities) {
+                respBullets = exp.responsibilities.split('\n').filter(line => line.trim() !== '').map(line => line.replace(/^[-•*]/, '').trim());
+            }
+            if (exp.achievements) {
+                achBullets = exp.achievements.split('\n').filter(line => line.trim() !== '').map(line => line.replace(/^[-•*]/, '').trim());
+            }
+            if (exp.skills) {
+                foundSkills = exp.skills.split(',').map(s => s.trim()).filter(s => s !== '');
+            }
+        } else if (exp.desc) {
+            // Legacy fallback
             const lines = exp.desc.split('\n').filter(line => line.trim() !== '');
             let bullets = [];
             lines.forEach(line => {
@@ -832,10 +847,6 @@ window.openHoloModal = function(index, duration) {
                 }
             });
             
-            // Split bullets for Responsibilities vs Achievements
-            let respBullets = [];
-            let achBullets = [];
-            
             if (bullets.length > 3) {
                 const mid = Math.ceil(bullets.length / 2);
                 respBullets = bullets.slice(0, mid);
@@ -843,31 +854,7 @@ window.openHoloModal = function(index, duration) {
             } else {
                 respBullets = bullets;
             }
-            
-            if(respBullets.length > 0) {
-                respHTML = `
-                    <div class="holo-section">
-                        <div class="holo-section-title"><i class="fa-solid fa-chart-line"></i> KEY RESPONSIBILITIES</div>
-                        <ul class="holo-bullet-list resp-list">
-                            ${respBullets.map(b => `<li>${b}</li>`).join('')}
-                        </ul>
-                    </div>
-                `;
-            }
-            
-            if(achBullets.length > 0) {
-                achHTML = `
-                    <hr class="holo-divider">
-                    <div class="holo-section">
-                        <div class="holo-section-title"><i class="fa-solid fa-award"></i> KEY ACHIEVEMENTS</div>
-                        <ul class="holo-bullet-list ach-list">
-                            ${achBullets.map(b => `<li>${b}</li>`).join('')}
-                        </ul>
-                    </div>
-                `;
-            }
-            
-            // Extract some generic skills from description
+
             const text = exp.desc.toLowerCase();
             const techPool = [
                 "Artificial Intelligence", "Machine Learning", "Natural Language Processing", 
@@ -875,33 +862,54 @@ window.openHoloModal = function(index, duration) {
                 "React.js", "Next.js", "MongoDB", "Node.js", "LangChain", "OpenAI APIs"
             ];
             
-            let foundSkills = techPool.filter(tech => {
+            foundSkills = techPool.filter(tech => {
                 const keyword = tech.toLowerCase().split(' ')[0].replace(/[^a-z]/g, '');
                 return text.includes(keyword);
             });
             
-            // Specific overrides if needed
             if (text.includes('fastapi')) foundSkills.push('FastAPI');
             if (text.includes('mongodb')) foundSkills.push('MongoDB');
             
-            foundSkills = [...new Set(foundSkills)]; // unique
-            
+            foundSkills = [...new Set(foundSkills)];
             if(foundSkills.length === 0) {
                 if (text.includes("web") || text.includes("front")) {
-                    foundSkills = ["JavaScript", "HTML5", "CSS3", "React"];
-                } else if (text.includes("data") || text.includes("ai")) {
-                    foundSkills = ["Data Analysis", "Python", "Machine Learning"];
+                    foundSkills = ["React", "JavaScript", "HTML/CSS"];
                 } else {
-                    foundSkills = ["Project Management", "Teamwork", "Problem Solving"];
+                    foundSkills = ["Python", "Problem Solving", "Teamwork"];
                 }
             }
-            
+        }
+        
+        if(respBullets.length > 0) {
+            respHTML = `
+                <div class="holo-section">
+                    <div class="holo-section-title"><i class="fa-solid fa-chart-line"></i> KEY RESPONSIBILITIES</div>
+                    <ul class="holo-bullet-list resp-list">
+                        ${respBullets.map(b => `<li>${b}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+        }
+        
+        if(achBullets.length > 0) {
+            achHTML = `
+                <hr class="holo-divider">
+                <div class="holo-section">
+                    <div class="holo-section-title"><i class="fa-solid fa-award"></i> KEY ACHIEVEMENTS</div>
+                    <ul class="holo-bullet-list ach-list">
+                        ${achBullets.map(b => `<li>${b}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+        }
+        
+        if (foundSkills.length > 0) {
             skillsHTML = `
                 <hr class="holo-divider">
                 <div class="holo-section">
-                    <div class="holo-section-title">TECHNOLOGIES & SKILLS</div>
-                    <div class="holo-skills-container">
-                        ${foundSkills.map(s => `<span class="holo-skill-pill">${s}</span>`).join('')}
+                    <div class="holo-section-title"><i class="fa-solid fa-microchip"></i> TECH STACK</div>
+                    <div class="holo-skills">
+                        ${foundSkills.map(skill => `<span class="holo-skill-tag">${skill}</span>`).join('')}
                     </div>
                 </div>
             `;

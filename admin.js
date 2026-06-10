@@ -110,22 +110,37 @@ function createWrapper(html) {
 window.addEducation = (data = {date:'', title:'', place:'', desc:''}) => {
     document.getElementById('educationList').appendChild(createWrapper(`
         <div class="flex-row">
-            <div class="flex-1"><label>Date</label><input type="text" class="ed-date" value="${data.date}"></div>
-            <div class="flex-1"><label>Title</label><input type="text" class="ed-title" value="${data.title}"></div>
+            <div class="flex-1"><label>Cycle (Date/Year)</label><input type="text" class="ed-date" value="${data.date || ''}"></div>
+            <div class="flex-1"><label>Degree / Title</label><input type="text" class="ed-title" value="${data.title || ''}"></div>
         </div>
-        <div class="form-group"><label>Institution</label><input type="text" class="ed-place" value="${data.place}"></div>
-        <div class="form-group"><label>Description</label><textarea class="ed-desc" rows="2">${data.desc}</textarea></div>
+        <div class="form-group"><label>Facility / University</label><input type="text" class="ed-place" value="${data.place || ''}"></div>
+        <div class="form-group"><label>Grade / Description</label><textarea class="ed-desc" rows="2">${data.desc || ''}</textarea></div>
     `));
 }
 
-window.addExperience = (data = {date:'', title:'', place:'', desc:''}) => {
+window.addExperience = (data = {date:'', title:'', place:'', desc:'', responsibilities:'', achievements:'', skills:''}) => {
     document.getElementById('experienceList').appendChild(createWrapper(`
         <div class="flex-row">
-            <div class="flex-1"><label>Date</label><input type="text" class="ex-date" value="${data.date}"></div>
-            <div class="flex-1"><label>Role</label><input type="text" class="ex-title" value="${data.title}"></div>
+            <div class="flex-1"><label>Date</label><input type="text" class="ex-date" value="${data.date || ''}"></div>
+            <div class="flex-1"><label>Role</label><input type="text" class="ex-title" value="${data.title || ''}"></div>
         </div>
-        <div class="form-group"><label>Company</label><input type="text" class="ex-place" value="${data.place}"></div>
-        <div class="form-group"><label>Description</label><textarea class="ex-desc" rows="2">${data.desc}</textarea></div>
+        <div class="form-group"><label>Company</label><input type="text" class="ex-place" value="${data.place || ''}"></div>
+        <div class="form-group">
+            <label>Responsibilities (One per line)</label>
+            <textarea class="ex-resp" rows="3" placeholder="Developed new features...&#10;Led a team of 5...">${data.responsibilities || ''}</textarea>
+        </div>
+        <div class="form-group">
+            <label>Achievements (One per line)</label>
+            <textarea class="ex-ach" rows="2" placeholder="Increased revenue by 20%...">${data.achievements || ''}</textarea>
+        </div>
+        <div class="form-group">
+            <label>Skills (Comma separated)</label>
+            <input type="text" class="ex-skills" placeholder="React, Node.js, Python" value="${data.skills || ''}">
+        </div>
+        <div class="form-group">
+            <label>Legacy Description (Fallback if above are empty)</label>
+            <textarea class="ex-desc" rows="2">${data.desc || ''}</textarea>
+        </div>
     `));
 }
 
@@ -226,7 +241,10 @@ async function saveForm() {
             date: el.querySelector('.ex-date').value,
             title: el.querySelector('.ex-title').value,
             place: el.querySelector('.ex-place').value,
-            desc: el.querySelector('.ex-desc').value
+            desc: el.querySelector('.ex-desc').value,
+            responsibilities: el.querySelector('.ex-resp').value,
+            achievements: el.querySelector('.ex-ach').value,
+            skills: el.querySelector('.ex-skills').value
         });
     });
 
