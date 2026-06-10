@@ -2047,6 +2047,7 @@ footer {
 .holo-meta {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 20px;
   color: #ccc;
   font-size: 0.95rem;
@@ -2056,6 +2057,7 @@ footer {
   display: flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
 }
 .holo-meta span i {
   color: #ccc;
