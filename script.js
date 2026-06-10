@@ -441,16 +441,20 @@ if(closeCyberModalBtn) {
                 if (viewBtn) viewBtn.href = data.resumeLink;
             }
             if (data.socialGithub) {
-                const mainGit = document.getElementById('socialGithub');
+                const mainGit = document.getElementById('reachGithub');
                 const floatGit = document.getElementById('floatGithub');
-                if (mainGit) mainGit.href = data.socialGithub;
+                if (mainGit) mainGit.onclick = () => window.open(data.socialGithub, '_blank');
                 if (floatGit) floatGit.href = data.socialGithub;
             }
             if (data.socialLinkedin) {
-                const mainIn = document.getElementById('socialLinkedin');
+                const mainIn = document.getElementById('reachLinkedin');
                 const floatIn = document.getElementById('floatLinkedin');
-                if (mainIn) mainIn.href = data.socialLinkedin;
+                if (mainIn) mainIn.onclick = () => window.open(data.socialLinkedin, '_blank');
                 if (floatIn) floatIn.href = data.socialLinkedin;
+            }
+            if (data.contactEmail) {
+                const reachEmail = document.getElementById('reachEmail');
+                if (reachEmail) reachEmail.onclick = () => window.location.href = 'mailto:' + data.contactEmail;
             }
 
             // Section Visibility
