@@ -254,7 +254,7 @@ window.openCyberModal = function(index) {
         return 75 + (val % 21);
     };
 
-    const maxNodes = Math.min(cat.items.length, 6);
+    const maxNodes = Math.min(cat.items.length, 12);
     const angleStep = 360 / maxNodes;
     let networkHtml = '';
     let progressHtml = '';
