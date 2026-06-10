@@ -933,8 +933,8 @@ window.openHoloModal = function(index, duration) {
                 <hr class="holo-divider">
                 <div class="holo-section">
                     <div class="holo-section-title"><i class="fa-solid fa-microchip"></i> TECH STACK</div>
-                    <div class="holo-skills">
-                        ${foundSkills.map(skill => `<span class="holo-skill-tag"><i class="${getTechIcon(skill)}" style="margin-right: 5px;"></i>${skill}</span>`).join('')}
+                    <div class="holo-skills-container">
+                        ${foundSkills.map(skill => `<span class="holo-skill-pill"><i class="${getTechIcon(skill)}" style="margin-right: 8px;"></i>${skill}</span>`).join('')}
                     </div>
                 </div>
             `;
