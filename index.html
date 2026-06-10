@@ -163,6 +163,12 @@
             <div class="skills-grid" id="skillsContainer">
                 <!-- Populated by JS -->
             </div>
+            
+            <div style="text-align: center; margin-top: 60px;" data-aos="fade-up">
+                <button id="exploreSkillsBtn" class="btn btn-primary" style="padding: 15px 40px; font-size: 1.1rem; border-radius: 30px; box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);">
+                    <i class="fa-solid fa-atom" style="margin-right: 10px;"></i> Explore All Skills
+                </button>
+            </div>
         </div>
     </section>
 
@@ -298,6 +304,21 @@
     <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
     <!-- TagCloud -->
     <script src="https://cdn.jsdelivr.net/npm/TagCloud@2.2.0/dist/TagCloud.min.js"></script>
+
+    <!-- Orbital Skills Modal -->
+    <div id="skills-orbital-modal" class="orbital-modal hidden">
+        <button id="closeOrbitalModal" class="orbital-close-btn"><i class="fa-solid fa-xmark"></i></button>
+        <div class="orbital-modal-content">
+            <div class="orbital-container" id="orbitalContainer">
+                <!-- Central Core -->
+                <div class="orbital-center-core">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <!-- Rings and Nodes populated by JS -->
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>

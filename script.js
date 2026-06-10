@@ -443,7 +443,93 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
             
-
+            // --- BUILD ORBITAL SKILLS MODAL ---
+            if (data.skills) {
+                const exploreBtn = document.getElementById('exploreSkillsBtn');
+                const modal = document.getElementById('skills-orbital-modal');
+                const closeBtn = document.getElementById('closeOrbitalModal');
+                const orbitalContainer = document.getElementById('orbitalContainer');
+                
+                if (exploreBtn && modal && closeBtn && orbitalContainer) {
+                    exploreBtn.addEventListener('click', () => {
+                        modal.classList.remove('hidden');
+                    });
+                    
+                    closeBtn.addEventListener('click', () => {
+                        modal.classList.add('hidden');
+                    });
+                    
+                    // Generate Orbital Graph
+                    let allSkills = [];
+                    data.skills.forEach(cat => {
+                        cat.items.forEach(skill => {
+                            if(skill.name) allSkills.push(skill.name);
+                        });
+                    });
+                    
+                    const rings = 3;
+                    const ringRadii = [180, 270, 360];
+                    const ringDurations = [25, 40, 55]; // seconds for full orbit
+                    const skillsPerRing = Math.ceil(allSkills.length / rings);
+                    
+                    for (let i = 0; i < rings; i++) {
+                        const radius = ringRadii[i];
+                        const duration = ringDurations[i];
+                        const skillsInThisRing = allSkills.slice(i * skillsPerRing, (i + 1) * skillsPerRing);
+                        const count = skillsInThisRing.length;
+                        if (count === 0) continue;
+                        
+                        const ringEl = document.createElement('div');
+                        ringEl.className = 'skill-orbit-ring';
+                        ringEl.style.width = `${radius * 2}px`;
+                        ringEl.style.height = `${radius * 2}px`;
+                        ringEl.style.animationDuration = `${duration}s`;
+                        
+                        skillsInThisRing.forEach((skillName, index) => {
+                            const angle = (index / count) * 360;
+                            const radian = angle * (Math.PI / 180);
+                            const x = Math.cos(radian) * radius;
+                            const y = Math.sin(radian) * radius;
+                            
+                            const nodeWrapper = document.createElement('div');
+                            nodeWrapper.className = 'skill-node-wrapper';
+                            nodeWrapper.style.transform = `translate(${x}px, ${y}px)`;
+                            
+                            const node = document.createElement('div');
+                            node.className = 'skill-node';
+                            node.textContent = skillName;
+                            // Counter-rotation so text is always upright
+                            node.style.animation = `counterSpin ${duration}s linear infinite`;
+                            
+                            // Laser connection line (points back to center)
+                            const line = document.createElement('div');
+                            line.className = 'skill-connection-line';
+                            const angleBack = angle + 180;
+                            line.style.transform = `rotate(${angleBack}deg)`;
+                            line.style.width = `${radius - 50}px`; // Connect from node to the 100px core edge
+                            
+                            // Pause animation and glow line on hover
+                            node.addEventListener('mouseenter', () => {
+                                ringEl.style.animationPlayState = 'paused';
+                                node.style.animationPlayState = 'paused';
+                                line.style.opacity = '1';
+                            });
+                            node.addEventListener('mouseleave', () => {
+                                ringEl.style.animationPlayState = 'running';
+                                node.style.animationPlayState = 'running';
+                                line.style.opacity = '0';
+                            });
+                            
+                            nodeWrapper.appendChild(node);
+                            nodeWrapper.appendChild(line);
+                            ringEl.appendChild(nodeWrapper);
+                        });
+                        
+                        orbitalContainer.appendChild(ringEl);
+                    }
+                }
+            }
+            
             
         }
     } catch (err) {

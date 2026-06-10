@@ -1511,3 +1511,145 @@ footer {
   height: calc(100% - 2px);
   width: calc(100% - 2px);
 }
+
+/* -------------------
+   ORBITAL SKILLS MODAL
+------------------- */
+.orbital-modal {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(5, 5, 10, 0.95);
+  backdrop-filter: blur(15px);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.orbital-modal.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.orbital-close-btn {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 2.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10000;
+}
+
+.orbital-close-btn:hover {
+  color: #00d4ff;
+  transform: scale(1.1) rotate(90deg);
+}
+
+.orbital-modal-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.orbital-container {
+  position: relative;
+  width: 800px;
+  height: 800px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* The Core Brain */
+.orbital-center-core {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: rgba(0, 212, 255, 0.1);
+  border: 2px solid #00d4ff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  color: #fff;
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.8), inset 0 0 20px rgba(0, 212, 255, 0.5);
+  z-index: 10;
+  animation: pulseCore 2s infinite alternate;
+}
+
+@keyframes pulseCore {
+  0% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.8), inset 0 0 20px rgba(0, 212, 255, 0.5); transform: scale(1); }
+  100% { box-shadow: 0 0 60px rgba(0, 212, 255, 1), inset 0 0 40px rgba(0, 212, 255, 0.8); transform: scale(1.05); }
+}
+
+/* The Rings */
+.skill-orbit-ring {
+  position: absolute;
+  border: 1px dashed rgba(0, 212, 255, 0.3);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  /* Animation applied via JS so we can control duration and pause state easily */
+}
+
+/* The Nodes */
+.skill-node-wrapper {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.skill-node {
+  position: absolute;
+  width: max-content;
+  padding: 8px 16px;
+  background: rgba(10, 10, 15, 0.9);
+  border: 1px solid rgba(0, 212, 255, 0.5);
+  border-radius: 20px;
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: crosshair;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+  z-index: 20;
+}
+
+.skill-node:hover {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.9), rgba(0, 119, 255, 0.9));
+  box-shadow: 0 0 25px #00d4ff;
+  border-color: #fff;
+  z-index: 100;
+}
+
+@keyframes counterSpin {
+  100% { transform: rotate(-360deg); }
+}
+
+/* SVG Line Container */
+.skill-connection-line {
+  position: absolute;
+  top: 0; left: 0;
+  height: 2px;
+  background: #00d4ff;
+  box-shadow: 0 0 15px #00d4ff;
+  transform-origin: 0 0;
+  transition: opacity 0.3s ease;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+}
