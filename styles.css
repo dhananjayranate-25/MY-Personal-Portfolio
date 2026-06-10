@@ -1323,6 +1323,10 @@ footer {
   }
   .project-content { padding: 15px; }
   .nav-logo { font-size: 1.2rem; }
+  .boot-name {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+  }
 }
 
 .reveal {
@@ -1433,6 +1437,7 @@ footer {
   font-family: 'Space Grotesk', sans-serif;
   letter-spacing: 5px;
   margin-top: 30px;
+  text-align: center;
   text-shadow: 0 0 15px rgba(0, 212, 255, 0.8), 0 0 30px rgba(0, 255, 102, 0.5);
   animation: pulse-name 2s infinite alternate;
 }
