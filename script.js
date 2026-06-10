@@ -236,7 +236,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         setTimeout(type, 1000);
     }
-});
 
 // --- BIG CYBERNETICS SKILL MODAL LOGIC ---
 window.openCyberModal = function(index) {
