@@ -1304,7 +1304,12 @@ footer {
   .hero-sub { font-size: 1rem; }
   .sec-title { font-size: 1.8rem; }
   .hero-inner { gap: 20px; }
-  .hero-content { min-width: 100%; }
+  .hero-content { 
+      min-width: 100%; 
+      text-align: center;
+  }
+  .hero-content .badge { margin: 0 auto 20px auto; }
+  .hero-content .btn-row { justify-content: center; }
   .timeline::before { left: 15px; }
   .timeline-dot { left: 7px; }
   .timeline-item { padding-left: 55px !important; }

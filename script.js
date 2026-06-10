@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         if (percentSpan) {
             let currentPercent = 0;
-            // Complete loading in exactly 4 seconds (3500ms counting + 500ms flash)
+            // Complete loading in exactly 2 seconds (1500ms counting + 500ms flash)
             const loadingInterval = setInterval(() => {
                 currentPercent += 1; // Increment by 1
                 if (currentPercent >= 100) {
@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     percentSpan.innerText = currentPercent;
                 }
-            }, 35);
+            }, 15);
         } else {
             bootScreen.style.display = 'none';
             document.body.style.overflow = '';
