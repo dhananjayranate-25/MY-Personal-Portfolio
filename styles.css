@@ -2540,3 +2540,34 @@ footer {
   border-color: #fff;
   box-shadow: 0 0 20px rgba(0, 255, 102, 0.6);
 }
+
+/* -------------------
+   MOBILE RESPONSIVENESS FIXES
+------------------- */
+@media (max-width: 768px) {
+  /* Physics Sidebar Mobile Fix */
+  .physics-sidebar {
+    width: 100%;
+    margin-top: 15px;
+    max-height: 40vh;
+  }
+  .physics-overlay h2 {
+    font-size: 2rem;
+  }
+  
+  /* Project Cards Mobile Fix (Disable extreme 3D to prevent touch clipping) */
+  .holo-vault-card {
+    perspective: none; 
+  }
+  .vault-inner {
+    transform: none !important; 
+    border-color: rgba(0, 255, 102, 0.4);
+  }
+  .vault-header, .vault-title, .vault-desc, .vault-tags, .vault-actions {
+    transform: none !important;
+  }
+  .vault-scanner {
+    opacity: 0.5;
+    animation: scan 3s linear infinite;
+  }
+}
