@@ -665,16 +665,7 @@ if(closeCyberModalBtn) {
                 }
             }
             
-            // --- GLOBAL NEURAL LINK BTN ---
-            if (data.skills) {
-                const exploreBtn = document.getElementById('exploreSkillsBtn');
-                if (exploreBtn) {
-                    exploreBtn.addEventListener('click', () => {
-                        openPhysicsModal(-1); // -1 means Global Mode (All skills)
-                    });
-                }
-            }
-            
+
         }
     } catch (err) {
         console.error('Error fetching data:', err);
