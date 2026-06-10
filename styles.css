@@ -835,8 +835,8 @@ h1 {
    Premium Skill Cards CSS
 ------------------- */
 .skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 30px;
   max-width: 1200px;
   margin: 0 auto;
@@ -2599,5 +2599,262 @@ footer {
     flex-direction: column;
     align-items: flex-start;
     gap: 15px;
+  }
+}
+
+/* -------------------
+   ADVANCED CYBERNETICS SKILLS PANEL
+------------------- */
+.cyber-skill-panel {
+  background: rgba(10, 15, 25, 0.7);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+}
+
+.csp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 0, 150, 0.3);
+  padding-bottom: 20px;
+}
+
+.csp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.csp-icon {
+  width: 50px; height: 50px;
+  background: #ff0096;
+  border-radius: 12px;
+  display: flex; justify-content: center; align-items: center;
+  font-size: 1.5rem;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 0, 150, 0.5);
+}
+
+.csp-title-box h3 {
+  color: #fff;
+  font-size: 1.5rem;
+  margin: 0 0 5px 0;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.csp-title-box p {
+  color: #aaa;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.csp-action {
+  width: 40px; height: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  color: #aaa;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.csp-action:hover {
+  color: #00d4ff;
+  background: rgba(0, 212, 255, 0.1);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.csp-body {
+  display: flex;
+  gap: 50px;
+  align-items: stretch;
+}
+
+/* Left Node Network */
+.csp-network {
+  flex: 1;
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  --radius: 150px;
+}
+
+.csp-center-node {
+  position: relative;
+  width: 80px; height: 80px;
+  background: transparent;
+  border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  z-index: 10;
+}
+
+.csp-center-icon {
+  font-size: 2rem;
+  color: #fff;
+  z-index: 2;
+}
+
+.csp-center-ring {
+  position: absolute;
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.csp-ring-1 {
+  width: 100px; height: 100px;
+  border: 2px solid #ff0096;
+  box-shadow: 0 0 15px #ff0096, inset 0 0 10px #ff0096;
+}
+
+.csp-ring-2 {
+  width: 120px; height: 120px;
+  border: 1px dashed rgba(255, 0, 150, 0.5);
+  animation: spin 10s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.csp-line {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--radius);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  transform-origin: 0 50%;
+  transform: rotate(var(--angle));
+  z-index: 1;
+}
+
+.csp-hex-node {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateX(var(--radius)) rotate(calc(var(--angle) * -1));
+  z-index: 5;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.csp-hex-node:hover {
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateX(var(--radius)) rotate(calc(var(--angle) * -1)) scale(1.1);
+}
+
+.csp-hex-inner {
+  background: #0d131f;
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  padding: 10px 15px;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  min-height: 70px;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.csp-hex-node:hover .csp-hex-inner {
+  border-color: #00d4ff;
+  box-shadow: 0 0 15px #00d4ff;
+}
+
+.csp-hex-name {
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.csp-hex-percent {
+  color: #aaa;
+  font-size: 0.7rem;
+}
+
+/* Right Progress Bars */
+.csp-progress-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.csp-progress-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.csp-progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.csp-progress-name {
+  color: #eee;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.csp-progress-value {
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.csp-progress-bar-bg {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.csp-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff0096, #00d4ff);
+  border-radius: 3px;
+  box-shadow: 0 0 10px rgba(255, 0, 150, 0.8);
+  transition: width 1s ease-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .csp-body {
+    flex-direction: column;
+  }
+  .csp-network {
+    --radius: 120px;
+    min-height: 350px;
+  }
+  .cyber-skill-panel {
+    padding: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .csp-network {
+    --radius: 100px;
+    min-height: 300px;
+  }
+  .csp-hex-inner {
+    min-width: 70px;
+    min-height: 60px;
+    padding: 8px;
+  }
+  .csp-hex-name {
+    font-size: 0.7rem;
   }
 }

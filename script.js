@@ -464,24 +464,79 @@ document.addEventListener('DOMContentLoaded', async () => {
                         const icons = ['fa-laptop-code', 'fa-server', 'fa-database', 'fa-brain', 'fa-tools', 'fa-cloud'];
                         const iconClass = icons[i % icons.length];
                         
-                        return `
-                        <div class="quantum-skill-card" data-aos="fade-up" data-aos-delay="${i * 100}">
-                            <div class="quantum-header">
-                                <div class="quantum-icon"><i class="fa-solid ${iconClass}"></i></div>
-                                <div class="quantum-title">
-                                    <h3>${cat.category}</h3>
-                                    <p>Crafting digital experiences</p>
+                        const getPercent = (name) => {
+                            let val = 0;
+                            for(let j=0; j<name.length; j++) val += name.charCodeAt(j);
+                            return 75 + (val % 21); // 75% to 95%
+                        };
+
+                        const maxNodes = Math.min(cat.items.length, 6);
+                        const angleStep = 360 / maxNodes;
+                        let networkHtml = '';
+                        let progressHtml = '';
+
+                        for(let j=0; j<cat.items.length; j++) {
+                            const skill = cat.items[j];
+                            const percent = getPercent(skill.name);
+                            
+                            // Network Nodes
+                            if(j < maxNodes) {
+                                const angle = j * angleStep;
+                                const shortName = skill.name.split(' ')[0].substring(0, 10);
+                                networkHtml += `
+                                <div class="csp-line" style="--angle: ${angle}deg;"></div>
+                                <div class="csp-hex-node" style="--angle: ${angle}deg;">
+                                    <div class="csp-hex-inner">
+                                        <span class="csp-hex-name">${shortName}</span>
+                                        <span class="csp-hex-percent">${percent}%</span>
+                                    </div>
+                                </div>
+                                `;
+                            }
+                            
+                            // Progress Bars
+                            progressHtml += `
+                            <div class="csp-progress-item">
+                                <div class="csp-progress-info">
+                                    <span class="csp-progress-name">${skill.name}</span>
+                                    <span class="csp-progress-value">${percent}%</span>
+                                </div>
+                                <div class="csp-progress-bar-bg">
+                                    <div class="csp-progress-bar-fill" style="width: ${percent}%;"></div>
                                 </div>
                             </div>
-                            <div class="quantum-particles">
-                                ${cat.items.slice(0, 3).map(skill => `<span class="quantum-pill">${skill.name}</span>`).join('')}
-                                ${cat.items.length > 3 ? `<span class="quantum-pill" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); color: #fff;">+${cat.items.length - 3}</span>` : ''}
+                            `;
+                        }
+                        
+                        return `
+                        <div class="cyber-skill-panel" data-aos="fade-up" data-aos-delay="${i * 100}">
+                            <div class="csp-header">
+                                <div class="csp-header-left">
+                                    <div class="csp-icon"><i class="fa-solid ${iconClass}"></i></div>
+                                    <div class="csp-title-box">
+                                        <h3>${cat.category}</h3>
+                                        <p>Problem solving expertise</p>
+                                    </div>
+                                </div>
+                                <div class="csp-action"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
                             </div>
-                            <button class="quantum-btn" onclick="openPhysicsModal(${i})">
-                                Explore All Skills <i class="fa-solid fa-arrow-right-long"></i>
-                            </button>
+                            
+                            <div class="csp-body">
+                                <div class="csp-network">
+                                    <div class="csp-center-node">
+                                        <div class="csp-center-icon"><i class="fa-solid ${iconClass}"></i></div>
+                                        <div class="csp-center-ring csp-ring-1"></div>
+                                        <div class="csp-center-ring csp-ring-2"></div>
+                                    </div>
+                                    ${networkHtml}
+                                </div>
+                                <div class="csp-progress-list">
+                                    ${progressHtml}
+                                </div>
+                            </div>
                         </div>
-                    `}).join('');
+                        `;
+                    }).join('');
                 }
             }
 
