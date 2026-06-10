@@ -610,7 +610,7 @@ if(closeCyberModalBtn) {
                             <div class="mini-progress-item">
                                 <span class="mini-progress-name">${skill.name}</span>
                                 <div class="csp-progress-bar-bg" style="height: 4px; margin-top: 5px;">
-                                    <div class="csp-progress-bar-fill" style="width: ${percent}%;"></div>
+                                    <div class="csp-progress-bar-fill" style="width: 100%;"></div>
                                 </div>
                             </div>
                             `;
