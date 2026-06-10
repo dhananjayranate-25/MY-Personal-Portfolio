@@ -436,10 +436,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                                 </div>
                             </div>
                             <div class="quantum-particles">
-                                ${cat.items.map(skill => `<span class="quantum-pill">${skill.name}</span>`).join('')}
+                                ${cat.items.slice(0, 3).map(skill => `<span class="quantum-pill">${skill.name}</span>`).join('')}
+                                ${cat.items.length > 3 ? `<span class="quantum-pill" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); color: #fff;">+${cat.items.length - 3}</span>` : ''}
                             </div>
                             <button class="quantum-btn" onclick="openPhysicsModal(${i})">
-                                Initialize Link <i class="fa-solid fa-arrow-right-long"></i>
+                                Explore All Skills <i class="fa-solid fa-arrow-right-long"></i>
                             </button>
                         </div>
                     `}).join('');
@@ -753,12 +754,22 @@ window.openPhysicsModal = function(categoryIndex) {
         allSkills.forEach(name => {
             nodes.push({ name, x: center.x + (Math.random()-0.5)*400, y: center.y + (Math.random()-0.5)*400, vx: 0, vy: 0, radius: 35 });
         });
+        
+        const listEl = document.getElementById('physicsSkillsList');
+        if(listEl) {
+            listEl.innerHTML = allSkills.map(s => `<li>${s}</li>`).join('');
+        }
     } else {
         const cat = window.skillsData[categoryIndex];
         titleEl.textContent = cat.category + " Matrix";
         cat.items.forEach(skill => {
             nodes.push({ name: skill.name, x: center.x + (Math.random()-0.5)*300, y: center.y + (Math.random()-0.5)*300, vx: 0, vy: 0, radius: 40 });
         });
+        
+        const listEl = document.getElementById('physicsSkillsList');
+        if(listEl) {
+            listEl.innerHTML = cat.items.map(s => `<li>${s.name}</li>`).join('');
+        }
     }
     
     let draggingNode = null;
