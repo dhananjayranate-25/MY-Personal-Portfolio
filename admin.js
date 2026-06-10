@@ -126,19 +126,19 @@ window.addExperience = (data = {date:'', title:'', place:'', desc:'', responsibi
         </div>
         <div class="form-group"><label>Company</label><input type="text" class="ex-place" value="${data.place || ''}"></div>
         <div class="form-group">
-            <label>Responsibilities (One per line)</label>
+            <label style="color:#00ff66; font-weight:bold; font-size:1.1rem; margin-top:10px;">KEY RESPONSIBILITIES (One per line)</label>
             <textarea class="ex-resp" rows="3" placeholder="Developed new features...&#10;Led a team of 5...">${data.responsibilities || ''}</textarea>
         </div>
         <div class="form-group">
-            <label>Achievements (One per line)</label>
+            <label style="color:#00d4ff; font-weight:bold; font-size:1.1rem;">KEY ACHIEVEMENTS (One per line)</label>
             <textarea class="ex-ach" rows="2" placeholder="Increased revenue by 20%...">${data.achievements || ''}</textarea>
         </div>
         <div class="form-group">
-            <label>Skills (Comma separated)</label>
+            <label style="color:#ff00ea; font-weight:bold; font-size:1.1rem;">TECHNOLOGIES & SKILLS (Comma separated)</label>
             <input type="text" class="ex-skills" placeholder="React, Node.js, Python" value="${data.skills || ''}">
         </div>
-        <div class="form-group">
-            <label>Legacy Description (Fallback if above are empty)</label>
+        <div class="form-group" style="margin-top:20px; border-top:1px solid #333; padding-top:15px;">
+            <label style="color:#888;">Legacy Description (Fallback if above are empty)</label>
             <textarea class="ex-desc" rows="2">${data.desc || ''}</textarea>
         </div>
     `));
