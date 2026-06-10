@@ -271,7 +271,6 @@ window.openCyberModal = function(index) {
             <div class="csp-hex-node" style="--angle: ${angle}deg;">
                 <div class="csp-hex-inner">
                     <span class="csp-hex-name">${shortName}</span>
-                    <span class="csp-hex-percent">${percent}%</span>
                 </div>
             </div>
             `;
@@ -281,7 +280,6 @@ window.openCyberModal = function(index) {
         <div class="csp-progress-item">
             <div class="csp-progress-info">
                 <span class="csp-progress-name">${skill.name}</span>
-                <span class="csp-progress-value">${percent}%</span>
             </div>
             <div class="csp-progress-bar-bg">
                 <div class="csp-progress-bar-fill" style="width: ${percent}%;"></div>
