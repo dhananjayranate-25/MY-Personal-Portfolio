@@ -1073,3 +1073,19 @@ document.getElementById('closePhysicsModal')?.addEventListener('click', () => {
         cancelAnimationFrame(physicsAnimationId);
     }
 });
+
+// --- CONTACT REACH OUT CARD COPY LOGIC ---
+window.copyToClipboard = function(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+        const icon = btn.querySelector('i');
+        icon.className = 'fa-solid fa-check';
+        icon.style.color = '#00ff66';
+        
+        setTimeout(() => {
+            icon.className = 'fa-regular fa-copy';
+            icon.style.color = '';
+        }, 2000);
+    }).catch(err => {
+        console.error('Failed to copy: ', err);
+    });
+};

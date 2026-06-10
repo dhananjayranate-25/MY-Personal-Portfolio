@@ -221,54 +221,76 @@
 
     <!-- 10. Contact & Socials Section -->
     <section id="contact" class="contact-section">
-        <div class="sec-label" data-aos="fade-up">Get in Touch</div>
-        <h2 class="sec-title" data-aos="fade-up" data-aos-delay="100">Contact <span>Me</span></h2>
-        <div class="divider" data-aos="fade-right" data-aos-delay="200"></div>
+        <div class="contact-header-new" data-aos="fade-up">
+            <h2>Let's <span style="color: #00d4ff;">Connect</span></h2>
+            <p>Have a project in mind? Let's build something amazing together.</p>
+        </div>
         
-        <div class="contact-container" data-aos="fade-up" data-aos-delay="300">
-            <div class="contact-info glass-card">
-                <h3>Let's Talk</h3>
-                <p>Feel free to reach out for collaborations or just a friendly chat.</p>
-                
-                <div class="contact-item">
-                    <div class="icon-wrap"><i class="fa-solid fa-envelope"></i></div>
-                    <div>
-                        <h4>Email</h4>
-                        <a id="contactEmail" href="#" style="color: var(--muted); text-decoration: none; font-size: 0.9rem; word-break: break-all;">your.email@example.com</a>
+        <div class="connect-grid" data-aos="fade-up" data-aos-delay="200">
+            <!-- Left Column: Form -->
+            <div class="connect-form-container glass-card">
+                <form id="contactForm" method="POST">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_subject" value="New Message from Portfolio!">
+                    
+                    <div class="form-row">
+                        <div class="form-group-new">
+                            <label>Name <span class="req">*</span></label>
+                            <input type="text" name="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group-new">
+                            <label>Email <span class="req">*</span></label>
+                            <input type="email" name="email" placeholder="your@email.com" required>
+                        </div>
                     </div>
-                </div>
-                <div class="contact-item">
-                    <div class="icon-wrap"><i class="fa-solid fa-phone"></i></div>
-                    <div>
-                        <h4>Phone</h4>
-                        <p id="contactPhone">+91 98765 43210</p>
+                    
+                    <div class="form-group-new">
+                        <label>Message <span class="req">*</span></label>
+                        <textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
                     </div>
-                </div>
-
-                <!-- Social Media Links -->
-                <div class="social-links">
-                    <a href="#" id="socialGithub" target="_blank"><i class="fa-brands fa-github"></i></a>
-                    <a href="#" id="socialLinkedin" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="#" id="contactWhatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-                </div>
+                    
+                    <button type="submit" class="btn-connect-send">
+                        <i class="fa-regular fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
             </div>
             
-            <form class="contact-form glass-card" id="contactForm" method="POST">
-                <!-- FormSubmit Configuration -->
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_subject" value="New Message from Portfolio!">
-
-                <div class="form-group">
-                    <input type="text" name="name" placeholder="Your Name" required>
+            <!-- Right Column: Direct Reach -->
+            <div class="connect-direct-container">
+                <h3 class="direct-reach-title">OR REACH OUT DIRECTLY</h3>
+                
+                <div class="reach-card" id="reachGithub">
+                    <div class="reach-icon"><i class="fa-brands fa-github"></i></div>
+                    <div class="reach-info">
+                        <h4>GitHub</h4>
+                        <p>@dhananjayranate-25</p>
+                    </div>
+                    <button class="copy-btn" onclick="copyToClipboard('https://github.com/dhananjayranate-25', this)"><i class="fa-regular fa-copy"></i></button>
                 </div>
-                <div class="form-group">
-                    <input type="email" name="email" placeholder="Your Email" required>
+                
+                <div class="reach-card" id="reachLinkedin">
+                    <div class="reach-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                    <div class="reach-info">
+                        <h4>LinkedIn</h4>
+                        <p>/in/dhananjayranate</p>
+                    </div>
+                    <button class="copy-btn" onclick="copyToClipboard('https://linkedin.com/in/dhananjayranate', this)"><i class="fa-regular fa-copy"></i></button>
                 </div>
-                <div class="form-group">
-                    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                
+                <div class="reach-card" id="reachEmail">
+                    <div class="reach-icon" style="color: #ffb800;"><i class="fa-regular fa-envelope"></i></div>
+                    <div class="reach-info">
+                        <h4>Email</h4>
+                        <p>dhananjayranate@gmail.com</p>
+                    </div>
+                    <button class="copy-btn" onclick="copyToClipboard('dhananjayranate@gmail.com', this)"><i class="fa-regular fa-copy"></i></button>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message <i class="fa-solid fa-paper-plane"></i></button>
-            </form>
+                
+                <div class="reach-status">
+                    <div class="status-dot"></div>
+                    <span>Usually responds within 24 hours</span>
+                </div>
+            </div>
         </div>
     </section>
 
