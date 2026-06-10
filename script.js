@@ -386,34 +386,38 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Render Skills
             if (data.skills) {
                 const skillsContainer = document.getElementById('skillsContainer');
-                let allSkillNames = [];
                 if(skillsContainer) {
                     skillsContainer.innerHTML = data.skills.map((cat, i) => {
-                        cat.items.forEach(skill => {
-                            if(skill.name) allSkillNames.push(skill.name);
-                        });
+                        // Assigning generic tech icons based on index
+                        const icons = ['fa-laptop-code', 'fa-server', 'fa-database', 'fa-brain', 'fa-tools', 'fa-cloud'];
+                        const iconClass = icons[i % icons.length];
+
                         return `
-                        <div class="skill-category glass-card" data-aos="fade-up" data-aos-delay="${i * 100}">
-                            <h3 style="margin-bottom: 20px; color: #00d4ff; border-bottom: 1px solid rgba(0,212,255,0.2); padding-bottom: 10px;">${cat.category}</h3>
-                            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                        <div class="premium-skill-card glow-card" data-aos="fade-up" data-aos-delay="${i * 100}">
+                            <div class="skill-card-header">
+                                <div class="skill-icon-wrapper">
+                                    <i class="fa-solid ${iconClass}"></i>
+                                </div>
+                                <h3 class="skill-card-title">${cat.category}</h3>
+                            </div>
+                            <div class="skill-pill-container">
                             ${cat.items.map(skill => `
-                                <span class="skill-tag-unique">${skill.name}</span>
+                                <span class="neon-pill">${skill.name}</span>
                             `).join('')}
                             </div>
                         </div>
                     `}).join('');
-                }
 
-                // Initialize 3D Skill Sphere
-                if (typeof TagCloud !== 'undefined' && allSkillNames.length > 0) {
-                    const container = '#skill-sphere';
-                    document.querySelector(container).innerHTML = ''; // clear if re-rendering
-                    TagCloud(container, allSkillNames, {
-                        radius: window.innerWidth < 600 ? 120 : 180,
-                        maxSpeed: 'fast',
-                        initSpeed: 'normal',
-                        direction: 135,
-                        keep: true
+                    // Attach mouse-tracking glow effect
+                    const skillCards = skillsContainer.querySelectorAll('.glow-card');
+                    skillCards.forEach(card => {
+                        card.addEventListener('mousemove', e => {
+                            const rect = card.getBoundingClientRect();
+                            const x = e.clientX - rect.left;
+                            const y = e.clientY - rect.top;
+                            card.style.setProperty('--mouse-x', `${x}px`);
+                            card.style.setProperty('--mouse-y', `${y}px`);
+                        });
                     });
                 }
             }
@@ -439,12 +443,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
             
-            // Trigger skill bars animation after a slight delay
-            setTimeout(() => {
-                document.querySelectorAll('.skill-bar-fill').forEach(bar => {
-                    bar.style.width = bar.getAttribute('data-width');
-                });
-            }, 500);
+
             
         }
     } catch (err) {
