@@ -480,28 +480,31 @@ if(closeCyberModalBtn) {
                 });
             }
 
-            // Render Education (Circuit Memory Chips)
+            // Render Education (Holographic Sci-Fi ID Badges)
             if (data.education) {
                 const edContainer = document.getElementById('educationContainer');
                 if(edContainer) {
                     edContainer.innerHTML = data.education.map((item, i) => `
-                        <div class="memory-chip-wrapper" data-aos="fade-up" data-aos-delay="${i * 150}">
-                            <div class="circuit-node"></div>
-                            <div class="circuit-path ${i % 2 === 0 ? 'path-right' : 'path-left'}"></div>
-                            <div class="memory-chip ${i % 2 === 0 ? 'chip-right' : 'chip-left'}">
-                                <div class="chip-glass">
-                                    <div class="chip-header">
-                                        <div class="chip-year">${item.date}</div>
-                                        <div class="chip-status"><i class="fa-solid fa-microchip"></i> SECURE</div>
+                        <div class="holo-id-card" data-aos="zoom-in" data-aos-delay="${i * 100}">
+                            <div class="holo-id-scanner"></div>
+                            <div class="holo-id-inner">
+                                <div class="holo-id-top">
+                                    <div class="holo-barcode"></div>
+                                    <div class="holo-stamp">AUTHORIZED</div>
+                                </div>
+                                <div class="holo-id-middle">
+                                    <h3 class="holo-degree">${item.title}</h3>
+                                    ${item.desc ? `<p class="holo-grade">${item.desc}</p>` : ''}
+                                </div>
+                                <div class="holo-id-bottom">
+                                    <div class="holo-facility">
+                                        <span class="label">FACILITY</span>
+                                        <span class="value">${item.place}</span>
                                     </div>
-                                    <div class="chip-body">
-                                        <h3 class="chip-degree">${item.title}</h3>
-                                        <p class="chip-college">${item.place}</p>
+                                    <div class="holo-cycle">
+                                        <span class="label">CYCLE</span>
+                                        <span class="value">${item.date}</span>
                                     </div>
-                                    ${item.desc ? `
-                                    <div class="chip-data-holo">
-                                        <p>${item.desc.replace(/\n/g, '<br>')}</p>
-                                    </div>` : ''}
                                 </div>
                             </div>
                         </div>
