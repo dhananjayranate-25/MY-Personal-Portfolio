@@ -2118,3 +2118,243 @@ footer {
     padding: 20px;
   }
 }
+
+/* -------------------
+   CYBERPUNK EDUCATION (CIRCUIT BOARD)
+------------------- */
+.circuit-board-container {
+  position: relative;
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+}
+
+/* The Central Glowing Track */
+.circuit-board-container::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: 4px;
+  background: rgba(0, 212, 255, 0.1);
+  transform: translateX(-50%);
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+}
+
+.memory-chip-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* The node on the central track */
+.circuit-node {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px; height: 20px;
+  background: #0d131f;
+  border: 3px solid #00ff66;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #00ff66, inset 0 0 5px #00ff66;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.memory-chip-wrapper:hover .circuit-node {
+  background: #00ff66;
+  box-shadow: 0 0 25px #00ff66, 0 0 40px #00ff66;
+}
+
+/* The physical memory chip */
+.memory-chip {
+  width: 45%;
+  position: relative;
+  perspective: 1000px;
+  z-index: 3;
+}
+
+.chip-left {
+  margin-right: auto;
+  padding-right: 40px;
+}
+
+.chip-right {
+  margin-left: auto;
+  padding-left: 40px;
+}
+
+/* The connecting trace line */
+.circuit-path {
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 3px;
+  background: #00ff66;
+  box-shadow: 0 0 10px #00ff66;
+  z-index: 1;
+}
+
+.path-left {
+  right: 50%;
+}
+
+.path-right {
+  left: 50%;
+}
+
+/* The glass body of the chip */
+.chip-glass {
+  background: rgba(10, 15, 25, 0.7);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 12px;
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 20px rgba(0, 212, 255, 0.05);
+  transform-style: preserve-3d;
+}
+
+/* Circuit board pattern on the chip */
+.chip-glass::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  z-index: -1;
+  opacity: 0.5;
+}
+
+/* Gold/copper pins on the side */
+.chip-glass::after {
+  content: '';
+  position: absolute;
+  top: 10%; bottom: 10%;
+  width: 8px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #ffb800,
+    #ffb800 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  box-shadow: 0 0 5px rgba(255, 184, 0, 0.5);
+}
+
+.chip-left .chip-glass::after {
+  right: 0;
+  border-left: 1px solid #ffb800;
+}
+
+.chip-right .chip-glass::after {
+  left: 0;
+  border-right: 1px solid #ffb800;
+}
+
+.chip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+  padding-bottom: 10px;
+}
+
+.chip-year {
+  color: #00d4ff;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+}
+
+.chip-status {
+  color: #00ff66;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  display: flex; align-items: center; gap: 5px;
+}
+
+.chip-status i {
+  font-size: 1rem;
+}
+
+.chip-degree {
+  color: #fff;
+  font-size: 1.4rem;
+  margin: 0 0 8px 0;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.chip-college {
+  color: #aaa;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Hologram data extraction (Hover Effect) */
+.chip-data-holo {
+  margin-top: 20px;
+  padding: 15px;
+  background: rgba(0, 255, 102, 0.05);
+  border-left: 3px solid #00ff66;
+  color: #ddd;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.5s ease;
+  transform: translateY(10px);
+}
+
+.memory-chip-wrapper:hover .chip-glass {
+  transform: translateY(-5px) scale(1.02);
+  border-color: rgba(0, 255, 102, 0.5);
+  box-shadow: 0 15px 40px rgba(0, 255, 102, 0.15), inset 0 0 20px rgba(0, 255, 102, 0.05);
+}
+
+.memory-chip-wrapper:hover .chip-data-holo {
+  max-height: 500px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .circuit-board-container::before {
+    left: 20px;
+  }
+  .circuit-node {
+    left: 20px;
+  }
+  .memory-chip {
+    width: calc(100% - 60px);
+    margin-left: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .circuit-path {
+    left: 20px !important;
+    width: 20px;
+  }
+  .chip-left .chip-glass::after, .chip-right .chip-glass::after {
+    left: 0;
+    right: auto;
+    border-left: none;
+    border-right: 1px solid #ffb800;
+  }
+  .chip-glass {
+    padding-left: 35px;
+  }
+}

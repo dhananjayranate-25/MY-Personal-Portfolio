@@ -326,17 +326,30 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
             }
 
-            // Render Education
+            // Render Education (Circuit Memory Chips)
             if (data.education) {
                 const edContainer = document.getElementById('educationContainer');
                 if(edContainer) {
                     edContainer.innerHTML = data.education.map((item, i) => `
-                        <div class="timeline-item glass-card" data-aos="fade-up" data-aos-delay="${i * 100}">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-date" style="color: #00d4ff; font-weight: bold; margin-bottom: 5px;">${item.date}</div>
-                            <h3 style="margin-bottom: 5px;">${item.title}</h3>
-                            <p class="timeline-place" style="font-style: italic; opacity: 0.8; margin-bottom: 10px;">${item.place}</p>
-                            <p>${item.desc ? item.desc.replace(/\n/g, '<br>') : ''}</p>
+                        <div class="memory-chip-wrapper" data-aos="fade-up" data-aos-delay="${i * 150}">
+                            <div class="circuit-node"></div>
+                            <div class="circuit-path ${i % 2 === 0 ? 'path-right' : 'path-left'}"></div>
+                            <div class="memory-chip ${i % 2 === 0 ? 'chip-right' : 'chip-left'}">
+                                <div class="chip-glass">
+                                    <div class="chip-header">
+                                        <div class="chip-year">${item.date}</div>
+                                        <div class="chip-status"><i class="fa-solid fa-microchip"></i> SECURE</div>
+                                    </div>
+                                    <div class="chip-body">
+                                        <h3 class="chip-degree">${item.title}</h3>
+                                        <p class="chip-college">${item.place}</p>
+                                    </div>
+                                    ${item.desc ? `
+                                    <div class="chip-data-holo">
+                                        <p>${item.desc.replace(/\n/g, '<br>')}</p>
+                                    </div>` : ''}
+                                </div>
+                            </div>
                         </div>
                     `).join('');
                 }
