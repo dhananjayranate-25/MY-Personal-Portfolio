@@ -121,52 +121,26 @@ window.renderProjects = function() {
 
     if (currentProjects) {
         const projectsHtml = currentProjects.map((proj, index) => `
-            <div class="quantum-cube-card" data-aos="fade-up" data-aos-delay="${index * 100}">
-                <div class="cube-layer cube-bg"></div>
-                <div class="cube-layer cube-grid"></div>
-                <div class="cube-layer cube-border"></div>
-                <div class="cube-layer cube-content">
-                    <div class="cube-header">
-                        <i class="fa-solid fa-database"></i>
-                        <span class="cube-status">QUANTUM LINK</span>
+            <div class="spaceship-panel-card" data-aos="fade-up" data-aos-delay="${index * 100}">
+                <div class="panel-scanner"></div>
+                <div class="panel-inner">
+                    <div class="panel-header">
+                        <i class="fa-solid fa-server"></i>
+                        <span class="panel-status">SYS.ONLINE</span>
                     </div>
-                    <h3 class="cube-title" data-text="${proj.title}">${proj.title}</h3>
-                    <p class="cube-desc">${proj.desc || proj.description || ''}</p>
-                    <div class="cube-tags">
-                        ${(proj.tags ? proj.tags.split(',') : []).map(tag => `<span class="cube-tag">${tag.trim()}</span>`).join('')}
+                    <h3 class="panel-title">${proj.title}</h3>
+                    <p class="panel-desc">${proj.desc || proj.description || ''}</p>
+                    <div class="panel-tags">
+                        ${(proj.tags ? proj.tags.split(',') : []).map(tag => `<span class="panel-tag">${tag.trim()}</span>`).join('')}
                     </div>
-                    <div class="cube-actions">
-                        ${proj.link ? `<a href="${proj.link}" class="cube-btn btn-code" target="_blank"><i class="fa-brands fa-github"></i> SOURCE</a>` : ''}
-                        ${proj.liveLink ? `<a href="${proj.liveLink}" class="cube-btn btn-live" target="_blank"><i class="fa-solid fa-satellite-dish"></i> LAUNCH</a>` : ''}
+                    <div class="panel-actions">
+                        ${proj.link ? `<a href="${proj.link}" class="panel-btn btn-code" target="_blank"><i class="fa-brands fa-github"></i> ACCESS</a>` : ''}
+                        ${proj.liveLink ? `<a href="${proj.liveLink}" class="panel-btn btn-live" target="_blank"><i class="fa-solid fa-bolt"></i> ENGAGE</a>` : ''}
                     </div>
                 </div>
             </div>
         `).join('');
         projContainer.innerHTML = projectsHtml;
-
-        // 3D Parallax Hover Effect for Quantum Data Cube
-        const cards = projContainer.querySelectorAll('.quantum-cube-card');
-        cards.forEach(card => {
-            
-            card.addEventListener('mousemove', e => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                
-                // Max tilt 15 degrees for extreme 3D effect
-                const rotateX = ((y - centerY) / centerY) * -15; 
-                const rotateY = ((x - centerX) / centerX) * 15;
-                
-                card.style.transform = `perspective(1500px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-            });
-            
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = `perspective(1500px) rotateX(0deg) rotateY(0deg)`;
-            });
-        });
     }
 
     // Pagination controls

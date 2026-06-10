@@ -2383,166 +2383,156 @@ footer {
   perspective: 1500px;
 }
 
-.quantum-cube-card {
+.spaceship-panel-card {
   position: relative;
   width: 100%;
   height: 100%;
   min-height: 280px;
-  border-radius: 12px;
-  background: transparent;
-  transform-style: preserve-3d;
-  cursor: crosshair;
-  transition: transform 0.1s ease-out;
+  background: #0d0f12;
+  clip-path: polygon(25px 0, 100% 0, 100% calc(100% - 25px), calc(100% - 25px) 100%, 0 100%, 0 25px);
+  padding: 2px; /* For the border effect */
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.cube-layer {
+.spaceship-panel-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 255, 102, 0.1);
+}
+
+/* Neon border wrapper */
+.spaceship-panel-card::before {
+  content: '';
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  border-radius: 12px;
-  transform-style: preserve-3d;
+  background: linear-gradient(135deg, #00d4ff 0%, transparent 20%, transparent 80%, #ff0096 100%);
+  z-index: 0;
+  transition: opacity 0.3s ease;
 }
 
-.cube-bg {
-  background: rgba(10, 15, 25, 0.4);
-  backdrop-filter: blur(8px);
-  transform: translateZ(0px);
+.spaceship-panel-card:hover::before {
+  background: linear-gradient(135deg, #00ff66 0%, transparent 20%, transparent 80%, #00d4ff 100%);
+  animation: borderGlow 2s infinite alternate;
 }
 
-.cube-grid {
-  background-image: 
-    linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
-  background-size: 20px 20px;
-  transform: translateZ(10px);
-  opacity: 0.3;
+@keyframes borderGlow {
+  0% { opacity: 0.7; }
+  100% { opacity: 1; filter: brightness(1.5); }
 }
 
-.cube-border {
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  transform: translateZ(20px);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+/* The scanning laser line */
+.panel-scanner {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: #00ff66;
+  box-shadow: 0 0 15px #00ff66, 0 0 30px #00ff66;
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
 }
 
-.quantum-cube-card:hover .cube-border {
-  border-color: rgba(0, 255, 102, 0.8);
-  box-shadow: 0 0 20px rgba(0, 255, 102, 0.4), inset 0 0 15px rgba(0, 255, 102, 0.2);
+.spaceship-panel-card:hover .panel-scanner {
+  opacity: 1;
+  animation: panelScan 2s linear infinite;
 }
 
-.cube-content {
+@keyframes panelScan {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+.panel-inner {
   position: relative;
+  background: #12151a;
+  clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);
   padding: 30px;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  height: 100%;
-  transform: translateZ(40px);
-  pointer-events: none;
+  z-index: 1;
 }
 
 /* Header */
-.cube-header {
+.panel-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
-  color: #00d4ff;
+  color: #a0aec0;
   font-size: 1.5rem;
-  transform: translateZ(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 10px;
 }
 
-.cube-status {
+.panel-status {
   font-size: 0.7rem;
   letter-spacing: 2px;
-  color: #00ff66;
-  border: 1px solid #00ff66;
+  color: #00d4ff;
+  font-family: 'Consolas', monospace;
+  background: rgba(0, 212, 255, 0.1);
   padding: 3px 8px;
-  border-radius: 4px;
-  background: rgba(0, 255, 102, 0.1);
+  border-left: 2px solid #00d4ff;
 }
 
-/* Glitch Title */
-.cube-title {
+/* Title */
+.panel-title {
   color: #fff;
   font-size: 1.6rem;
   margin: 0 0 15px 0;
   font-family: 'Space Grotesk', sans-serif;
-  text-shadow: 0 0 10px rgba(255,255,255,0.2);
-  transform: translateZ(60px);
-  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
 }
 
-.quantum-cube-card:hover .cube-title::before,
-.quantum-cube-card:hover .cube-title::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: transparent;
-}
-.quantum-cube-card:hover .cube-title::before {
-  left: 2px;
-  text-shadow: -2px 0 red;
-  animation: glitch-anim 0.3s infinite linear alternate-reverse;
-}
-.quantum-cube-card:hover .cube-title::after {
-  left: -2px;
-  text-shadow: -2px 0 cyan;
-  animation: glitch-anim 0.4s infinite linear alternate-reverse;
-}
-
-@keyframes glitch-anim {
-  0% { clip-path: inset(10% 0 30% 0); }
-  20% { clip-path: inset(80% 0 5% 0); }
-  40% { clip-path: inset(40% 0 50% 0); }
-  60% { clip-path: inset(15% 0 80% 0); }
-  80% { clip-path: inset(55% 0 10% 0); }
-  100% { clip-path: inset(30% 0 45% 0); }
+.spaceship-panel-card:hover .panel-title {
+  color: #00ff66;
+  text-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
 }
 
 /* Description */
-.cube-desc {
-  color: #aaa;
+.panel-desc {
+  color: #8b9bb4;
   font-size: 0.95rem;
   line-height: 1.6;
   margin-bottom: 25px;
   flex-grow: 1;
-  transform: translateZ(30px);
 }
 
 /* Tags */
-.cube-tags {
+.panel-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 25px;
-  transform: translateZ(50px);
 }
 
-.cube-tag {
-  color: #ff0096;
-  background: rgba(255, 0, 150, 0.1);
-  border: 1px solid rgba(255, 0, 150, 0.3);
-  padding: 5px 12px;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: bold;
+.panel-tag {
+  color: #00d4ff;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-family: 'Consolas', monospace;
+  letter-spacing: 1px;
 }
 
 /* Actions */
-.cube-actions {
+.panel-actions {
   display: flex;
   gap: 15px;
-  transform: translateZ(60px);
-  pointer-events: auto;
 }
 
-.cube-btn {
+.panel-btn {
   flex: 1;
   text-align: center;
-  padding: 10px;
-  border-radius: 6px;
+  padding: 12px;
   font-size: 0.85rem;
   font-weight: bold;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
   text-decoration: none;
   transition: all 0.3s ease;
   display: flex;
@@ -2550,29 +2540,30 @@ footer {
   align-items: center;
   gap: 8px;
   cursor: pointer;
+  text-transform: uppercase;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
 
 .btn-code {
-  color: #00d4ff;
-  border: 1px solid #00d4ff;
-  background: rgba(0, 212, 255, 0.05);
+  color: #8b9bb4;
+  background: #1a1e24;
+  border-left: 2px solid #8b9bb4;
 }
 
 .btn-code:hover {
-  background: rgba(0, 212, 255, 0.2);
-  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+  color: #fff;
+  background: #2a303a;
+  border-left-color: #fff;
 }
 
 .btn-live {
-  color: #050a0f;
-  background: #00ff66;
-  border: 1px solid #00ff66;
+  color: #000;
+  background: #00d4ff;
 }
 
 .btn-live:hover {
-  background: #fff;
-  border-color: #fff;
-  box-shadow: 0 0 20px rgba(0, 255, 102, 0.6);
+  background: #00ff66;
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.5);
 }
 
 /* -------------------
