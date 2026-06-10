@@ -4,40 +4,40 @@ document.addEventListener('DOMContentLoaded', () => {
     const bootScreen = document.getElementById('boot-screen');
     if (bootScreen) {
         document.body.style.overflow = 'hidden';
-        const lines = [
-            "Initializing core modules...",
-            "Connecting to Cybernet...",
-            "Access Granted. Welcome Dhananjay."
-        ];
+        const percentSpan = document.getElementById('boot-percentage');
         
-        function typeLine(lineText, elementId, callback) {
-            const el = document.getElementById(elementId);
-            if(!el) return callback();
-            let charIndex = 0;
-            const typingInterval = setInterval(() => {
-                el.innerHTML += lineText.charAt(charIndex);
-                charIndex++;
-                if(charIndex >= lineText.length) {
-                    clearInterval(typingInterval);
-                    setTimeout(callback, 300);
+        if (percentSpan) {
+            let currentPercent = 0;
+            // Complete loading in approx 2 seconds
+            const loadingInterval = setInterval(() => {
+                currentPercent += Math.floor(Math.random() * 4) + 1; // Increment by 1-4
+                if (currentPercent >= 100) {
+                    currentPercent = 100;
+                    percentSpan.innerText = currentPercent;
+                    clearInterval(loadingInterval);
+                    
+                    // Flash effect before fade out
+                    const reactorCore = document.querySelector('.reactor-core');
+                    if(reactorCore) {
+                        reactorCore.style.boxShadow = '0 0 100px #00d4ff, inset 0 0 50px #00d4ff, 0 0 150px #ff00ea';
+                        reactorCore.style.transform = 'scale(1.2)';
+                        reactorCore.style.transition = 'all 0.5s ease';
+                    }
+
+                    setTimeout(() => {
+                        bootScreen.style.opacity = '0';
+                        bootScreen.style.visibility = 'hidden';
+                        document.body.style.overflow = '';
+                        setTimeout(() => bootScreen.remove(), 500);
+                    }, 500);
+                } else {
+                    percentSpan.innerText = currentPercent;
                 }
             }, 30);
+        } else {
+            bootScreen.style.display = 'none';
+            document.body.style.overflow = '';
         }
-
-        setTimeout(() => {
-            typeLine(lines[0], 'bootLine1', () => {
-                typeLine(lines[1], 'bootLine2', () => {
-                    typeLine(lines[2], 'bootLine3', () => {
-                        setTimeout(() => {
-                            bootScreen.style.opacity = '0';
-                            bootScreen.style.visibility = 'hidden';
-                            document.body.style.overflow = '';
-                            setTimeout(() => bootScreen.remove(), 500);
-                        }, 600);
-                    });
-                });
-            });
-        }, 300);
     }
 
     // 2. Neon Scroll Progress

@@ -1277,28 +1277,117 @@ footer {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
-  padding: 5vw;
+  align-items: center;
   font-family: 'Space Grotesk', monospace;
-  color: #00d4ff;
   transition: opacity 0.5s ease, visibility 0.5s ease;
+  overflow: hidden;
 }
-.boot-terminal {
-  max-width: 800px;
-  font-size: 1.2rem;
-  line-height: 1.8;
-  text-shadow: 0 0 5px #00d4ff;
+
+.reactor-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
 }
-.boot-terminal p {
-  margin: 0;
-  min-height: 1.8rem;
+
+.reactor-core {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(0, 212, 255, 0.4) 0%, transparent 70%);
+  box-shadow: 0 0 30px #00d4ff, inset 0 0 20px #00d4ff, 0 0 40px rgba(255, 0, 234, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  animation: corePulse 1s infinite alternate;
+  border: 2px solid rgba(0, 212, 255, 0.6);
 }
-.boot-cursor {
-  display: inline-block;
+
+.reactor-progress {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 10px #00d4ff;
+  letter-spacing: 1px;
+}
+.percent-sign {
+  font-size: 1rem;
+  opacity: 0.8;
+  margin-left: 2px;
+}
+
+.orbital-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  transform-style: preserve-3d;
+}
+
+.ring-1 {
+  width: 180px; height: 180px;
+  animation: spin3D1 6s linear infinite;
+}
+.ring-2 {
+  width: 240px; height: 240px;
+  animation: spin3D2 10s linear infinite reverse;
+}
+.ring-3 {
+  width: 320px; height: 320px;
+  animation: spin3D3 14s linear infinite;
+  border-color: rgba(255, 0, 234, 0.2);
+}
+
+.data-node {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background-color: #00d4ff;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #00d4ff, 0 0 30px #fff;
+  transform: translateX(-50%);
+}
+.ring-3 .data-node {
+  background-color: #ff00ea;
+  box-shadow: 0 0 15px #ff00ea, 0 0 30px #fff;
+}
+
+.loading-text {
+  margin-top: 80px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+.loading-dots {
+  color: #00d4ff;
   animation: blink 1s step-end infinite;
-  color: #ff00ea;
-  text-shadow: 0 0 8px #ff00ea;
 }
+
+@keyframes spin3D1 {
+  0% { transform: rotateX(70deg) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateX(70deg) rotateY(360deg) rotateZ(360deg); }
+}
+@keyframes spin3D2 {
+  0% { transform: rotateX(60deg) rotateY(45deg) rotateZ(0deg); }
+  100% { transform: rotateX(60deg) rotateY(45deg) rotateZ(360deg); }
+}
+@keyframes spin3D3 {
+  0% { transform: rotateX(75deg) rotateY(-30deg) rotateZ(0deg); }
+  100% { transform: rotateX(75deg) rotateY(-30deg) rotateZ(360deg); }
+}
+
+@keyframes corePulse {
+  0% { box-shadow: 0 0 20px #00d4ff, inset 0 0 10px #00d4ff, 0 0 20px rgba(255, 0, 234, 0.5); transform: scale(0.95); }
+  100% { box-shadow: 0 0 40px #00d4ff, inset 0 0 30px #00d4ff, 0 0 50px rgba(255, 0, 234, 0.8); transform: scale(1.05); }
+}
+
 @keyframes blink { 50% { opacity: 0; } }
 
 /* 2. Particles Background */

@@ -15,11 +15,19 @@
 <body class="dark-theme">
     <!-- Boot Screen -->
     <div id="boot-screen">
-        <div class="boot-terminal">
-            <p id="bootLine1"></p>
-            <p id="bootLine2"></p>
-            <p id="bootLine3"></p>
-            <p class="boot-cursor">_</p>
+        <div class="reactor-container">
+            <div class="orbital-ring ring-1"><div class="data-node"></div></div>
+            <div class="orbital-ring ring-2"><div class="data-node"></div></div>
+            <div class="orbital-ring ring-3"><div class="data-node"></div></div>
+            
+            <div class="reactor-core">
+                <div class="reactor-progress">
+                    <span id="boot-percentage">0</span><span class="percent-sign">%</span>
+                </div>
+            </div>
+        </div>
+        <div class="loading-text">
+            INITIALIZING EXPERIENCE <span class="loading-dots">...</span>
         </div>
     </div>
 
