@@ -600,7 +600,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 });
 
-// --- HOLOGRAPHIC EXPERIENCE MODAL LOGIC ---
+// --- HOLOGRAPHIC EXPERIENCE MODAL LOGIC (PROPER LAYOUT) ---
 window.openHoloModal = function(index, duration) {
     const modal = document.getElementById('exp-hologram-modal');
     if(!modal || !window.experienceData) return;
@@ -613,64 +613,115 @@ window.openHoloModal = function(index, duration) {
     document.getElementById('holoExpMeta').innerHTML = `
         <span><i class="fa-regular fa-calendar"></i> ${exp.date}</span>
         <span><i class="fa-solid fa-bullseye"></i> ${duration}</span>
+        <span><i class="fa-solid fa-location-dot"></i> Remote</span>
     `;
     
-    // Reset Decryption State
+    // Reset Loading State
     const decryptingDiv = document.getElementById('holoDecrypting');
     const dataDiv = document.getElementById('holoExpData');
-    decryptingDiv.style.display = 'block';
+    decryptingDiv.style.display = 'flex';
     dataDiv.classList.add('hidden');
     dataDiv.innerHTML = '';
     
     modal.classList.remove('hidden');
     
-    // Auto-parse description
     setTimeout(() => {
         decryptingDiv.style.display = 'none';
         
-        let overviewHTML = '';
-        let highlightsHTML = '';
+        let respHTML = '';
+        let achHTML = '';
+        let skillsHTML = '';
         
         if(exp.desc) {
-            // Split by lines
             const lines = exp.desc.split('\n').filter(line => line.trim() !== '');
-            let bulletLines = [];
-            let paraLines = [];
-            
+            let bullets = [];
             lines.forEach(line => {
-                if(line.trim().startsWith('-') || line.trim().startsWith('*')) {
-                    bulletLines.push(line.replace(/^[-*]/, '').trim());
-                } else {
-                    paraLines.push(line);
+                if(line.trim().startsWith('-') || line.trim().startsWith('•') || line.trim().startsWith('*')) {
+                    bullets.push(line.replace(/^[-•*]/, '').trim());
+                } else if (line.trim().length > 10) {
+                    bullets.push(line.trim());
                 }
             });
             
-            if(paraLines.length > 0) {
-                overviewHTML = `
-                    <div class="holo-section-title">Overview</div>
-                    <p>${paraLines.join('<br><br>')}</p>
+            // Split bullets for Responsibilities vs Achievements
+            let respBullets = [];
+            let achBullets = [];
+            
+            if (bullets.length > 3) {
+                const mid = Math.ceil(bullets.length / 2);
+                respBullets = bullets.slice(0, mid);
+                achBullets = bullets.slice(mid);
+            } else {
+                respBullets = bullets;
+            }
+            
+            if(respBullets.length > 0) {
+                respHTML = `
+                    <div class="holo-section">
+                        <div class="holo-section-title"><i class="fa-solid fa-chart-line"></i> KEY RESPONSIBILITIES</div>
+                        <ul class="holo-bullet-list resp-list">
+                            ${respBullets.map(b => `<li>${b}</li>`).join('')}
+                        </ul>
+                    </div>
                 `;
             }
             
-            if(bulletLines.length > 0) {
-                highlightsHTML = `
-                    <div class="holo-section-title">Key Highlights</div>
-                    <ul class="holo-bullet-list">
-                        ${bulletLines.map(b => `<li>${b}</li>`).join('')}
-                    </ul>
+            if(achBullets.length > 0) {
+                achHTML = `
+                    <hr class="holo-divider">
+                    <div class="holo-section">
+                        <div class="holo-section-title"><i class="fa-solid fa-award"></i> KEY ACHIEVEMENTS</div>
+                        <ul class="holo-bullet-list ach-list">
+                            ${achBullets.map(b => `<li>${b}</li>`).join('')}
+                        </ul>
+                    </div>
                 `;
             }
             
-            // Fallback if no bullets were found
-            if(!overviewHTML && !highlightsHTML) {
-                overviewHTML = `<p>${exp.desc.replace(/\n/g, '<br>')}</p>`;
+            // Extract some generic skills from description
+            const text = exp.desc.toLowerCase();
+            const techPool = [
+                "Artificial Intelligence", "Machine Learning", "Natural Language Processing", 
+                "Retrieval-Augmented Generation (RAG)", "FastAPI", "Python", "Multilingual AI",
+                "React.js", "Next.js", "MongoDB", "Node.js", "LangChain", "OpenAI APIs"
+            ];
+            
+            let foundSkills = techPool.filter(tech => {
+                const keyword = tech.toLowerCase().split(' ')[0].replace(/[^a-z]/g, '');
+                return text.includes(keyword);
+            });
+            
+            // Specific overrides if needed
+            if (text.includes('fastapi')) foundSkills.push('FastAPI');
+            if (text.includes('mongodb')) foundSkills.push('MongoDB');
+            
+            foundSkills = [...new Set(foundSkills)]; // unique
+            
+            if(foundSkills.length === 0) {
+                if (text.includes("web") || text.includes("front")) {
+                    foundSkills = ["JavaScript", "HTML5", "CSS3", "React"];
+                } else if (text.includes("data") || text.includes("ai")) {
+                    foundSkills = ["Data Analysis", "Python", "Machine Learning"];
+                } else {
+                    foundSkills = ["Project Management", "Teamwork", "Problem Solving"];
+                }
             }
+            
+            skillsHTML = `
+                <hr class="holo-divider">
+                <div class="holo-section">
+                    <div class="holo-section-title">TECHNOLOGIES & SKILLS</div>
+                    <div class="holo-skills-container">
+                        ${foundSkills.map(s => `<span class="holo-skill-pill">${s}</span>`).join('')}
+                    </div>
+                </div>
+            `;
         }
         
-        dataDiv.innerHTML = overviewHTML + highlightsHTML;
+        dataDiv.innerHTML = respHTML + achHTML + skillsHTML;
         dataDiv.classList.remove('hidden');
         
-    }, 1000); // 1 second decryption delay
+    }, 600); // 0.6 second loading delay
 };
 
 document.getElementById('closeExpModal')?.addEventListener('click', () => {

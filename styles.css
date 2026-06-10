@@ -1796,13 +1796,13 @@ footer {
 }
 
 /* -------------------
-   HOLOGRAPHIC MODAL
+   HOLOGRAPHIC MODAL (PROPER LAYOUT)
 ------------------- */
 .holo-modal {
   position: fixed;
   top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(2, 5, 8, 0.95);
-  backdrop-filter: blur(20px);
+  background: rgba(5, 8, 15, 0.95);
+  backdrop-filter: blur(10px);
   z-index: 9999;
   display: flex;
   justify-content: center;
@@ -1816,48 +1816,70 @@ footer {
   pointer-events: none;
 }
 
+.holo-modal-content {
+  width: 90%;
+  max-width: 900px;
+  height: 85vh;
+  background: #0d131f;
+  border-radius: 15px;
+  border: 1px solid rgba(0, 255, 150, 0.2);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
 .holo-close-btn {
   position: absolute;
-  top: 30px; right: 40px;
-  background: transparent;
+  top: 15px; right: 15px;
+  background: rgba(255, 255, 255, 0.1);
   border: none;
+  width: 40px; height: 40px;
+  border-radius: 10px;
   color: #fff;
-  font-size: 2rem;
+  font-size: 1.2rem;
   cursor: pointer;
   transition: all 0.3s ease;
-  z-index: 10000;
+  z-index: 100;
+  display: flex; justify-content: center; align-items: center;
 }
 
 .holo-close-btn:hover {
-  color: #ff0055;
-  text-shadow: 0 0 15px #ff0055;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ff4a4a;
 }
 
-.holo-modal-content {
-  width: 90%;
-  max-width: 1200px;
-  height: 80vh;
-  background: rgba(10, 15, 20, 0.8);
-  border: 1px solid rgba(0, 255, 102, 0.3);
-  border-radius: 20px;
-  box-shadow: 0 0 50px rgba(0, 255, 102, 0.1);
-  overflow: hidden;
-  display: flex;
+/* TOP BANNER */
+.holo-banner {
+  position: relative;
+  height: 250px;
+  background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+  flex-shrink: 0;
 }
 
-.holo-split-layout {
-  display: flex;
-  width: 100%; height: 100%;
+.holo-banner-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to right, rgba(13, 19, 31, 1) 0%, rgba(13, 19, 31, 0.7) 50%, rgba(13, 19, 31, 0.3) 100%);
 }
 
-.holo-left-panel {
-  width: 35%;
-  background: linear-gradient(135deg, rgba(0, 255, 102, 0.1), transparent);
-  padding: 50px 40px;
-  border-right: 1px solid rgba(0, 255, 102, 0.2);
+/* Add a dark gradient from bottom to blend into body */
+.holo-banner::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; width: 100%; height: 50%;
+  background: linear-gradient(to top, #0d131f, transparent);
+}
+
+.holo-banner-content {
+  position: absolute;
+  bottom: 30px;
+  left: 40px;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: flex-end;
+  gap: 25px;
+  z-index: 10;
 }
 
 .holo-icon-box {
@@ -1866,58 +1888,67 @@ footer {
   border-radius: 20px;
   display: flex; justify-content: center; align-items: center;
   color: #00ff66;
-  font-size: 2.5rem;
-  margin-bottom: 30px;
-  box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+  font-size: 2.2rem;
+  box-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
+  border: 1px solid rgba(0, 255, 102, 0.3);
+}
+
+.holo-header-text {
+  display: flex;
+  flex-direction: column;
 }
 
 .holo-title {
   color: #fff;
-  font-size: 2rem;
-  font-family: 'Space Grotesk', sans-serif;
-  margin-bottom: 10px;
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin: 0 0 5px 0;
 }
 
 .holo-company {
   color: #00ff66;
-  font-size: 1.2rem;
-  margin-bottom: 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 15px 0;
 }
 
 .holo-meta {
-  color: #aaa;
   display: flex;
-  flex-direction: column;
-  gap: 15px;
+  align-items: center;
+  gap: 20px;
+  color: #ccc;
+  font-size: 0.95rem;
 }
 
 .holo-meta span {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
-.holo-meta i {
-  color: #00d4ff;
+.holo-meta span i {
+  color: #ccc;
 }
 
-.holo-right-panel {
-  width: 65%;
-  padding: 50px;
+/* SCROLLABLE BODY */
+.holo-body {
+  flex-grow: 1;
+  padding: 40px;
   overflow-y: auto;
   position: relative;
+  background: #0d131f;
 }
 
 /* Custom Cyan Scrollbar */
-.holo-right-panel::-webkit-scrollbar {
+.holo-body::-webkit-scrollbar {
   width: 8px;
 }
-.holo-right-panel::-webkit-scrollbar-track {
-  background: rgba(255,255,255,0.05);
+.holo-body::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.02);
+  margin-right: 5px;
 }
-.holo-right-panel::-webkit-scrollbar-thumb {
+.holo-body::-webkit-scrollbar-thumb {
   background: #00d4ff;
   border-radius: 10px;
-  box-shadow: 0 0 10px #00d4ff;
 }
 
 .holo-decrypting {
@@ -1925,72 +1956,116 @@ footer {
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   color: #00ff66;
-  font-family: 'Courier New', monospace;
   font-size: 1.5rem;
-  text-shadow: 0 0 10px #00ff66;
-  animation: glitchText 0.5s infinite;
-}
-
-@keyframes glitchText {
-  0% { opacity: 1; }
-  50% { opacity: 0.5; }
-  100% { opacity: 1; }
+  display: flex; align-items: center; gap: 10px;
 }
 
 .holo-data {
   color: #ddd;
-  line-height: 1.8;
-  font-size: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.holo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
 .holo-section-title {
-  color: #00d4ff;
-  font-size: 1.2rem;
-  letter-spacing: 2px;
+  color: #a0aec0;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  font-weight: bold;
   text-transform: uppercase;
-  border-bottom: 1px dashed rgba(0, 212, 255, 0.3);
-  padding-bottom: 10px;
-  margin-top: 30px;
-  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-
-.holo-section-title:first-child {
-  margin-top: 0;
+.holo-section-title i {
+  color: #00ff66;
+  font-size: 1.2rem;
+}
+  border-bottom: 1px dashed rgba(0, 255, 102, 0.2);
+  padding-bottom: 10px;
 }
 
 .holo-bullet-list {
   list-style: none;
   padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
 .holo-bullet-list li {
   position: relative;
-  padding-left: 30px;
-  margin-bottom: 15px;
+  padding-left: 25px;
+  color: #e2e8f0;
+  font-size: 1.05rem;
+  line-height: 1.5;
 }
 
-.holo-bullet-list li::before {
-  content: '\f0e7'; /* Lightning bolt */
+.holo-bullet-list.resp-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #00ff66;
+  box-shadow: 0 0 8px #00ff66;
+}
+
+.holo-bullet-list.ach-list li::before {
+  content: '\f0e7'; /* FontAwesome bolt */
   font-family: "Font Awesome 6 Free";
   font-weight: 900;
   position: absolute;
   left: 0; top: 2px;
   color: #00ff66;
-  text-shadow: 0 0 5px #00ff66;
+  text-shadow: 0 0 8px #00ff66;
+  font-size: 1rem;
+}
+
+.holo-skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.holo-skill-pill {
+  background: rgba(0, 255, 102, 0.05);
+  border: 1px solid rgba(0, 255, 102, 0.4);
+  color: #00ff66;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.holo-skill-pill:hover {
+  background: rgba(0, 255, 102, 0.15);
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.3);
 }
 
 @media (max-width: 900px) {
-  .holo-split-layout {
+  .holo-banner {
+    height: auto;
+    padding-top: 60px;
+    padding-bottom: 20px;
+  }
+  .holo-banner-content {
+    position: relative;
+    bottom: 0; left: 0;
+    padding: 20px;
     flex-direction: column;
+    align-items: flex-start;
   }
-  .holo-left-panel {
-    width: 100%;
-    border-right: none;
-    border-bottom: 1px solid rgba(0, 255, 102, 0.2);
-    padding: 30px;
-  }
-  .holo-right-panel {
-    width: 100%;
-    padding: 30px;
+  .holo-body {
+    padding: 20px;
   }
 }
