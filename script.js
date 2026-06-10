@@ -121,31 +121,56 @@ window.renderProjects = function() {
 
     if (currentProjects) {
         const projectsHtml = currentProjects.map((proj, index) => `
-            <div class="project-card glow-card" data-aos="fade-up" data-aos-delay="${index * 100}">
-                <div class="project-content" style="padding: 20px;">
-                    <h3 style="margin-bottom: 10px;">${proj.title}</h3>
-                    <p style="margin-bottom: 15px; font-size: 0.95rem; opacity: 0.9;">${proj.desc || proj.description || ''}</p>
-                    <div class="project-tags" style="margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 8px;">
-                        ${(proj.tags ? proj.tags.split(',') : []).map(tag => `<span class="skill-tag-unique project-tag-mini">${tag.trim()}</span>`).join('')}
+            <div class="holo-vault-card" data-aos="fade-up" data-aos-delay="${index * 100}">
+                <div class="vault-scanner"></div>
+                <div class="vault-inner">
+                    <div class="vault-header">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span class="vault-status">SECURE</span>
                     </div>
-                    <div style="display: flex; gap: 10px; margin-top: 15px;">
-                        ${proj.link ? `<a href="${proj.link}" class="btn btn-outline" target="_blank" style="padding: 8px 15px; font-size: 0.9rem;">View Code</a>` : ''}
-                        ${proj.liveLink ? `<a href="${proj.liveLink}" class="btn btn-primary" target="_blank" style="padding: 8px 15px; font-size: 0.9rem;"><i class="fa-solid fa-globe"></i> Live</a>` : ''}
+                    <h3 class="vault-title">${proj.title}</h3>
+                    <p class="vault-desc">${proj.desc || proj.description || ''}</p>
+                    <div class="vault-tags">
+                        ${(proj.tags ? proj.tags.split(',') : []).map(tag => `<span class="vault-tag">${tag.trim()}</span>`).join('')}
+                    </div>
+                    <div class="vault-actions">
+                        ${proj.link ? `<a href="${proj.link}" class="vault-btn btn-code" target="_blank"><i class="fa-brands fa-github"></i> ACCESS CODE</a>` : ''}
+                        ${proj.liveLink ? `<a href="${proj.liveLink}" class="vault-btn btn-live" target="_blank"><i class="fa-solid fa-satellite-dish"></i> INITIATE LINK</a>` : ''}
                     </div>
                 </div>
             </div>
         `).join('');
         projContainer.innerHTML = projectsHtml;
 
-        // Mouse-Tracking Glow Effect
-        const cards = projContainer.querySelectorAll('.glow-card');
+        // 3D Parallax Hover Effect
+        const cards = projContainer.querySelectorAll('.holo-vault-card');
         cards.forEach(card => {
+            const inner = card.querySelector('.vault-inner');
+            
             card.addEventListener('mousemove', e => {
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
-                card.style.setProperty('--mouse-x', `${x}px`);
-                card.style.setProperty('--mouse-y', `${y}px`);
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                // Max tilt 10 degrees
+                const rotateX = ((y - centerY) / centerY) * -10; 
+                const rotateY = ((x - centerX) / centerX) * 10;
+                
+                inner.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                // Reset tilt smoothly
+                inner.style.transition = 'transform 0.5s ease-out, border-color 0.3s ease, box-shadow 0.3s ease';
+                inner.style.transform = `rotateX(0deg) rotateY(0deg)`;
+            });
+            
+            card.addEventListener('mouseenter', () => {
+                // Remove transition so it tracks mouse instantly
+                inner.style.transition = 'none';
             });
         });
     }

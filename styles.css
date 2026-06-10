@@ -2357,3 +2357,186 @@ footer {
     padding-left: 35px;
   }
 }
+
+/* -------------------
+   3D HOLOGRAPHIC VAULT CARDS
+------------------- */
+#projectsContainer {
+  perspective: 1500px;
+}
+
+.holo-vault-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: transparent;
+  transform-style: preserve-3d;
+  cursor: crosshair;
+}
+
+/* The scanning laser line */
+.vault-scanner {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: #00ff66;
+  box-shadow: 0 0 15px #00ff66, 0 0 30px #00ff66;
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.holo-vault-card:hover .vault-scanner {
+  opacity: 1;
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+/* Inner content container */
+.vault-inner {
+  position: relative;
+  background: rgba(10, 15, 25, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 16px;
+  padding: 30px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.1s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+.holo-vault-card:hover .vault-inner {
+  border-color: rgba(0, 255, 102, 0.6);
+  box-shadow: 0 15px 35px rgba(0, 255, 102, 0.1), inset 0 0 20px rgba(0, 255, 102, 0.05);
+}
+
+/* Tech grid background on inner */
+.vault-inner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Elements popping out in 3D */
+.vault-header, .vault-title, .vault-desc, .vault-tags, .vault-actions {
+  position: relative;
+  z-index: 1;
+  transform: translateZ(30px); /* 3D POP effect */
+  transition: transform 0.3s ease;
+}
+
+.vault-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  color: #00d4ff;
+  font-size: 1.5rem;
+}
+
+.vault-status {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: #00ff66;
+  border: 1px solid #00ff66;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(0, 255, 102, 0.1);
+}
+
+.vault-title {
+  color: #fff;
+  font-size: 1.6rem;
+  margin: 0 0 15px 0;
+  font-family: 'Space Grotesk', sans-serif;
+  text-shadow: 0 0 10px rgba(255,255,255,0.2);
+  transform: translateZ(50px); /* Pops out more */
+}
+
+.vault-desc {
+  color: #aaa;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  flex-grow: 1;
+  transform: translateZ(20px);
+}
+
+.vault-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+  transform: translateZ(40px);
+}
+
+.vault-tag {
+  color: #ff0096;
+  background: rgba(255, 0, 150, 0.1);
+  border: 1px solid rgba(255, 0, 150, 0.3);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.vault-actions {
+  display: flex;
+  gap: 15px;
+  transform: translateZ(60px); /* Pops out the most */
+}
+
+.vault-btn {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-code {
+  color: #00d4ff;
+  border: 1px solid #00d4ff;
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.btn-code:hover {
+  background: rgba(0, 212, 255, 0.2);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+.btn-live {
+  color: #050a0f;
+  background: #00ff66;
+  border: 1px solid #00ff66;
+}
+
+.btn-live:hover {
+  background: #fff;
+  border-color: #fff;
+  box-shadow: 0 0 20px rgba(0, 255, 102, 0.6);
+}
