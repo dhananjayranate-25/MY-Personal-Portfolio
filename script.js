@@ -912,12 +912,29 @@ window.openHoloModal = function(index, duration) {
         }
         
         if (foundSkills.length > 0) {
+            const getTechIcon = (name) => {
+                const n = name.toLowerCase();
+                if(n.includes('react')) return 'fa-brands fa-react';
+                if(n.includes('node')) return 'fa-brands fa-node-js';
+                if(n.includes('python')) return 'fa-brands fa-python';
+                if(n.includes('java') && !n.includes('javascript')) return 'fa-brands fa-java';
+                if(n.includes('javascript') || n.includes('js')) return 'fa-brands fa-js';
+                if(n.includes('html')) return 'fa-brands fa-html5';
+                if(n.includes('css')) return 'fa-brands fa-css3-alt';
+                if(n.includes('mongo') || n.includes('db') || n.includes('sql') || n.includes('database')) return 'fa-solid fa-database';
+                if(n.includes('api') || n.includes('rest')) return 'fa-solid fa-network-wired';
+                if(n.includes('git')) return 'fa-brands fa-git-alt';
+                if(n.includes('aws') || n.includes('cloud')) return 'fa-brands fa-aws';
+                if(n.includes('docker')) return 'fa-brands fa-docker';
+                if(n.includes('machine learning') || n.includes('ai') || n.includes('artificial') || n.includes('prompt') || n.includes('llm') || n.includes('openai')) return 'fa-solid fa-brain';
+                return 'fa-solid fa-code'; // default
+            };
             skillsHTML = `
                 <hr class="holo-divider">
                 <div class="holo-section">
                     <div class="holo-section-title"><i class="fa-solid fa-microchip"></i> TECH STACK</div>
                     <div class="holo-skills">
-                        ${foundSkills.map(skill => `<span class="holo-skill-tag">${skill}</span>`).join('')}
+                        ${foundSkills.map(skill => `<span class="holo-skill-tag"><i class="${getTechIcon(skill)}" style="margin-right: 5px;"></i>${skill}</span>`).join('')}
                     </div>
                 </div>
             `;
