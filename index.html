@@ -148,7 +148,7 @@
         <h2 class="sec-title" data-aos="fade-up" data-aos-delay="100">Work <span>Experience</span></h2>
         <div class="divider" data-aos="fade-right" data-aos-delay="200"></div>
         
-        <div class="timeline" id="experienceContainer">
+        <div class="experience-grid" id="experienceContainer">
             <!-- Populated by JS -->
         </div>
     </section>
@@ -315,6 +315,31 @@
                     <i class="fa-solid fa-brain"></i>
                 </div>
                 <!-- Rings and Nodes populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Holographic Experience Details Modal -->
+    <div id="exp-hologram-modal" class="holo-modal hidden">
+        <button id="closeExpModal" class="holo-close-btn"><i class="fa-solid fa-power-off"></i></button>
+        <div class="holo-modal-content">
+            <div class="holo-split-layout">
+                <!-- Left Side: Header Info -->
+                <div class="holo-left-panel">
+                    <div class="holo-icon-box"><i class="fa-solid fa-rocket"></i></div>
+                    <h2 id="holoExpTitle" class="holo-title"></h2>
+                    <h3 id="holoExpCompany" class="holo-company"></h3>
+                    <div id="holoExpMeta" class="holo-meta"></div>
+                </div>
+                <!-- Right Side: Decrypted Data -->
+                <div class="holo-right-panel">
+                    <div id="holoDecrypting" class="holo-decrypting">
+                        <i class="fa-solid fa-lock"></i> Decrypting Data...
+                    </div>
+                    <div id="holoExpData" class="holo-data hidden">
+                        <!-- Parsed content injected here by JS -->
+                    </div>
+                </div>
             </div>
         </div>
     </div>

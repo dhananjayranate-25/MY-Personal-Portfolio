@@ -367,19 +367,53 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
 
+            // Helper function to calculate duration
+            function calculateDuration(dateStr) {
+                if (!dateStr || dateStr.toLowerCase().includes('present')) return 'Present';
+                const parts = dateStr.split('-');
+                if (parts.length === 2) {
+                    const start = new Date(parts[0].trim());
+                    const end = new Date(parts[1].trim());
+                    if (!isNaN(start) && !isNaN(end)) {
+                        let months = (end.getFullYear() - start.getFullYear()) * 12;
+                        months -= start.getMonth();
+                        months += end.getMonth();
+                        months = months <= 0 ? 1 : months;
+                        return `${months} Month${months > 1 ? 's' : ''}`;
+                    }
+                }
+                return 'Internship';
+            }
+
             // Render Experience
             if (data.experience) {
                 const expContainer = document.getElementById('experienceContainer');
                 if(expContainer) {
-                    expContainer.innerHTML = data.experience.map((item, i) => `
-                        <div class="timeline-item glass-card" data-aos="fade-up" data-aos-delay="${i * 100}">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-date" style="color: #00d4ff; font-weight: bold; margin-bottom: 5px;">${item.date}</div>
-                            <h3 style="margin-bottom: 5px;">${item.title}</h3>
-                            <p class="timeline-place" style="font-style: italic; opacity: 0.8; margin-bottom: 10px;">${item.place}</p>
-                            <p>${item.desc ? item.desc.replace(/\n/g, '<br>') : ''}</p>
+                    window.experienceData = data.experience; // Store for modal
+                    expContainer.innerHTML = data.experience.map((item, i) => {
+                        const duration = calculateDuration(item.date);
+                        return `
+                        <div class="experience-card" data-aos="fade-up" data-aos-delay="${i * 100}">
+                            <div class="exp-header">
+                                <div class="exp-icon-box"><i class="fa-solid fa-rocket"></i></div>
+                                <div class="exp-title-box">
+                                    <h3>${item.title}</h3>
+                                    <p class="exp-company">${item.place}</p>
+                                </div>
+                            </div>
+                            <div class="exp-meta-badge">
+                                <span><i class="fa-regular fa-calendar"></i> ${item.date}</span>
+                                <span style="color: #444;">•</span>
+                                <span><i class="fa-solid fa-bullseye"></i> ${duration}</span>
+                            </div>
+                            <div class="exp-desc-preview">
+                                ${item.desc ? item.desc : ''}
+                            </div>
+                            <button class="exp-read-more" onclick="openHoloModal(${i}, '${duration}')">
+                                Read Data <i class="fa-solid fa-arrow-right-long"></i>
+                            </button>
                         </div>
-                    `).join('');
+                    `}).join('');
                 }
             }
 
@@ -652,4 +686,81 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+});
+
+// --- HOLOGRAPHIC EXPERIENCE MODAL LOGIC ---
+window.openHoloModal = function(index, duration) {
+    const modal = document.getElementById('exp-hologram-modal');
+    if(!modal || !window.experienceData) return;
+    
+    const exp = window.experienceData[index];
+    
+    // Set Header Data
+    document.getElementById('holoExpTitle').textContent = exp.title;
+    document.getElementById('holoExpCompany').textContent = exp.place;
+    document.getElementById('holoExpMeta').innerHTML = `
+        <span><i class="fa-regular fa-calendar"></i> ${exp.date}</span>
+        <span><i class="fa-solid fa-bullseye"></i> ${duration}</span>
+    `;
+    
+    // Reset Decryption State
+    const decryptingDiv = document.getElementById('holoDecrypting');
+    const dataDiv = document.getElementById('holoExpData');
+    decryptingDiv.style.display = 'block';
+    dataDiv.classList.add('hidden');
+    dataDiv.innerHTML = '';
+    
+    modal.classList.remove('hidden');
+    
+    // Auto-parse description
+    setTimeout(() => {
+        decryptingDiv.style.display = 'none';
+        
+        let overviewHTML = '';
+        let highlightsHTML = '';
+        
+        if(exp.desc) {
+            // Split by lines
+            const lines = exp.desc.split('\n').filter(line => line.trim() !== '');
+            let bulletLines = [];
+            let paraLines = [];
+            
+            lines.forEach(line => {
+                if(line.trim().startsWith('-') || line.trim().startsWith('*')) {
+                    bulletLines.push(line.replace(/^[-*]/, '').trim());
+                } else {
+                    paraLines.push(line);
+                }
+            });
+            
+            if(paraLines.length > 0) {
+                overviewHTML = `
+                    <div class="holo-section-title">Overview</div>
+                    <p>${paraLines.join('<br><br>')}</p>
+                `;
+            }
+            
+            if(bulletLines.length > 0) {
+                highlightsHTML = `
+                    <div class="holo-section-title">Key Highlights</div>
+                    <ul class="holo-bullet-list">
+                        ${bulletLines.map(b => `<li>${b}</li>`).join('')}
+                    </ul>
+                `;
+            }
+            
+            // Fallback if no bullets were found
+            if(!overviewHTML && !highlightsHTML) {
+                overviewHTML = `<p>${exp.desc.replace(/\n/g, '<br>')}</p>`;
+            }
+        }
+        
+        dataDiv.innerHTML = overviewHTML + highlightsHTML;
+        dataDiv.classList.remove('hidden');
+        
+    }, 1000); // 1 second decryption delay
+};
+
+document.getElementById('closeExpModal')?.addEventListener('click', () => {
+    document.getElementById('exp-hologram-modal').classList.add('hidden');
 });
