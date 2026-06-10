@@ -489,25 +489,28 @@ if(closeCyberModalBtn) {
                 const edContainer = document.getElementById('educationContainer');
                 if(edContainer) {
                     edContainer.innerHTML = data.education.map((item, i) => `
-                        <div class="holo-id-card" data-aos="zoom-in" data-aos-delay="${i * 100}">
-                            <div class="holo-id-scanner"></div>
-                            <div class="holo-id-inner">
-                                <div class="holo-id-top">
-                                    <div class="holo-barcode"></div>
-                                    <div class="holo-stamp">AUTHORIZED</div>
-                                </div>
-                                <div class="holo-id-middle">
-                                    <h3 class="holo-degree">${item.title}</h3>
-                                    ${item.desc ? `<p class="holo-grade">${item.desc}</p>` : ''}
-                                </div>
-                                <div class="holo-id-bottom">
-                                    <div class="holo-facility">
-                                        <span class="label">FACILITY</span>
-                                        <span class="value">${item.place}</span>
+                        <div class="timeline-item" data-aos="zoom-in" data-aos-delay="${i * 100}">
+                            <div class="timeline-dot"></div>
+                            <div class="holo-id-card" style="margin: 0; width: 100%;">
+                                <div class="holo-id-scanner"></div>
+                                <div class="holo-id-inner">
+                                    <div class="holo-id-top">
+                                        <div class="holo-barcode"></div>
+                                        <div class="holo-stamp">AUTHORIZED</div>
                                     </div>
-                                    <div class="holo-cycle">
-                                        <span class="label">CYCLE</span>
-                                        <span class="value">${item.date}</span>
+                                    <div class="holo-id-middle">
+                                        <h3 class="holo-degree">${item.title}</h3>
+                                        ${item.desc ? `<p class="holo-grade">${item.desc}</p>` : ''}
+                                    </div>
+                                    <div class="holo-id-bottom">
+                                        <div class="holo-facility">
+                                            <span class="label">FACILITY</span>
+                                            <span class="value">${item.place}</span>
+                                        </div>
+                                        <div class="holo-cycle">
+                                            <span class="label">CYCLE</span>
+                                            <span class="value">${item.date}</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
