@@ -2383,92 +2383,73 @@ footer {
   perspective: 1500px;
 }
 
-.holo-vault-card {
+.quantum-cube-card {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 16px;
+  min-height: 280px;
+  border-radius: 12px;
   background: transparent;
   transform-style: preserve-3d;
   cursor: crosshair;
+  transition: transform 0.1s ease-out;
 }
 
-/* The scanning laser line */
-.vault-scanner {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: #00ff66;
-  box-shadow: 0 0 15px #00ff66, 0 0 30px #00ff66;
-  opacity: 0;
-  z-index: 10;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.holo-vault-card:hover .vault-scanner {
-  opacity: 1;
-  animation: scan 2s linear infinite;
-}
-
-@keyframes scan {
-  0% { top: 0%; }
-  50% { top: 100%; }
-  100% { top: 0%; }
-}
-
-/* Inner content container */
-.vault-inner {
-  position: relative;
-  background: rgba(10, 15, 25, 0.8);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.2);
-  border-radius: 16px;
-  padding: 30px;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.1s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
-  transform-style: preserve-3d;
-  overflow: hidden;
-}
-
-.holo-vault-card:hover .vault-inner {
-  border-color: rgba(0, 255, 102, 0.6);
-  box-shadow: 0 15px 35px rgba(0, 255, 102, 0.1), inset 0 0 20px rgba(0, 255, 102, 0.05);
-}
-
-/* Tech grid background on inner */
-.vault-inner::before {
-  content: '';
+.cube-layer {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 12px;
+  transform-style: preserve-3d;
+}
+
+.cube-bg {
+  background: rgba(10, 15, 25, 0.4);
+  backdrop-filter: blur(8px);
+  transform: translateZ(0px);
+}
+
+.cube-grid {
   background-image: 
-    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
   background-size: 20px 20px;
-  z-index: 0;
+  transform: translateZ(10px);
+  opacity: 0.3;
+}
+
+.cube-border {
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  transform: translateZ(20px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.quantum-cube-card:hover .cube-border {
+  border-color: rgba(0, 255, 102, 0.8);
+  box-shadow: 0 0 20px rgba(0, 255, 102, 0.4), inset 0 0 15px rgba(0, 255, 102, 0.2);
+}
+
+.cube-content {
+  position: relative;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transform: translateZ(40px);
   pointer-events: none;
 }
 
-/* Elements popping out in 3D */
-.vault-header, .vault-title, .vault-desc, .vault-tags, .vault-actions {
-  position: relative;
-  z-index: 1;
-  transform: translateZ(30px); /* 3D POP effect */
-  transition: transform 0.3s ease;
-}
-
-.vault-header {
+/* Header */
+.cube-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
   color: #00d4ff;
   font-size: 1.5rem;
+  transform: translateZ(20px);
 }
 
-.vault-status {
+.cube-status {
   font-size: 0.7rem;
   letter-spacing: 2px;
   color: #00ff66;
@@ -2478,33 +2459,65 @@ footer {
   background: rgba(0, 255, 102, 0.1);
 }
 
-.vault-title {
+/* Glitch Title */
+.cube-title {
   color: #fff;
   font-size: 1.6rem;
   margin: 0 0 15px 0;
   font-family: 'Space Grotesk', sans-serif;
   text-shadow: 0 0 10px rgba(255,255,255,0.2);
-  transform: translateZ(50px); /* Pops out more */
+  transform: translateZ(60px);
+  position: relative;
 }
 
-.vault-desc {
+.quantum-cube-card:hover .cube-title::before,
+.quantum-cube-card:hover .cube-title::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: transparent;
+}
+.quantum-cube-card:hover .cube-title::before {
+  left: 2px;
+  text-shadow: -2px 0 red;
+  animation: glitch-anim 0.3s infinite linear alternate-reverse;
+}
+.quantum-cube-card:hover .cube-title::after {
+  left: -2px;
+  text-shadow: -2px 0 cyan;
+  animation: glitch-anim 0.4s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip-path: inset(10% 0 30% 0); }
+  20% { clip-path: inset(80% 0 5% 0); }
+  40% { clip-path: inset(40% 0 50% 0); }
+  60% { clip-path: inset(15% 0 80% 0); }
+  80% { clip-path: inset(55% 0 10% 0); }
+  100% { clip-path: inset(30% 0 45% 0); }
+}
+
+/* Description */
+.cube-desc {
   color: #aaa;
   font-size: 0.95rem;
   line-height: 1.6;
   margin-bottom: 25px;
   flex-grow: 1;
-  transform: translateZ(20px);
+  transform: translateZ(30px);
 }
 
-.vault-tags {
+/* Tags */
+.cube-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 25px;
-  transform: translateZ(40px);
+  transform: translateZ(50px);
 }
 
-.vault-tag {
+.cube-tag {
   color: #ff0096;
   background: rgba(255, 0, 150, 0.1);
   border: 1px solid rgba(255, 0, 150, 0.3);
@@ -2514,16 +2527,15 @@ footer {
   font-weight: bold;
 }
 
-.vault-actions {
+/* Actions */
+.cube-actions {
   display: flex;
   gap: 15px;
-  transform: translateZ(40px);
-  position: relative;
-  z-index: 100;
+  transform: translateZ(60px);
   pointer-events: auto;
 }
 
-.vault-btn {
+.cube-btn {
   flex: 1;
   text-align: center;
   padding: 10px;
@@ -2537,9 +2549,6 @@ footer {
   justify-content: center;
   align-items: center;
   gap: 8px;
-  position: relative;
-  z-index: 101;
-  pointer-events: auto;
   cursor: pointer;
 }
 
