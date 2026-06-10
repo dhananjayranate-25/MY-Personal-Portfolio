@@ -2570,7 +2570,10 @@ footer {
 .vault-actions {
   display: flex;
   gap: 15px;
-  transform: translateZ(60px); /* Pops out the most */
+  transform: translateZ(40px);
+  position: relative;
+  z-index: 100;
+  pointer-events: auto;
 }
 
 .vault-btn {
@@ -2588,8 +2591,9 @@ footer {
   align-items: center;
   gap: 8px;
   position: relative;
-  z-index: 100;
+  z-index: 101;
   pointer-events: auto;
+  cursor: pointer;
 }
 
 .btn-code {
