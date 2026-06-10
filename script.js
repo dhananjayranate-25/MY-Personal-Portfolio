@@ -282,7 +282,7 @@ window.openCyberModal = function(index) {
                 <span class="csp-progress-name">${skill.name}</span>
             </div>
             <div class="csp-progress-bar-bg">
-                <div class="csp-progress-bar-fill" style="width: ${percent}%;"></div>
+                <div class="csp-progress-bar-fill" style="width: 100%;"></div>
             </div>
         </div>
         `;
