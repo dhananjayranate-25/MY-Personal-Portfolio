@@ -200,6 +200,138 @@ window.changeProjectPage = function(page) {
 
 document.addEventListener('DOMContentLoaded', async () => {
     
+    // Initialize typed text
+    if (document.querySelector('.typewriter')) {
+        let titleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const titles = ["Full Stack Developer.", "Problem Solver.", "Tech Enthusiast."];
+        const typedTextSpan = document.querySelector(".typewriter");
+
+        function type() {
+            const currentTitle = titles[titleIndex];
+            if (isDeleting) {
+                typedTextSpan.textContent = currentTitle.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedTextSpan.textContent = currentTitle.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = 100;
+            if (isDeleting) {
+                typeSpeed /= 2;
+            }
+
+            if (!isDeleting && charIndex === currentTitle.length) {
+                typeSpeed = 2000; // Pause at end
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                titleIndex = (titleIndex + 1) % titles.length;
+                typeSpeed = 500; // Pause before start typing
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+        setTimeout(type, 1000);
+    }
+});
+
+// --- BIG CYBERNETICS SKILL MODAL LOGIC ---
+window.openCyberModal = function(index) {
+    if(!window.skillsData || !window.skillsData[index]) return;
+    const cat = window.skillsData[index];
+    const modal = document.getElementById('cyber-skill-modal');
+    const body = document.getElementById('cyberModalBody');
+    if(!modal || !body) return;
+    
+    const icons = ['fa-laptop-code', 'fa-server', 'fa-database', 'fa-brain', 'fa-tools', 'fa-cloud'];
+    const iconClass = icons[index % icons.length];
+    
+    const getPercent = (name) => {
+        let val = 0;
+        for(let j=0; j<name.length; j++) val += name.charCodeAt(j);
+        return 75 + (val % 21);
+    };
+
+    const maxNodes = Math.min(cat.items.length, 6);
+    const angleStep = 360 / maxNodes;
+    let networkHtml = '';
+    let progressHtml = '';
+
+    for(let j=0; j<cat.items.length; j++) {
+        const skill = cat.items[j];
+        const percent = getPercent(skill.name);
+        
+        if(j < maxNodes) {
+            const angle = j * angleStep;
+            const shortName = skill.name.split(' ')[0].substring(0, 10);
+            networkHtml += `
+            <div class="csp-line" style="--angle: ${angle}deg;"></div>
+            <div class="csp-hex-node" style="--angle: ${angle}deg;">
+                <div class="csp-hex-inner">
+                    <span class="csp-hex-name">${shortName}</span>
+                    <span class="csp-hex-percent">${percent}%</span>
+                </div>
+            </div>
+            `;
+        }
+        
+        progressHtml += `
+        <div class="csp-progress-item">
+            <div class="csp-progress-info">
+                <span class="csp-progress-name">${skill.name}</span>
+                <span class="csp-progress-value">${percent}%</span>
+            </div>
+            <div class="csp-progress-bar-bg">
+                <div class="csp-progress-bar-fill" style="width: ${percent}%;"></div>
+            </div>
+        </div>
+        `;
+    }
+    
+    body.innerHTML = `
+    <div class="cyber-skill-panel" style="margin: auto; border: none; box-shadow: none; background: transparent; padding: 0;">
+        <div class="csp-header">
+            <div class="csp-header-left">
+                <div class="csp-icon"><i class="fa-solid ${iconClass}"></i></div>
+                <div class="csp-title-box">
+                    <h3>${cat.category}</h3>
+                    <p>Problem solving expertise</p>
+                </div>
+            </div>
+            <div class="csp-action"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        </div>
+        
+        <div class="csp-body">
+            <div class="csp-network">
+                <div class="csp-center-node">
+                    <div class="csp-center-icon"><i class="fa-solid ${iconClass}"></i></div>
+                    <div class="csp-center-ring csp-ring-1"></div>
+                    <div class="csp-center-ring csp-ring-2"></div>
+                </div>
+                ${networkHtml}
+            </div>
+            <div class="csp-progress-list">
+                ${progressHtml}
+            </div>
+        </div>
+    </div>
+    `;
+
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden'; // prevent bg scroll
+};
+
+const closeCyberModalBtn = document.getElementById('closeCyberModal');
+if(closeCyberModalBtn) {
+    closeCyberModalBtn.addEventListener('click', () => {
+        document.getElementById('cyber-skill-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+    });
+}
+// ---------------------------------------------
     // Initialize AOS
     if(window.AOS) {
         AOS.init({
@@ -470,38 +602,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                             return 75 + (val % 21); // 75% to 95%
                         };
 
-                        const maxNodes = Math.min(cat.items.length, 6);
-                        const angleStep = 360 / maxNodes;
-                        let networkHtml = '';
-                        let progressHtml = '';
-
-                        for(let j=0; j<cat.items.length; j++) {
-                            const skill = cat.items[j];
+                        let miniProgressHtml = '';
+                        const miniItems = cat.items.slice(0, 4);
+                        for(let skill of miniItems) {
                             const percent = getPercent(skill.name);
-                            
-                            // Network Nodes
-                            if(j < maxNodes) {
-                                const angle = j * angleStep;
-                                const shortName = skill.name.split(' ')[0].substring(0, 10);
-                                networkHtml += `
-                                <div class="csp-line" style="--angle: ${angle}deg;"></div>
-                                <div class="csp-hex-node" style="--angle: ${angle}deg;">
-                                    <div class="csp-hex-inner">
-                                        <span class="csp-hex-name">${shortName}</span>
-                                        <span class="csp-hex-percent">${percent}%</span>
-                                    </div>
-                                </div>
-                                `;
-                            }
-                            
-                            // Progress Bars
-                            progressHtml += `
-                            <div class="csp-progress-item">
-                                <div class="csp-progress-info">
-                                    <span class="csp-progress-name">${skill.name}</span>
-                                    <span class="csp-progress-value">${percent}%</span>
-                                </div>
-                                <div class="csp-progress-bar-bg">
+                            miniProgressHtml += `
+                            <div class="mini-progress-item">
+                                <span class="mini-progress-name">${skill.name}</span>
+                                <div class="csp-progress-bar-bg" style="height: 4px; margin-top: 5px;">
                                     <div class="csp-progress-bar-fill" style="width: ${percent}%;"></div>
                                 </div>
                             </div>
@@ -509,31 +617,27 @@ document.addEventListener('DOMContentLoaded', async () => {
                         }
                         
                         return `
-                        <div class="cyber-skill-panel" data-aos="fade-up" data-aos-delay="${i * 100}">
-                            <div class="csp-header">
-                                <div class="csp-header-left">
-                                    <div class="csp-icon"><i class="fa-solid ${iconClass}"></i></div>
-                                    <div class="csp-title-box">
-                                        <h3>${cat.category}</h3>
-                                        <p>Problem solving expertise</p>
-                                    </div>
+                        <div class="quantum-skill-card" data-aos="fade-up" data-aos-delay="${i * 100}">
+                            <div class="quantum-header">
+                                <div class="quantum-icon"><i class="fa-solid ${iconClass}"></i></div>
+                                <div class="quantum-title">
+                                    <h3>${cat.category}</h3>
+                                    <p>Crafting digital experiences</p>
                                 </div>
-                                <div class="csp-action"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                                <div class="csp-action" style="margin-left: auto;"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
                             </div>
                             
-                            <div class="csp-body">
-                                <div class="csp-network">
-                                    <div class="csp-center-node">
-                                        <div class="csp-center-icon"><i class="fa-solid ${iconClass}"></i></div>
-                                        <div class="csp-center-ring csp-ring-1"></div>
-                                        <div class="csp-center-ring csp-ring-2"></div>
-                                    </div>
-                                    ${networkHtml}
-                                </div>
-                                <div class="csp-progress-list">
-                                    ${progressHtml}
-                                </div>
+                            <div class="quantum-particles">
+                                ${cat.items.slice(0, 2).map(skill => `<span class="quantum-pill">${skill.name}</span>`).join('')}
                             </div>
+                            
+                            <div class="mini-progress-grid">
+                                ${miniProgressHtml}
+                            </div>
+                            
+                            <button class="quantum-btn" onclick="openCyberModal(${i})" style="margin-top: auto;">
+                                Explore All Skills <i class="fa-solid fa-arrow-right-long"></i>
+                            </button>
                         </div>
                         `;
                     }).join('');

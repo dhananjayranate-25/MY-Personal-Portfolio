@@ -305,22 +305,12 @@
     <!-- TagCloud -->
     <script src="https://cdn.jsdelivr.net/npm/TagCloud@2.2.0/dist/TagCloud.min.js"></script>
 
-    <!-- Neural Physics Skills Modal -->
-    <div id="skills-physics-modal" class="physics-modal hidden">
-        <button id="closePhysicsModal" class="physics-close-btn"><i class="fa-solid fa-xmark"></i></button>
-        <div class="physics-modal-content">
-            <canvas id="physicsCanvas"></canvas>
-            <div id="physicsOverlay" class="physics-overlay">
-                <div class="physics-header-info">
-                    <h2 id="physicsCategoryTitle">Category</h2>
-                    <p>Drag the nodes. Neural physics engine active.</p>
-                    <div class="physics-sidebar">
-                        <h3>All Skills</h3>
-                        <ul id="physicsSkillsList" class="physics-skills-list">
-                            <!-- Vertical list of skills injected here -->
-                        </ul>
-                    </div>
-                </div>
+    <!-- Cybernetics Skill Modal -->
+    <div id="cyber-skill-modal" class="holo-modal hidden">
+        <div class="holo-modal-content" style="background: rgba(10, 15, 25, 0.95); backdrop-filter: blur(20px);">
+            <button id="closeCyberModal" class="holo-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            <div id="cyberModalBody" style="width: 100%; height: 100%; overflow-y: auto; padding: 20px; display: flex; align-items: center;">
+                <!-- The big cyber-skill-panel goes here -->
             </div>
         </div>
     </div>

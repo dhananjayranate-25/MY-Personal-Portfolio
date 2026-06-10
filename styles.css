@@ -835,8 +835,8 @@ h1 {
    Premium Skill Cards CSS
 ------------------- */
 .skills-grid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 30px;
   max-width: 1200px;
   margin: 0 auto;
@@ -2600,6 +2600,25 @@ footer {
     align-items: flex-start;
     gap: 15px;
   }
+}
+
+.mini-progress-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 15px;
+  margin-bottom: 25px;
+}
+
+.mini-progress-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-progress-name {
+  color: #ddd;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 /* -------------------
