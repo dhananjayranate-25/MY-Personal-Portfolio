@@ -421,38 +421,28 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (data.skills) {
                 const skillsContainer = document.getElementById('skillsContainer');
                 if(skillsContainer) {
+                    window.skillsData = data.skills; // Save for modal
                     skillsContainer.innerHTML = data.skills.map((cat, i) => {
-                        // Assigning generic tech icons based on index
                         const icons = ['fa-laptop-code', 'fa-server', 'fa-database', 'fa-brain', 'fa-tools', 'fa-cloud'];
                         const iconClass = icons[i % icons.length];
-
+                        
                         return `
-                        <div class="premium-skill-card glow-card" data-aos="fade-up" data-aos-delay="${i * 100}">
-                            <div class="skill-card-header">
-                                <div class="skill-icon-wrapper">
-                                    <i class="fa-solid ${iconClass}"></i>
+                        <div class="quantum-skill-card" data-aos="fade-up" data-aos-delay="${i * 100}">
+                            <div class="quantum-header">
+                                <div class="quantum-icon"><i class="fa-solid ${iconClass}"></i></div>
+                                <div class="quantum-title">
+                                    <h3>${cat.category}</h3>
+                                    <p>Crafting digital experiences</p>
                                 </div>
-                                <h3 class="skill-card-title">${cat.category}</h3>
                             </div>
-                            <div class="skill-pill-container">
-                            ${cat.items.map(skill => `
-                                <span class="neon-pill">${skill.name}</span>
-                            `).join('')}
+                            <div class="quantum-particles">
+                                ${cat.items.map(skill => `<span class="quantum-pill">${skill.name}</span>`).join('')}
                             </div>
+                            <button class="quantum-btn" onclick="openPhysicsModal(${i})">
+                                Initialize Link <i class="fa-solid fa-arrow-right-long"></i>
+                            </button>
                         </div>
                     `}).join('');
-
-                    // Attach mouse-tracking glow effect
-                    const skillCards = skillsContainer.querySelectorAll('.glow-card');
-                    skillCards.forEach(card => {
-                        card.addEventListener('mousemove', e => {
-                            const rect = card.getBoundingClientRect();
-                            const x = e.clientX - rect.left;
-                            const y = e.clientY - rect.top;
-                            card.style.setProperty('--mouse-x', `${x}px`);
-                            card.style.setProperty('--mouse-y', `${y}px`);
-                        });
-                    });
                 }
             }
 
@@ -477,93 +467,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
             
-            // --- BUILD ORBITAL SKILLS MODAL ---
+            // --- GLOBAL NEURAL LINK BTN ---
             if (data.skills) {
                 const exploreBtn = document.getElementById('exploreSkillsBtn');
-                const modal = document.getElementById('skills-orbital-modal');
-                const closeBtn = document.getElementById('closeOrbitalModal');
-                const orbitalContainer = document.getElementById('orbitalContainer');
-                
-                if (exploreBtn && modal && closeBtn && orbitalContainer) {
+                if (exploreBtn) {
                     exploreBtn.addEventListener('click', () => {
-                        modal.classList.remove('hidden');
+                        openPhysicsModal(-1); // -1 means Global Mode (All skills)
                     });
-                    
-                    closeBtn.addEventListener('click', () => {
-                        modal.classList.add('hidden');
-                    });
-                    
-                    // Generate Orbital Graph
-                    let allSkills = [];
-                    data.skills.forEach(cat => {
-                        cat.items.forEach(skill => {
-                            if(skill.name) allSkills.push(skill.name);
-                        });
-                    });
-                    
-                    const rings = 3;
-                    const ringRadii = [180, 270, 360];
-                    const ringDurations = [25, 40, 55]; // seconds for full orbit
-                    const skillsPerRing = Math.ceil(allSkills.length / rings);
-                    
-                    for (let i = 0; i < rings; i++) {
-                        const radius = ringRadii[i];
-                        const duration = ringDurations[i];
-                        const skillsInThisRing = allSkills.slice(i * skillsPerRing, (i + 1) * skillsPerRing);
-                        const count = skillsInThisRing.length;
-                        if (count === 0) continue;
-                        
-                        const ringEl = document.createElement('div');
-                        ringEl.className = 'skill-orbit-ring';
-                        ringEl.style.width = `${radius * 2}px`;
-                        ringEl.style.height = `${radius * 2}px`;
-                        ringEl.style.animationDuration = `${duration}s`;
-                        
-                        skillsInThisRing.forEach((skillName, index) => {
-                            const angle = (index / count) * 360;
-                            const radian = angle * (Math.PI / 180);
-                            const x = Math.cos(radian) * radius;
-                            const y = Math.sin(radian) * radius;
-                            
-                            const nodeWrapper = document.createElement('div');
-                            nodeWrapper.className = 'skill-node-wrapper';
-                            nodeWrapper.style.transform = `translate(${x}px, ${y}px)`;
-                            
-                            const node = document.createElement('div');
-                            node.className = 'skill-node';
-                            node.textContent = skillName;
-                            // Counter-rotation so text is always upright
-                            node.style.animation = `counterSpin ${duration}s linear infinite`;
-                            
-                            // Laser connection line (points back to center)
-                            const line = document.createElement('div');
-                            line.className = 'skill-connection-line';
-                            const angleBack = angle + 180;
-                            line.style.transform = `rotate(${angleBack}deg)`;
-                            line.style.width = `${radius - 50}px`; // Connect from node to the 100px core edge
-                            
-                            // Pause animation and glow line on hover
-                            node.addEventListener('mouseenter', () => {
-                                ringEl.style.animationPlayState = 'paused';
-                                node.style.animationPlayState = 'paused';
-                                line.style.opacity = '1';
-                            });
-                            node.addEventListener('mouseleave', () => {
-                                ringEl.style.animationPlayState = 'running';
-                                node.style.animationPlayState = 'running';
-                                line.style.opacity = '0';
-                            });
-                            
-                            nodeWrapper.appendChild(node);
-                            nodeWrapper.appendChild(line);
-                            ringEl.appendChild(nodeWrapper);
-                        });
-                        
-                        orbitalContainer.appendChild(ringEl);
-                    }
                 }
             }
-            
             
         }
     } catch (err) {
@@ -763,4 +675,154 @@ window.openHoloModal = function(index, duration) {
 
 document.getElementById('closeExpModal')?.addEventListener('click', () => {
     document.getElementById('exp-hologram-modal').classList.add('hidden');
+});
+
+// --- NEURAL PHYSICS SKILLS MODAL LOGIC ---
+let physicsAnimationId;
+window.openPhysicsModal = function(categoryIndex) {
+    const modal = document.getElementById('skills-physics-modal');
+    const canvas = document.getElementById('physicsCanvas');
+    const titleEl = document.getElementById('physicsCategoryTitle');
+    if(!modal || !canvas || !window.skillsData) return;
+    
+    modal.classList.remove('hidden');
+    
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    let nodes = [];
+    const center = { x: canvas.width / 2, y: canvas.height / 2, radius: 60, isCore: true };
+    
+    if (categoryIndex === -1) {
+        titleEl.textContent = "Global Neural Network";
+        let allSkills = [];
+        window.skillsData.forEach(cat => cat.items.forEach(s => allSkills.push(s.name)));
+        allSkills = [...new Set(allSkills)];
+        allSkills.forEach(name => {
+            nodes.push({ name, x: center.x + (Math.random()-0.5)*400, y: center.y + (Math.random()-0.5)*400, vx: 0, vy: 0, radius: 35 });
+        });
+    } else {
+        const cat = window.skillsData[categoryIndex];
+        titleEl.textContent = cat.category + " Matrix";
+        cat.items.forEach(skill => {
+            nodes.push({ name: skill.name, x: center.x + (Math.random()-0.5)*300, y: center.y + (Math.random()-0.5)*300, vx: 0, vy: 0, radius: 40 });
+        });
+    }
+    
+    let draggingNode = null;
+    let mouse = { x: 0, y: 0, isDown: false };
+    
+    const getMousePos = (evt) => {
+        const rect = canvas.getBoundingClientRect();
+        return { x: evt.clientX - rect.left, y: evt.clientY - rect.top };
+    };
+    
+    const onDown = (e) => {
+        mouse.isDown = true;
+        mouse = { ...mouse, ...getMousePos(e) };
+        for(let node of nodes) {
+            const dx = mouse.x - node.x;
+            const dy = mouse.y - node.y;
+            if(dx*dx + dy*dy < node.radius*node.radius) {
+                draggingNode = node;
+                break;
+            }
+        }
+    };
+    
+    const onMove = (e) => {
+        mouse = { ...mouse, ...getMousePos(e), isDown: mouse.isDown };
+        if(draggingNode) {
+            draggingNode.x = mouse.x;
+            draggingNode.y = mouse.y;
+            draggingNode.vx = 0;
+            draggingNode.vy = 0;
+        }
+    };
+    
+    const onUp = () => { mouse.isDown = false; draggingNode = null; };
+    
+    canvas.onmousedown = onDown;
+    canvas.onmousemove = onMove;
+    canvas.onmouseup = onUp;
+    
+    const update = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // Draw Core
+        ctx.beginPath();
+        ctx.arc(center.x, center.y, center.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 212, 255, 0.1)';
+        ctx.fill();
+        ctx.strokeStyle = '#00d4ff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        
+        ctx.fillStyle = '#fff';
+        ctx.font = '20px "Space Grotesk", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('CORE', center.x, center.y);
+        
+        nodes.forEach(node => {
+            if(node !== draggingNode) {
+                const dx = center.x - node.x;
+                const dy = center.y - node.y;
+                const dist = Math.sqrt(dx*dx + dy*dy) || 1;
+                const springForce = (dist - 250) * 0.005; 
+                
+                node.vx += (dx / dist) * springForce;
+                node.vy += (dy / dist) * springForce;
+                
+                nodes.forEach(other => {
+                    if(node !== other) {
+                        const odx = node.x - other.x;
+                        const ody = node.y - other.y;
+                        const odist = Math.sqrt(odx*odx + ody*ody) || 1;
+                        if(odist < 150) {
+                            const repel = (150 - odist) * 0.002;
+                            node.vx += (odx / odist) * repel;
+                            node.vy += (ody / odist) * repel;
+                        }
+                    }
+                });
+                
+                node.vx *= 0.88;
+                node.vy *= 0.88;
+                node.x += node.vx;
+                node.y += node.vy;
+            }
+            
+            ctx.beginPath();
+            ctx.moveTo(center.x, center.y);
+            ctx.lineTo(node.x, node.y);
+            ctx.strokeStyle = 'rgba(255, 0, 150, 0.4)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(10, 15, 25, 0.9)';
+            ctx.fill();
+            ctx.strokeStyle = '#ff0096';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            ctx.fillStyle = '#fff';
+            ctx.font = '14px "Space Grotesk", sans-serif';
+            ctx.fillText(node.name, node.x, node.y);
+        });
+        
+        physicsAnimationId = requestAnimationFrame(update);
+    };
+    
+    update();
+};
+
+document.getElementById('closePhysicsModal')?.addEventListener('click', () => {
+    document.getElementById('skills-physics-modal').classList.add('hidden');
+    if (physicsAnimationId) {
+        cancelAnimationFrame(physicsAnimationId);
+    }
 });
