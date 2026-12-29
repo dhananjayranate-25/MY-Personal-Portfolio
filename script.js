@@ -310,7 +310,7 @@ if(closeCyberModalBtn) {
 
     // Fetch data from server
     try {
-        const response = await fetch('/api/data');
+        const response = await fetch('/api/data?t=' + Date.now(), { cache: 'no-store' });
         if (response.ok) {
             const data = await response.json();
             if (data.heroName) document.getElementById('heroName').textContent = data.heroName;
@@ -403,10 +403,14 @@ if(closeCyberModalBtn) {
 
             // Links
             if (data.resumeLink) {
+                const resumeUrl = data.resumeLink + (data.resumeLink.includes('?') ? '&' : '?') + 'v=' + Date.now();
                 const dwnBtn = document.getElementById('resumeLink');
-                if (dwnBtn) dwnBtn.href = data.resumeLink;
+                if (dwnBtn) {
+                    dwnBtn.href = resumeUrl;
+                    dwnBtn.setAttribute('download', 'Dhananjay_Ranate_Resume.pdf');
+                }
                 const viewBtn = document.getElementById('resumeViewBtn');
-                if (viewBtn) viewBtn.href = data.resumeLink;
+                if (viewBtn) viewBtn.href = resumeUrl;
             }
             if (data.socialGithub) {
                 const mainGit = document.getElementById('reachGithub');
