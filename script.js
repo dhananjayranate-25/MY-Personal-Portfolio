@@ -402,16 +402,14 @@ if(closeCyberModalBtn) {
 
 
             // Links
-            if (data.resumeLink) {
-                const resumeUrl = data.resumeLink + (data.resumeLink.includes('?') ? '&' : '?') + 'v=' + Date.now();
-                const dwnBtn = document.getElementById('resumeLink');
-                if (dwnBtn) {
-                    dwnBtn.href = resumeUrl;
-                    dwnBtn.setAttribute('download', 'Dhananjay_Ranate_Resume.pdf');
-                }
-                const viewBtn = document.getElementById('resumeViewBtn');
-                if (viewBtn) viewBtn.href = resumeUrl;
+            const ts = Date.now();
+            const dwnBtn = document.getElementById('resumeLink');
+            if (dwnBtn) {
+                dwnBtn.href = `/api/resume?download=1&v=${ts}`;
+                dwnBtn.setAttribute('download', 'Dhananjay_Ranate_Resume.pdf');
             }
+            const viewBtn = document.getElementById('resumeViewBtn');
+            if (viewBtn) viewBtn.href = `/api/resume?v=${ts}`;
             if (data.socialGithub) {
                 const mainGit = document.getElementById('reachGithub');
                 const floatGit = document.getElementById('floatGithub');

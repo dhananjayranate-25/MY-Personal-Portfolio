@@ -84,6 +84,47 @@ app.get('/api/data', async (req, res) => {
     }
 });
 
+// API endpoint to serve resume PDF cleanly (supports base64, local uploads, and external URLs)
+app.get('/api/resume', async (req, res) => {
+    try {
+        const doc = await getMainDoc();
+        const resumeLink = (doc.data && doc.data.resumeLink) || 'uploads/Dhananjay_Ranate_Resume.pdf';
+        const isDownload = req.query.download === '1';
+
+        if (resumeLink.startsWith('data:application/pdf;base64,')) {
+            const base64Data = resumeLink.replace(/^data:application\/pdf;base64,/, '');
+            const buffer = Buffer.from(base64Data, 'base64');
+            res.setHeader('Content-Type', 'application/pdf');
+            res.setHeader('Content-Disposition', `${isDownload ? 'attachment' : 'inline'}; filename="Dhananjay_Ranate_Resume.pdf"`);
+            res.setHeader('Cache-Control', 'no-store');
+            return res.send(buffer);
+        }
+
+        if (/^https?:\/\//i.test(resumeLink)) {
+            return res.redirect(resumeLink);
+        }
+
+        const safePath = path.resolve(__dirname, resumeLink.replace(/^\/+/, ''));
+        if (!safePath.startsWith(__dirname) || !fs.existsSync(safePath)) {
+            const fallbackPath = path.join(__dirname, 'uploads', 'Dhananjay_Ranate_Resume.pdf');
+            if (fs.existsSync(fallbackPath)) {
+                return isDownload
+                    ? res.download(fallbackPath, 'Dhananjay_Ranate_Resume.pdf')
+                    : res.sendFile(fallbackPath);
+            }
+            return res.status(404).send('Resume not found');
+        }
+
+        res.setHeader('Cache-Control', 'no-store');
+        return isDownload
+            ? res.download(safePath, 'Dhananjay_Ranate_Resume.pdf')
+            : res.sendFile(safePath);
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Failed to load resume');
+    }
+});
+
 // API endpoint to POST (save) data
 app.post('/api/data', async (req, res) => {
     try {
@@ -93,6 +134,13 @@ app.post('/api/data', async (req, res) => {
         if (newData.adminPassword !== undefined) {
             doc.adminPassword = newData.adminPassword;
             delete newData.adminPassword; 
+        }
+        
+        if (newData.programs === undefined && doc.data && doc.data.programs !== undefined) {
+            newData.programs = doc.data.programs;
+        }
+        if (newData.showPrograms === undefined && doc.data && doc.data.showPrograms !== undefined) {
+            newData.showPrograms = doc.data.showPrograms;
         }
         
         doc.data = newData;
