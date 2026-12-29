@@ -99,10 +99,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 let allProjects = [];
 let currentProjectPage = 1;
-let projectsPerPage = window.innerWidth <= 600 ? 3 : 6;
+let projectsPerPage = window.innerWidth <= 600 ? 1 : 2;
 
 window.addEventListener('resize', () => {
-    const newPerPage = window.innerWidth <= 600 ? 3 : 6;
+    const newPerPage = window.innerWidth <= 600 ? 1 : 2;
     if (newPerPage !== projectsPerPage) {
         projectsPerPage = newPerPage;
         currentProjectPage = 1;
