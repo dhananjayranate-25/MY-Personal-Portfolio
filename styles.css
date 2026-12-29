@@ -183,7 +183,7 @@ h1, h2, h3, h4, h5, h6, .logo, .sec-title {
 
 /* Section Common */
 section {
-  padding: 100px 5%;
+  padding: 45px 5%;
   position: relative;
 }
 
@@ -213,7 +213,7 @@ section {
   height: 4px;
   background: linear-gradient(90deg, var(--accent), var(--accent2));
   border-radius: 2px;
-  margin-bottom: 50px;
+  margin-bottom: 28px;
 }
 
 /* -------------------
@@ -763,7 +763,7 @@ h1 {
 ------------------- */
 .skills-section {
   background: transparent;
-  padding: 80px 20px;
+  padding: 45px 5%;
 }
 
 /* Unique Cyberpunk Skill Tags */
@@ -1014,7 +1014,7 @@ h1 {
 ------------------- */
 .contact-header-new {
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: 30px;
 }
 .contact-header-new h2 {
   font-size: 3rem;
