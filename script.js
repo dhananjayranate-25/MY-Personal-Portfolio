@@ -570,6 +570,49 @@ if(closeCyberModalBtn) {
                 }
             }
 
+            // Render Industry Exposure & Professional Programs
+            const programsSection = document.getElementById('programs');
+            const programsContainer = document.getElementById('programsContainer');
+            if (programsSection && programsContainer) {
+                if (data.showPrograms === false || !Array.isArray(data.programs) || data.programs.length === 0) {
+                    programsSection.style.display = 'none';
+                } else {
+                    programsSection.style.display = '';
+                    window.programsData = data.programs;
+                    programsContainer.innerHTML = data.programs.map((item, i) => {
+                        const badgeText = item.badge || 'Program';
+                        let previewHtml = '';
+                        if (item.responsibilities) {
+                            previewHtml = item.responsibilities.split('\n').filter(l => l.trim() !== '').map(l => '• ' + l.replace(/^[-•*]/, '').trim()).join('<br>');
+                        } else if (item.desc) {
+                            previewHtml = item.desc.split(/[•\n]/).filter(l => l.trim() !== '').map(l => '• ' + l.replace(/^[-*]/, '').trim()).join('<br>');
+                        }
+
+                        return `
+                        <div class="experience-card" data-aos="fade-up" data-aos-delay="${i * 100}">
+                            <div class="exp-header">
+                                <div class="exp-icon-box"><i class="fa-solid fa-award"></i></div>
+                                <div class="exp-title-box">
+                                    <h3>${item.title}</h3>
+                                    <p class="exp-company">${item.place}</p>
+                                </div>
+                            </div>
+                            <div class="exp-meta-badge">
+                                <span><i class="fa-regular fa-calendar"></i> ${item.date}</span>
+                                <span style="color: #444;">•</span>
+                                <span><i class="fa-solid fa-bullseye"></i> ${badgeText}</span>
+                            </div>
+                            <div class="exp-desc-preview">
+                                ${previewHtml}
+                            </div>
+                            <button class="exp-read-more" onclick="openHoloModal(${i}, '${badgeText}', 'programs')">
+                                Read Data <i class="fa-solid fa-arrow-right-long"></i>
+                            </button>
+                        </div>
+                    `}).join('');
+                }
+            }
+
             // Render Skills
             if (data.skills) {
                 const skillsContainer = document.getElementById('skillsContainer');
@@ -773,11 +816,13 @@ if(closeCyberModalBtn) {
 });
 
 // --- HOLOGRAPHIC EXPERIENCE MODAL LOGIC (PROPER LAYOUT) ---
-window.openHoloModal = function(index, duration) {
+window.openHoloModal = function(index, duration, source = 'experience') {
     const modal = document.getElementById('exp-hologram-modal');
-    if(!modal || !window.experienceData) return;
+    const dataList = source === 'programs' ? window.programsData : window.experienceData;
+    if(!modal || !dataList) return;
     
-    const exp = window.experienceData[index];
+    const exp = dataList[index];
+    const locationText = exp.location || (source === 'programs' ? 'Pune, MH' : 'Remote');
     
     // Set Header Data
     document.getElementById('holoExpTitle').textContent = exp.title;
@@ -785,7 +830,7 @@ window.openHoloModal = function(index, duration) {
     document.getElementById('holoExpMeta').innerHTML = `
         <span><i class="fa-regular fa-calendar"></i> ${exp.date}</span>
         <span><i class="fa-solid fa-bullseye"></i> ${duration}</span>
-        <span><i class="fa-solid fa-location-dot"></i> Remote</span>
+        <span><i class="fa-solid fa-location-dot"></i> ${locationText}</span>
     `;
     
     // Reset Loading State
